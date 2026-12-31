@@ -1,0 +1,2362 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "7efe8972-9be5-5857-978f-f539224b3765")
+	(paper "A4")
+	(title_block
+		(title "NEO v2 - one-OLED riser")
+		(date "2026-12-31")
+		(rev "1")
+		(company "workshop-diy")
+		(comment 1 "Plugs into J25, J26 and J27 of the main board v2.")
+		(comment 2 "One OLED with both eyes, VL53L0X, camera on top."))
+	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(offset 0.254))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762))
+					(stroke
+						(width 0.508)
+						(type default))
+					(fill
+						(type none)))
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762))
+					(stroke
+						(width 0.508)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(offset 0))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Value" "R"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "neo_v2:Conn_01x04_Pin"
+			(pin_names
+				(offset 1.016)
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Value" "Conn_01x04_Pin"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Pin header, single row, 1x4"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "Conn_01x04_Pin_0_1"
+				(rectangle
+					(start 0.8636 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type outline)))
+				(polyline
+					(pts
+						(xy 1.27 2.54)
+						(xy 0.8636 2.54))
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type outline)))
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy 0.8636 0))
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type outline)))
+				(polyline
+					(pts
+						(xy 1.27 -2.54)
+						(xy 0.8636 -2.54))
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(rectangle
+					(start 0.8636 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type outline)))
+				(polyline
+					(pts
+						(xy 1.27 -5.08)
+						(xy 0.8636 -5.08))
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "Conn_01x04_Pin_1_1"
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "neo_v2:OLED_0.96_I2C"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at -12.7 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "OLED_0.96_I2C"
+				(at -12.7 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "OLED screen 0.96 inch, 128 x 64, SSD1306, I2C address 0x3C. Pins in the order seen from the front, pins at the bottom"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "oled ssd1306 i2c"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "OLED_0.96_I2C_0_1"
+				(rectangle
+					(start -12.7 10.16)
+					(end 12.7 -7.62)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background)))
+				(rectangle
+					(start -3.81 8.89)
+					(end 11.43 -6.35)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(text "0.96 inch"
+					(at 3.81 2.54 0)
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(text "128 x 64"
+					(at 3.81 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(symbol "OLED_0.96_I2C_1_1"
+				(pin passive line
+					(at -15.24 7.62 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -15.24 0 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "neo_v2:VL53L0X_module"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -10.16 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "VL53L0X_module"
+				(at -10.16 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Distance sensor module VL53L0X (GY-530), laser, 2 m, I2C address 0x29"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "tof distance laser i2c"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "VL53L0X_module_0_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background)))
+				(circle
+					(center 5.08 2.54)
+					(radius 1.27)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type none)))
+				(circle
+					(center 5.08 -2.54)
+					(radius 1.27)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "VL53L0X_module_1_1"
+				(pin passive line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "XSHUT"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "power:+3V3"
+			(power)
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(offset 0)
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type none)))
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type none)))
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "power:GND"
+			(power)
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(offset 0)
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no)))
+	(text "NEO v2 one-OLED riser: plugs into the main board, holds the OLED, the VL53L0X and the camera"
+		(exclude_from_sim no)
+		(at 20 19 0)
+		(effects
+			(font
+				(size 2.5 2.5))
+			(justify left bottom))
+		(uuid "2be61006-982a-544b-b42e-7c40c825754b"))
+	(rectangle
+		(start 20 25)
+		(end 96 163)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 72 72 72 1))
+		(fill
+			(type none))
+		(uuid f6c1de59-290b-5a84-ac25-caf95bfaed57))
+	(text "To the main board"
+		(exclude_from_sim no)
+		(at 22 29.5 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left bottom))
+		(uuid "c6e1b270-86fd-5147-aa3d-9752f54eedfd"))
+	(symbol
+		(lib_id "neo_v2:Conn_01x04_Pin")
+		(at 50.8 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31427068-f023-5242-9e78-d5f4470a56aa")
+		(property "Reference" "J1"
+			(at 50.8 47.94 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "I²C, to J25"
+			(at 50.8 61.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "neo_v2:PinHeader_1x04_P2.54mm_Horizontal_Riser"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "~"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C91552"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "1x4 right-angle male header 2.54 mm, in stock"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "0f9719a7-a49a-5588-910c-8ff27243b799"))
+		(pin "2"
+			(uuid "41d2c132-1a1e-5428-ade6-3ba52459ddab"))
+		(pin "3"
+			(uuid "3865ceeb-35fd-54f3-8e4b-bda89b033de7"))
+		(pin "4"
+			(uuid "4b6c4f8e-9194-5d61-bf29-55eb60f11f7e"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "J1")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "J2001")
+					(unit 1)))))
+	(label "SDA"
+		(at 55.88 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "7afa0442-72d9-5357-9d71-802398f21133"))
+	(label "SCL"
+		(at 55.88 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "348100ce-5d95-5490-9f8e-9c1756aee744"))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 55.88 55.88 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2144ed8-c70d-5cf1-a250-419b6d2d1e8c")
+		(property "Reference" "#PWR0901"
+			(at 55.88 55.88 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 61.28 55.88 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 55.88 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 55.88 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 55.88 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "fb2fc86c-e526-5aed-96ec-d4ce32ffb629"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0901")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2901")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 55.88 58.42 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ead1a398-4ae4-5dfb-8ca6-09cc72c06fed")
+		(property "Reference" "#PWR0902"
+			(at 55.88 58.42 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 61.28 58.42 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 55.88 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 55.88 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 55.88 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "8455dc1f-b594-5c9b-9ff9-87c2f823bc9a"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0902")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2902")
+					(unit 1)))))
+	(symbol
+		(lib_id "neo_v2:Conn_01x04_Pin")
+		(at 50.8 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bb0d4dcb-35a3-54bd-b5d9-cfe9c9761a18")
+		(property "Reference" "J2"
+			(at 50.8 75.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "support, to J26"
+			(at 50.8 89.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "neo_v2:PinHeader_1x04_P2.54mm_Horizontal_Riser"
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "~"
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C91552"
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "1x4 right-angle male header 2.54 mm, in stock"
+			(at 50.8 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "627ce4a4-0f3d-5a95-85b2-d2140147159d"))
+		(pin "2"
+			(uuid "54e5fec6-7663-52e2-90fe-a770d381a739"))
+		(pin "3"
+			(uuid "99f5f8de-6891-5c8f-9f47-650a2f0bb524"))
+		(pin "4"
+			(uuid "46f1c624-5877-57c9-9856-1872c21393b2"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "J2")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "J2002")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 60.96 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e4036067-d40a-5a57-aaaf-1a8b6f0c6ed5")
+		(property "Reference" "#PWR0903"
+			(at 60.96 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 60.96 94.615 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 60.96 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 60.96 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 60.96 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "6f9ce42e-6f42-507c-9144-088afcfd48bb"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0903")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2903")
+					(unit 1)))))
+	(symbol
+		(lib_id "neo_v2:Conn_01x04_Pin")
+		(at 50.8 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ef070670-8b06-5275-9605-86708c7ee80c")
+		(property "Reference" "J3"
+			(at 50.8 103.82 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "support, to J27"
+			(at 50.8 117.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "neo_v2:PinHeader_1x04_P2.54mm_Horizontal_Riser"
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "~"
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C91552"
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "1x4 right-angle male header 2.54 mm, in stock"
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a2dcb752-188c-54d4-9ec2-77721376e717"))
+		(pin "2"
+			(uuid "d616729a-54cf-5994-b62c-c5083e0a1938"))
+		(pin "3"
+			(uuid "78d96395-08fe-55fa-856d-4a008ea086dd"))
+		(pin "4"
+			(uuid "4d736356-d2ee-5463-8f9a-1027a5909472"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "J3")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "J2003")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 60.96 118.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f041959a-ae65-59a4-8a6a-fdb7ed200b71")
+		(property "Reference" "#PWR0904"
+			(at 60.96 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 60.96 122.555 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 60.96 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 60.96 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 60.96 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "c55f1c4c-85a6-576a-8ade-3060545f58b5"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0904")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2904")
+					(unit 1)))))
+	(text "J1 seen from the front, left to right:\nSDA, SCL, 3.3 V, GND.\nJ2 and J3 only hold the board:\nall their pins are GND."
+		(exclude_from_sim no)
+		(at 22 137 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "a0533095-1259-56c0-ac5e-b382c695a8fb"))
+	(rectangle
+		(start 102 25)
+		(end 200 88)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 72 72 72 1))
+		(fill
+			(type none))
+		(uuid 4578b42e-c470-5cb8-83af-dde94bcbd9db))
+	(text "Eyes: 1 x OLED 0.96 inch, 0x3C"
+		(exclude_from_sim no)
+		(at 104 29.5 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left bottom))
+		(uuid "a38355ba-f93d-59dd-a362-0a1eb2bf6774"))
+	(symbol
+		(lib_id "neo_v2:OLED_0.96_I2C")
+		(at 172.72 54.61 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "461efc33-d160-5604-bacc-4eaf1810f5cd")
+		(property "Reference" "J4"
+			(at 160.02 42.91 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "both eyes"
+			(at 165.72 42.91 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "neo_v2:OLED_0.96_I2C_Flat"
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" ""
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" ""
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "0.96 inch OLED module SSD1306, pins GND VCC SCL SDA, soldered flat"
+			(at 172.72 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "041b8712-3668-5e73-82b0-7396846a25e0"))
+		(pin "2"
+			(uuid "aa85e1dc-64e7-5509-8a58-0fe132a3f582"))
+		(pin "3"
+			(uuid "cc128d2e-f7d6-5e17-ade8-3f800c66327c"))
+		(pin "4"
+			(uuid "eb3b458d-b48d-580c-ba53-618fdba126fe"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "J4")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "J2004")
+					(unit 1)))))
+	(label "SDA"
+		(at 139.7 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "4922518f-11bf-5b7e-80bd-cc389b0b9f57"))
+	(label "SCL"
+		(at 139.7 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "8a1080b4-3b89-532b-9ca5-25420f35cbd7"))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 157.48 54.61 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c745f44f-ac7c-5105-bdd9-05f4487a72ee")
+		(property "Reference" "#PWR0907"
+			(at 157.48 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 152.08 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 157.48 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 157.48 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "298259d1-fca4-5bf8-9f9c-384e3b78ef83"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0907")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2907")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 157.48 58.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb7f9379-5773-53c9-bdd4-43438af96b0c")
+		(property "Reference" "#PWR0908"
+			(at 157.48 58.42 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 152.08 58.42 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 157.48 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 157.48 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "59d7b928-c5aa-58e0-bc4e-cb820c3ca106"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0908")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2908")
+					(unit 1)))))
+	(text "Check your module: some are sold with VCC and GND swapped.\nThe pull-ups of SDA and SCL are on the main board (R3, R4)."
+		(exclude_from_sim no)
+		(at 104 84.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "52871d27-bf63-53af-8dc5-cbaadb08d827"))
+	(rectangle
+		(start 102 93)
+		(end 200 163)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 72 72 72 1))
+		(fill
+			(type none))
+		(uuid dc3ba558-d494-5437-b6bf-a07a77f71dd6))
+	(text "Distance sensor, 0x29"
+		(exclude_from_sim no)
+		(at 104 97.5 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left bottom))
+		(uuid "8b23de02-87cf-536b-980d-9a721eed3321"))
+	(symbol
+		(lib_id "neo_v2:VL53L0X_module")
+		(at 172.72 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "235de63b-e24b-5894-8f5c-1cd31c2d2de2")
+		(property "Reference" "U1"
+			(at 162.56 107.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "VL53L0X module"
+			(at 167.72 107.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "neo_v2:VL53L0X_Module_Flat"
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" ""
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" ""
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "GY-530 VL53L0X module, 25 x 11 mm, soldered flat"
+			(at 172.72 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "1ad1f099-1fc8-5ca0-ad28-728435ede18a"))
+		(pin "2"
+			(uuid "37700e40-a5d8-5533-8ee3-79d069062752"))
+		(pin "3"
+			(uuid "3c32e3a9-112e-5598-a119-60f3e76b8d56"))
+		(pin "4"
+			(uuid "97ffedb3-a4e1-5653-8ab5-ec55b73e649b"))
+		(pin "5"
+			(uuid "4cffaf55-f941-5689-8259-2831c3b3770f"))
+		(pin "6"
+			(uuid "789dbed1-891c-5182-86d0-2d53543f373f"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "U1")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "U2001")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 160.02 111.76 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db8b282a-e641-5569-b171-aee28c7ee5c6")
+		(property "Reference" "#PWR0909"
+			(at 160.02 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 154.62 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "151a6153-dbd7-512e-ad1e-4e2badedf69d"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0909")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2909")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 114.3 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "30c17b9e-8bef-52f0-85c2-373d257cec6e")
+		(property "Reference" "#PWR0910"
+			(at 160.02 114.3 90)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 154.62 114.3 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 160.02 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 160.02 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 160.02 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "40a195ab-0ae1-555c-9b50-2f441ed65b99"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0910")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2910")
+					(unit 1)))))
+	(label "SCL"
+		(at 139.7 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "4662cb5c-4c3f-51b7-ba00-0c173be8ca47"))
+	(label "SDA"
+		(at 139.7 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "f969511b-d2cc-5c7a-a38c-4fb8625e8ff0"))
+	(no_connect
+		(at 160.02 121.92)
+		(uuid "2431d0ed-b419-5ec5-9c66-948e08d86f58"))
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 128.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4e8d82e3-09cf-5e89-9492-2e40ff8fcc1e")
+		(property "Reference" "R1"
+			(at 151.765 127.127 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "10k"
+			(at 151.765 129.413 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2930231"
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "FRC0805J103TS, in stock"
+			(at 149.86 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "10f5a3a8-cf15-5984-b7d6-7a7bf8d671b7"))
+		(pin "2"
+			(uuid "56e1817a-d4c7-5cb8-8ff5-4711533e5dec"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "R1")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "R2001")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 149.86 132.08 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "12287728-3f63-521f-aa34-93b583832bd2")
+		(property "Reference" "#PWR0911"
+			(at 149.86 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 149.86 136.525 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 149.86 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 149.86 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 149.86 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f413b421-7dac-5c9f-a073-dc3db73eb48b"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0911")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2911")
+					(unit 1)))))
+	(text "OLED and sensor have different addresses: no I²C switch needed.\nFit one distance sensor only: this one, or the one on the nose.\nWithout it: leave U1 and R1 empty."
+		(exclude_from_sim no)
+		(at 104 159.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "406898b5-76bd-5bb9-87a4-8a47d9d1b964"))
+	(rectangle
+		(start 206 25)
+		(end 277 88)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 72 72 72 1))
+		(fill
+			(type none))
+		(uuid ffc2cc2a-2733-5250-a29a-e432f3ae916b))
+	(text "Supply"
+		(exclude_from_sim no)
+		(at 208 29.5 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left bottom))
+		(uuid "3c9ba9c3-877e-5556-9da2-d1341199f0fc"))
+	(symbol
+		(lib_id "Device:C")
+		(at 223.52 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4a445562-1acd-5e7c-a5e3-25a2cedb8033")
+		(property "Reference" "C1"
+			(at 226.441 52.197 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100nF"
+			(at 226.441 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C314285"
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "0805B104J500CT, in stock"
+			(at 223.52 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ac45f733-81f3-5ba1-8939-a7ac0093faa1"))
+		(pin "2"
+			(uuid "09726da1-849c-51c0-a7c2-b7ccefa73147"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "C1")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "C2001")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 248.92 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "85b4106a-47c2-548a-b0a2-591fe70e4338")
+		(property "Reference" "C2"
+			(at 251.841 52.197 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "10µF"
+			(at 251.841 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C386085"
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "TMK212BBJ106KG-T 25 V, in stock"
+			(at 248.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "d6f4f882-c69b-5bda-9ac7-f1dcfd006ae0"))
+		(pin "2"
+			(uuid "4472e553-fa55-5d2b-b8a6-8d160b5fb8c0"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "C2")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "C2002")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 223.52 49.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "14a075cf-0cf1-52a2-a89d-50edd92ca490")
+		(property "Reference" "#PWR0912"
+			(at 223.52 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 223.52 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 223.52 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 223.52 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 223.52 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b5438530-2571-5241-b480-d4f070143a8e"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0912")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2912")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 223.52 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de855910-ff4f-5fc1-bef9-80f14f717a23")
+		(property "Reference" "#PWR0913"
+			(at 223.52 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 223.52 61.595 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 223.52 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 223.52 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 223.52 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "1f7a5b04-66c9-5c10-8578-32ef1952d6c1"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0913")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2913")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 248.92 49.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "48588a0e-02b8-5ecc-814f-d4a5940e723f")
+		(property "Reference" "#PWR0914"
+			(at 248.92 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 248.92 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 248.92 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 248.92 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 248.92 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "50c8e604-1250-56ac-bd09-2fbe4a8cedbe"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0914")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2914")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 248.92 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e87c3278-1380-5fb6-8ffa-b46fb6945643")
+		(property "Reference" "#PWR0915"
+			(at 248.92 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 248.92 61.595 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 248.92 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 248.92 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 248.92 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a1232a51-fc75-5968-bd2f-f3f33406a543"))
+		(instances
+			(project "neo_one_oled_riser"
+				(path "/7efe8972-9be5-5857-978f-f539224b3765"
+					(reference "#PWR0915")
+					(unit 1)))
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126/d6e7aa0c-7f3e-5be0-b99f-380206953033"
+					(reference "#PWR2915")
+					(unit 1)))))
+	(rectangle
+		(start 206 93)
+		(end 277 163)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 72 72 72 1))
+		(fill
+			(type none))
+		(uuid a00d63e7-d091-56c0-9656-179bb0c846db))
+	(text "Camera"
+		(exclude_from_sim no)
+		(at 208 97.5 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left bottom))
+		(uuid "0ab0babb-742f-5477-8572-bd88ad72f037"))
+	(text "No wire on this board: the camera ribbon\ngoes straight to the ESP32-CAM.\n\nPath: ESP32-CAM, slot at the bottom,\nup behind the riser, over the top;\nthe camera hangs in front, on tape.\n\nCamera OV2640, 24 pins,\nribbon of 120 mm or more.\n\nBefore the ribbon goes up: cut the pins\nbehind the riser flush, and tape them."
+		(exclude_from_sim no)
+		(at 208 138 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "ae1a56ff-f5b6-5db0-9a4e-6bdcb815c90f"))
+	(wire
+		(pts
+			(xy 55.88 78.74)
+			(xy 60.96 78.74))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "198553bf-9edf-58a5-a7c1-4ba0877e2a74"))
+	(wire
+		(pts
+			(xy 55.88 81.28)
+			(xy 60.96 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "4e7584fb-a451-5288-b10b-46aa3de07ac3"))
+	(wire
+		(pts
+			(xy 55.88 83.82)
+			(xy 60.96 83.82))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f0cd5a34-e70c-5e97-8bcd-a8f191b2a9d8"))
+	(wire
+		(pts
+			(xy 55.88 86.36)
+			(xy 60.96 86.36))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "dd9fa8d2-08dd-5af3-a42e-a455000946c9"))
+	(wire
+		(pts
+			(xy 55.88 106.68)
+			(xy 60.96 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "300dd776-0577-5216-8415-cb3b314763bf"))
+	(wire
+		(pts
+			(xy 55.88 109.22)
+			(xy 60.96 109.22))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "922b7962-4c07-511e-a28c-c0b9b0662e10"))
+	(wire
+		(pts
+			(xy 55.88 111.76)
+			(xy 60.96 111.76))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "bc2df119-228e-5f39-8671-fee6e058ad7c"))
+	(wire
+		(pts
+			(xy 55.88 114.3)
+			(xy 60.96 114.3))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "676c13e0-42c4-59fe-9a83-063a2506390f"))
+	(wire
+		(pts
+			(xy 60.96 78.74)
+			(xy 60.96 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "8873a34c-9d11-5e40-9288-385500e6f97a"))
+	(wire
+		(pts
+			(xy 60.96 81.28)
+			(xy 60.96 83.82))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "20862850-81aa-5422-a3ae-86c5131e27d3"))
+	(wire
+		(pts
+			(xy 60.96 83.82)
+			(xy 60.96 86.36))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "19789011-8276-5eb3-9c1e-91b769c90b53"))
+	(wire
+		(pts
+			(xy 60.96 86.36)
+			(xy 60.96 90.17))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "22c06c68-f7d5-5fb3-aa24-5bf65cf44e92"))
+	(wire
+		(pts
+			(xy 60.96 106.68)
+			(xy 60.96 109.22))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f3dca890-d0b5-5dc7-a16d-5406168ddb60"))
+	(wire
+		(pts
+			(xy 60.96 109.22)
+			(xy 60.96 111.76))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "24a32e5f-b5ef-582c-8584-8f45dacd9666"))
+	(wire
+		(pts
+			(xy 60.96 111.76)
+			(xy 60.96 114.3))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "055838ac-b40b-56b5-b72a-f682329140f7"))
+	(wire
+		(pts
+			(xy 60.96 114.3)
+			(xy 60.96 118.11))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f3f1508d-484b-53e0-9c49-1552fe5d788a"))
+	(wire
+		(pts
+			(xy 139.7 46.99)
+			(xy 157.48 46.99))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "acaae8c8-bf39-572f-ba99-d566d451c463"))
+	(wire
+		(pts
+			(xy 139.7 50.8)
+			(xy 157.48 50.8))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "11770b31-fa5b-5da0-9e95-a8097e0c4f84"))
+	(wire
+		(pts
+			(xy 139.7 116.84)
+			(xy 160.02 116.84))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "a7094b7e-acc2-5dd9-871e-965d3808ba31"))
+	(wire
+		(pts
+			(xy 139.7 119.38)
+			(xy 160.02 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "074f3590-b151-54cf-bf79-86e2e43433ea"))
+	(wire
+		(pts
+			(xy 149.86 124.46)
+			(xy 160.02 124.46))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e441361d-0d2b-5365-82a6-361e3a493488"))
+	(junction
+		(at 60.96 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "347c5d9f-1ff4-5b08-9b2d-70984f227dae"))
+	(junction
+		(at 60.96 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "50e8c223-d0fe-5437-bb3a-475697058c0e"))
+	(junction
+		(at 60.96 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fa3b5613-2c9b-5c29-8fcc-f702955456c9"))
+	(junction
+		(at 60.96 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e753adf4-4477-5b84-869b-aac6e7296b61"))
+	(junction
+		(at 60.96 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54db833a-485c-54f8-83e1-5a890b6b11ee"))
+	(junction
+		(at 60.96 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "87ad7d0f-e0fc-5cd6-817d-0124220ec560"))
+	(sheet_instances
+		(path "/"
+			(page "1")))
+	(embedded_fonts no))

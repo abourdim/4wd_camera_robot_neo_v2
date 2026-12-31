@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><title>4WD camera robot NEO v2</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #ddd;padding-bottom:.2em;margin-top:1.6em}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.3em .6em;vertical-align:top}th{background:#f1efe8;text-align:left}
+code{background:#f1efe8;padding:0 .25em;border-radius:3px}pre{background:#f1efe8;padding:.7em;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="4wd-camera-robot-neo-v2">4WD camera robot NEO v2</h1>
+<p>Second version of the NEO robot: <strong>two 18650 cells in series</strong>, charged outside the robot, <strong>6 V motors</strong>, a real 5 V supply for the
+lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started on 31 December 2026 from
+<a href="https://github.com/abourdim/4wd_camera_robot_neo">4wd_camera_robot_neo</a> (v1). v1 is not changed, and v2 does not need its folder.</p>
+<p><img alt="Layout plan of the main board" src="docs/png/neo_v2_board_layout.png" /></p>
+<h2 id="status">Status</h2>
+<p>31 December 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chassis</td>
+<td><a href="chassis.svg"><code>chassis.svg</code></a>, 134.9 × 167.8 mm</td>
+</tr>
+<tr>
+<td>Layout of the main board on this chassis</td>
+<td>done, <strong>to validate</strong></td>
+</tr>
+<tr>
+<td>Main board, schematic</td>
+<td>drawn, KiCad checks clean, <strong>to validate</strong></td>
+</tr>
+<tr>
+<td>Main board, PCB</td>
+<td>the file contains the chassis. Parts and tracks: after the OK and the <a href="docs/design.html#11-to-measure-to-buy-to-test">measures of a battery holder</a></td>
+</tr>
+<tr>
+<td>Five risers for the eyes</td>
+<td>schematic and board done, <strong>to validate</strong>: <a href="docs/risers.html">risers</a></td>
+</tr>
+<tr>
+<td>Order files</td>
+<td>after validation</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>made: <a href="firmware/README.html">firmware</a>. Compiles, passes its simulation. <strong>Do not flash the v1 firmware on v2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Nothing has been built or tested on real hardware yet.</p>
+<h2 id="new-against-v1">New against v1</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery</td>
+<td>one 18650, charged on the board</td>
+<td>two 18650 in series, 6.0 to 8.4 V, charged outside</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td>N20, 3 V</td>
+<td>N20, 6 V, 300 rpm</td>
+</tr>
+<tr>
+<td>NeoPixels, servos</td>
+<td>on the cell, 3.0 to 4.2 V</td>
+<td>steady 5 V</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>cell protection chip</td>
+<td>fuse, reverse block, low-battery cut-off, each cell is measured</td>
+</tr>
+<tr>
+<td>Eyes</td>
+<td>2 OLEDs on the board</td>
+<td>on a riser: two OLEDs, or one with both eyes</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>on the ESP32-CAM</td>
+<td>on top of the riser, or on the ESP32-CAM</td>
+</tr>
+<tr>
+<td>Distance sensor</td>
+<td>on the nose</td>
+<td>on the nose or on the riser</td>
+</tr>
+<tr>
+<td>USB-C</td>
+<td>charge and data</td>
+<td>programming only</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>134.9 × 157.8 mm</td>
+<td>134.9 × 167.8 mm: front 5 mm forward, rear 5 mm back</td>
+</tr>
+</tbody>
+</table>
+<p>The same as v1: ESP32-CAM, 24 NeoPixels at the same places on the round corners, motor drivers, sensors, I²C addresses, buttons, bumpers.</p>
+<h2 id="open-it-in-kicad-9">Open it in KiCad 9</h2>
+<p>Open <strong><code>kicad/4wd_camera_robot_neo_v2.kicad_pro</code></strong>.</p>
+<ul>
+<li><strong>Schematic editor:</strong> page 1 is the main board, pages 2 to 6 are the five risers (hierarchy on the left).</li>
+<li><strong>Riser boards:</strong> in the main KiCad window, open the folder <code>risers</code> in the tree on the left, then double-click a <code>.kicad_pcb</code>. KiCad
+  has one board per project, so each riser is also a small project of its own.</li>
+<li><strong>PCB editor of the main project:</strong> the chassis with its holes, no parts yet.</li>
+</ul>
+<h2 id="folders">Folders</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chassis.svg</code>, <code>chassis.lbrn2</code></td>
+<td>the chassis: drawing and LightBurn file</td>
+</tr>
+<tr>
+<td><a href="missing_parts_to_order_31122026.html"><code>missing_parts_to_order_31122026.html</code></a></td>
+<td>what is still to order, with quantities and prices</td>
+</tr>
+<tr>
+<td><code>kicad/</code></td>
+<td>the main project: <code>4wd_camera_robot_neo_v2.kicad_pro / .kicad_sch / .kicad_pcb</code></td>
+</tr>
+<tr>
+<td><code>kicad/risers/</code></td>
+<td>the five risers: <code>eyes_riser</code>, <code>one_oled_riser</code>, <code>eyes_riser_light</code>, <code>one_oled_riser_light</code>, <code>eyes_only_light</code></td>
+</tr>
+<tr>
+<td><code>kicad/kicad_parts/</code></td>
+<td>symbols, footprints and 3D models: the v1 library, unchanged, and the new parts of v2</td>
+</tr>
+<tr>
+<td><code>kicad/outputs/</code></td>
+<td>schematic PDFs, parts list with order numbers, KiCad check reports</td>
+</tr>
+<tr>
+<td><code>kicad/scripts/</code></td>
+<td><code>md2html.py</code>, makes the HTML pages</td>
+</tr>
+<tr>
+<td><code>firmware/</code></td>
+<td>the <a href="firmware/README.html">firmware</a> and its <code>launch.sh</code>: robot, board tests</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td><a href="docs/design.html">design</a> (power, connections, layout, parts, safety) and <a href="docs/risers.html">risers</a> (which one, dimensions, weights, soldering)</td>
+</tr>
+</tbody>
+</table>
+<p>Every page has an HTML twin. After editing a <code>.md</code> file: <code>python3 kicad/scripts/md2html.py README.md docs/design.md docs/risers.md firmware/README.md</code>.</p>
+<h2 id="safety">Safety</h2>
+<ul>
+<li>Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.</li>
+<li>Cells in the holders <strong>or</strong> a pack on J3, never both.</li>
+<li>Never replace the fuse F1 by a wire or a bigger fuse.</li>
+</ul><footer>Generated from README.md by kicad/scripts/md2html.py. Edit the .md file, then run the script again.</footer></body></html>

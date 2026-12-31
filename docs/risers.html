@@ -1,0 +1,531 @@
+<!doctype html><html><head><meta charset="utf-8"><title>NEO v2: the risers</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #ddd;padding-bottom:.2em;margin-top:1.6em}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.3em .6em;vertical-align:top}th{background:#f1efe8;text-align:left}
+code{background:#f1efe8;padding:0 .25em;border-radius:3px}pre{background:#f1efe8;padding:.7em;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="neo-v2-the-risers">NEO v2: the risers</h1>
+<p>The eyes of the robot stand on a small board, the riser, that plugs into the main board. There are five risers, and one way
+to do without. This page: which one to choose, the KiCad projects, dimensions, weights, soldering, ordering.</p>
+<p><img alt="All the risers side by side, same scale" src="png/neo_v2_all_risers.png" /></p>
+<p><strong>State on 31 December 2026:</strong> the five boards are drawn and checked with KiCad 9, 0 errors. None has been made or tested yet.
+The robot itself: <a href="../README.html">README</a>, <a href="design.html">design</a>.</p>
+<h2 id="1-which-one">1. Which one?</h2>
+<table>
+<thead>
+<tr>
+<th>What matters to you</th>
+<th>Take</th>
+<th>Weight on the robot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As light as possible, with camera and sensor on top</td>
+<td><strong>One OLED, light</strong></td>
+<td>9 g</td>
+</tr>
+<tr>
+<td>Two screens, and light</td>
+<td><strong>Two eyes, light</strong></td>
+<td>14 g</td>
+</tr>
+<tr>
+<td>The steadiest camera picture</td>
+<td><strong>Two eyes</strong> or <strong>One OLED</strong>, normal</td>
+<td>22 g or 14 g</td>
+</tr>
+<tr>
+<td>No long camera ribbon</td>
+<td><strong>Eyes only, light</strong></td>
+<td>13 g</td>
+</tr>
+<tr>
+<td>No board to order</td>
+<td><strong>One OLED straight in J25</strong></td>
+<td>7 g</td>
+</tr>
+</tbody>
+</table>
+<p>These weights count the camera and the distance sensor too, wherever they sit. All versions use the same sockets and the same
+firmware, so you can change later.</p>
+<h2 id="2-in-kicad">2. In KiCad</h2>
+<p>Open the main project, <code>kicad/4wd_camera_robot_neo_v2.kicad_pro</code>:</p>
+<ul>
+<li><strong>Schematics:</strong> in the schematic editor, the five risers are pages 2 to 6 of the hierarchy, on the left. In the main project their
+  parts have other numbers: R1 of the first riser is R1001, of the second R2001, and so on.</li>
+<li><strong>Boards:</strong> KiCad has one board per project. In the main KiCad window, open the folder <code>risers</code> in the tree on the left, then
+  double-click the <code>.kicad_pcb</code> of the riser.</li>
+</ul>
+<p>Each riser is also a project of its own, with the same files. Use it to order the board:</p>
+<table>
+<thead>
+<tr>
+<th>Riser</th>
+<th>Project file</th>
+<th>Schematic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two eyes</td>
+<td><code>kicad/risers/eyes_riser/neo_eyes_riser.kicad_pro</code></td>
+<td><a href="../kicad/outputs/neo_eyes_riser_schematic.pdf">PDF</a> · <a href="png/neo_v2_schematic_3_eyes_riser.png">picture</a></td>
+</tr>
+<tr>
+<td>One OLED</td>
+<td><code>kicad/risers/one_oled_riser/neo_one_oled_riser.kicad_pro</code></td>
+<td><a href="../kicad/outputs/neo_one_oled_riser_schematic.pdf">PDF</a> · <a href="png/neo_v2_schematic_4_one_oled_riser.png">picture</a></td>
+</tr>
+<tr>
+<td>Two eyes, light</td>
+<td><code>kicad/risers/eyes_riser_light/neo_eyes_riser_light.kicad_pro</code></td>
+<td><a href="../kicad/outputs/neo_eyes_riser_light_schematic.pdf">PDF</a></td>
+</tr>
+<tr>
+<td>One OLED, light</td>
+<td><code>kicad/risers/one_oled_riser_light/neo_one_oled_riser_light.kicad_pro</code></td>
+<td><a href="../kicad/outputs/neo_one_oled_riser_light_schematic.pdf">PDF</a></td>
+</tr>
+<tr>
+<td>Eyes only, light</td>
+<td><code>kicad/risers/eyes_only_light/neo_eyes_only_light.kicad_pro</code></td>
+<td><a href="../kicad/outputs/neo_eyes_only_light_schematic.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Every riser has a schematic and a routed board. In the board editor, <strong>Alt+3</strong> shows the board in 3D.</li>
+<li>The light projects explain themselves: a box with notes on the schematic, and the dimensions on the board (layer
+  <code>User.Drawings</code>, not part of the order files).</li>
+<li>The parts come from <code>kicad/kicad_parts/</code>. Move or copy the folder <code>kicad</code> as a whole.</li>
+</ul>
+<h2 id="3-what-they-share">3. What they share</h2>
+<ul>
+<li>Three 1 × 4 sockets on the main board. <strong>J25</strong> carries the signals; <strong>J26</strong> and <strong>J27</strong> only hold the riser, all their pins are GND.</li>
+<li>J25 seen from the front, left to right: SDA, SCL, 3.3 V, GND.</li>
+<li><strong>Switch the robot off</strong> before plugging or unplugging a riser.</li>
+<li>The robot finds out by itself what is plugged in: an answer at address 0x71 means two screens, else one
+  (<a href="design.html#9-firmware">firmware, section 9</a>).</li>
+<li>The modules are at the same height on every riser:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Height above the main board</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.5 mm</td>
+<td>top of the sockets J25 to J27; the plastic of the 90° headers rests on it</td>
+</tr>
+<tr>
+<td>8.8 mm</td>
+<td>bottom edge of the riser</td>
+</tr>
+<tr>
+<td>12.54 mm</td>
+<td>solder row of the headers</td>
+</tr>
+<tr>
+<td>14 to 16 mm</td>
+<td>slot for the camera ribbon, 14 mm wide</td>
+</tr>
+<tr>
+<td>16.4 to 44.2 mm</td>
+<td>OLED modules, 27.3 × 27.8 mm, pins at 17.9 mm</td>
+</tr>
+<tr>
+<td>44.8 to 56.8 mm</td>
+<td>VL53L0X module, pins at 46.07 mm</td>
+</tr>
+<tr>
+<td>57.7 to 66.3 mm</td>
+<td>camera head, lens at 62 mm</td>
+</tr>
+<tr>
+<td>67.2 mm</td>
+<td>top edge: the ribbon folds over it. Normal risers have two ears up to 68.6 mm that keep it in place</td>
+</tr>
+</tbody>
+</table>
+<p>"Eyes only" ends at 21.3 mm; its two OLEDs reach 44.2 mm like the others.</p>
+<h2 id="4-the-normal-risers">4. The normal risers</h2>
+<p>Boards of 1.6 mm with a ground plane.</p>
+<p><img alt="Both normal risers in place, 3D" src="png/neo_v2_risers_3d.png" /></p>
+<h3 id="two-eyes-kicadriserseyes_riser">Two eyes (<code>kicad/risers/eyes_riser/</code>)</h3>
+<p><img alt="Two-eye riser, KiCad board" src="png/neo_v2_riser_two_eyes_board.png" /></p>
+<p><a href="png/neo_v2_riser_two_eyes.png">Plan and side view</a></p>
+<ul>
+<li>57.2 × 59.8 mm, 2 layers. All small parts on the back.</li>
+<li>Both OLEDs answer at 0x3C, so a PCA9546A switch (address <strong>0x71</strong>) connects one at a time: channel 0 = left eye,
+  1 = right eye (as v1), <strong>2 = VL53L0X</strong>, 3 = free. Left and right are those of the robot.</li>
+<li>Address 0x71 and not 0x70, because 0x70 is the all-call address of the PCA9685.</li>
+<li>One PCB, two versions. Without the distance sensor, leave U2, R5, R6 and R8 empty.</li>
+</ul>
+<h3 id="one-oled-kicadrisersone_oled_riser">One OLED (<code>kicad/risers/one_oled_riser/</code>)</h3>
+<p><img alt="One-OLED riser, KiCad board" src="png/neo_v2_riser_one_oled_board.png" /></p>
+<p><a href="png/neo_v2_riser_one_oled.png">Plan, ribbon and wiring</a></p>
+<ul>
+<li>40.0 × 59.8 mm, 2 layers.</li>
+<li>One OLED (0x3C) with both eyes drawn on it, and the VL53L0X (0x29). The addresses are different, so both sit directly on
+  the main I²C bus: <strong>no chip</strong>. One resistor (XSHUT pull-up) and two capacitors.</li>
+<li>Without the distance sensor, leave U1 and R1 empty.</li>
+<li>Lower alternative, not kept: camera and sensor side by side, 11 mm less high, but the camera is then not centred.</li>
+</ul>
+<h2 id="5-the-light-risers">5. The light risers</h2>
+<p><img alt="The three light risers, boards and weights" src="png/neo_v2_light_risers.png" /></p>
+<p><a href="png/neo_v2_light_risers_3d.png">3D view in place</a></p>
+<p>"Two eyes, light" and "One OLED, light" have exactly the circuit of the normal risers. "Eyes only" is the two-eye circuit without
+the distance sensor. What changes is the board:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Normal</th>
+<th>Light</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thickness</td>
+<td>1.6 mm</td>
+<td><strong>0.8 mm</strong>, to choose in the order form (the usual default is 1.6 mm)</td>
+</tr>
+<tr>
+<td>Size, two eyes</td>
+<td>57.2 × 59.8 mm</td>
+<td>39.4 × 58.4 mm; eyes only 39.4 × 12.5 mm</td>
+</tr>
+<tr>
+<td>Size, one OLED</td>
+<td>40.0 × 59.8 mm</td>
+<td>29.2 × 58.4 mm</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>full plate</td>
+<td>a frame, with a window behind the OLEDs; "eyes only" is a plain bar</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>ground plane on both sides</td>
+<td>tracks only: 0.4 mm for 3.3 V and GND, 0.2 mm for the signals</td>
+</tr>
+<tr>
+<td>Supports J2 and J3</td>
+<td>4 pins each</td>
+<td>2 pins each: one 1 × 4 header cut in two</td>
+</tr>
+<tr>
+<td>Holes used in J26 and J27</td>
+<td>all 4</td>
+<td>two eyes and eyes only: the 2 outer ones. One OLED: the 2 inner ones. The others stay empty</td>
+</tr>
+<tr>
+<td>Chip of the two-eye riser</td>
+<td>on the back, beside the ribbon</td>
+<td>on the back, just above the slot, <strong>under the ribbon</strong></td>
+</tr>
+<tr>
+<td>Top edge</td>
+<td>two ears hold the ribbon</td>
+<td>no ears: hold the ribbon with tape</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Dimensions of the three light risers" src="png/neo_v2_light_risers_dimensions.png" /></p>
+<h3 id="eyes-only-kicadriserseyes_only_light">Eyes only (<code>kicad/risers/eyes_only_light/</code>)</h3>
+<ul>
+<li>No tower: the camera stays on the ESP32-CAM with its own short ribbon, as on v1. The distance sensor goes on the nose, in J23
+  (VL53L0X) or J24 (HC-SR04P).</li>
+<li>It has the lightest board (0.7 g, about 11 g with its two OLEDs). With the camera and the sensor, which then sit
+  elsewhere, the robot is only about 1 g lighter than with "Two eyes, light". The real gain: no long ribbon, and nothing high
+  that can shake.</li>
+</ul>
+<h3 id="stiffness">Stiffness</h3>
+<p>The camera stands on top of a thin frame, so it can swing. First vibration, <strong>calculated, not measured</strong>; higher is stiffer:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>0.8 mm</th>
+<th>0.8 mm, OLED taped to the frame</th>
+<th>1.0 mm</th>
+<th>Normal riser, 1.6 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two eyes</td>
+<td>49 Hz</td>
+<td>67 Hz</td>
+<td>59 Hz</td>
+<td>83 Hz</td>
+</tr>
+<tr>
+<td>One OLED</td>
+<td>43 Hz</td>
+<td>59 Hz</td>
+<td>54 Hz</td>
+<td>89 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>If the camera picture shakes:</p>
+<ol>
+<li>Put foam tape between the back of each OLED and the upright behind it. The gap is 2.5 mm, so take tape of about 3 mm.</li>
+<li>If it still shakes, order the same files in <strong>1.0 mm</strong>: 0.3 g more.</li>
+</ol>
+<p>Hold a light riser by its bottom bar when you plug or unplug it, not by the tower.</p>
+<p>The calculation is a simple beam: a strip held at its foot by the headers, with the modules as weights on it. It is good for
+comparing the boards, not for exact values.</p>
+<h3 id="not-kept">Not kept</h3>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6 mm board</td>
+<td>saves only 0.3 g more, and falls to 31 to 35 Hz</td>
+</tr>
+<tr>
+<td>The normal shape in 0.8 mm</td>
+<td>5.5 g and 3.6 g: more than three times the weight of the frames</td>
+</tr>
+<tr>
+<td>The chip on the tower, or beside the slot</td>
+<td>no room for the tracks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-one-oled-without-a-riser">6. One OLED without a riser</h2>
+<p>A single OLED can go straight into J25. The pins supplied with the module are straight and would lay it flat, so solder a <strong>90° 1 × 4
+header</strong> (C91552, in stock) on its <strong>back</strong>, pins down. The screen then stands from about 11 to 39 mm above the main board, 5 mm lower
+than on a riser. Compare the pin names first: SDA, SCL, 3.3 V, GND from the left, seen from the front.</p>
+<p>Camera on the ESP32-CAM, distance sensor on the nose.</p>
+<h2 id="7-weights">7. Weights</h2>
+<p>In grams:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Board</th>
+<th>OLED</th>
+<th>Sensor</th>
+<th>Camera, ribbon</th>
+<th>Headers, small parts</th>
+<th>Riser complete</th>
+<th>On the robot, camera and sensor included</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two eyes</td>
+<td>9.3</td>
+<td>9.0</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>1.3</td>
+<td><strong>22</strong></td>
+<td>22</td>
+</tr>
+<tr>
+<td>One OLED</td>
+<td>6.1</td>
+<td>4.5</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>1.1</td>
+<td><strong>14</strong></td>
+<td>14</td>
+</tr>
+<tr>
+<td>Two eyes, light</td>
+<td>1.5</td>
+<td>9.0</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>1.0</td>
+<td><strong>14</strong></td>
+<td>14</td>
+</tr>
+<tr>
+<td>One OLED, light</td>
+<td>1.1</td>
+<td>4.5</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>0.8</td>
+<td><strong>9</strong></td>
+<td>9</td>
+</tr>
+<tr>
+<td>Eyes only, light</td>
+<td>0.7</td>
+<td>9.0</td>
+<td>–</td>
+<td>–</td>
+<td>0.9</td>
+<td><strong>11</strong></td>
+<td>13</td>
+</tr>
+<tr>
+<td>One OLED in J25</td>
+<td>–</td>
+<td>4.5</td>
+<td>–</td>
+<td>–</td>
+<td>0.3</td>
+<td><strong>5</strong></td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Boards:</strong> calculated from the KiCad files. Board area × thickness × 1.85 g/cm³, plus the copper (35 µm) and the solder mask.</li>
+<li><strong>Modules:</strong> estimates. Shops give 4.2 g and 5 g for similar 0.96 inch OLED modules; the sensor and the camera are estimated from
+  their size.</li>
+<li>On the light risers, the OLEDs are now half of the weight or more. Weigh one of yours to know better.</li>
+</ul>
+<h2 id="8-parts">8. Parts</h2>
+<p>For one riser. Everything is in the stock, with order numbers in <a href="../kicad/outputs/neo_v2_parts.csv">neo_v2_parts.csv</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>LCSC</th>
+<th>Two eyes, normal or light</th>
+<th>One OLED, normal or light</th>
+<th>Eyes only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLED 0.96 inch, I²C, 4 pins</td>
+<td>–</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VL53L0X module (option)</td>
+<td>–</td>
+<td>1</td>
+<td>1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PCA9546A</td>
+<td>C149507</td>
+<td>1</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4.7 kΩ, 0805</td>
+<td>C17673</td>
+<td>6 (4 without the sensor)</td>
+<td>–</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10 kΩ, 0805</td>
+<td>C2930231</td>
+<td>2 (1 without the sensor)</td>
+<td>1 (0 without the sensor)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>100 nF, 0805</td>
+<td>C314285</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10 µF, 0805</td>
+<td>C386085</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1 × 4 header, 90°</td>
+<td>C91552</td>
+<td>3 normal, 2 light</td>
+<td>3 normal, 2 light</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>To buy: the boards, and one camera with a long ribbon (not for "Eyes only").</p>
+<h2 id="9-soldering">9. Soldering</h2>
+<ol>
+<li>Small parts on the back, the chip first.</li>
+<li>The 90° headers: plastic on the <strong>back</strong>, pins down. Light risers: cut one 1 × 4 header in two for J2 and J3. Plug the headers into
+   the sockets of the main board while you solder, so that they stay in line.</li>
+<li>OLED and VL53L0X on the <strong>front</strong>, straight pins. First compare the pin names of each module with the names printed on
+   the riser: some OLEDs are sold with 3.3 V and GND swapped.</li>
+<li>Cut every pin flush on the back where the ribbon passes, and tape them. On the light two-eye riser, tape the chip too.</li>
+<li>Light risers: foam tape between OLED and frame.</li>
+<li>Smooth the slot and the top edge, or tape them. Then the ribbon, and the camera on double-sided tape.</li>
+</ol>
+<h2 id="10-camera-and-ribbon">10. Camera and ribbon</h2>
+<p>The camera sits on top of the riser and looks over everything. The ribbon leaves the ESP32-CAM towards its antenna, turns
+back over the module, goes through the slot, up behind the riser and over the top; the camera hangs in front.</p>
+<ul>
+<li>Path: about 105 to 110 mm (calculated). Use an <strong>OV2640 for ESP32-CAM, 24 pins, with a ribbon of 120 mm or more</strong>. The usual
+  one is about 20 mm; 75 mm is too short.</li>
+<li>The picture may arrive upside down: the firmware turns it.</li>
+<li>A ribbon this long is at the limit of what the camera bus likes. Test it before ordering the boards. A slower camera
+  clock can help.</li>
+<li>The slot takes a ribbon up to 14 mm wide.</li>
+</ul>
+<h2 id="11-distance-sensor-riser-or-nose">11. Distance sensor: riser or nose</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Riser</th>
+<th>Nose (J23, or HC-SR04P on J24)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>protected, one thing to plug, clean front</td>
+<td>sees low obstacles</td>
+</tr>
+<tr>
+<td>Against</td>
+<td>can miss things lower than about 5 cm, close to the robot</td>
+<td>exposed</td>
+</tr>
+</tbody>
+</table>
+<p>Fit <strong>one</strong> sensor only. On the riser it stands about 56 mm behind the nose sensor: the firmware subtracts that.</p>
+<h2 id="12-ordering">12. Ordering</h2>
+<ul>
+<li><strong>Test first</strong>: the ribbon direction on the ESP32-CAM, a camera with a 120 mm ribbon, and the pin names of your modules
+  (<a href="design.html#11-to-measure-to-buy-to-test">list, section 11</a>). "Eyes only" needs only the last one.</li>
+<li>The order files are not made yet. To make them yourself: open the board, then the Fabrication Toolkit plugin as for v1, or
+  <strong>File → Fabrication Outputs → Gerbers</strong> and <strong>Drill Files</strong>.</li>
+<li>In the order form: 2 layers. Thickness <strong>1.6 mm</strong> for the normal risers, <strong>0.8 mm</strong> for the light ones.</li>
+<li>The dimensions on <code>User.Drawings</code> are for you: that layer does not belong in the order.</li>
+</ul>
+<h2 id="13-checks">13. Checks</h2>
+<p>With KiCad 9.0.8, on the five risers, alone and as pages of the main project: electrical rules 0, board rules 0, missing connections 0, differences between schematic and
+board 0. Reports: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>.</p>
+<p>Compared by program with a list written by hand:</p>
+<ul>
+<li>every connection, on the five boards;</li>
+<li>J1 of every riser on J25, the supports on holes of J26 and J27;</li>
+<li>OLEDs and sensor in the same places on normal and light risers;</li>
+<li>the circuit of the two light versions, equal to the normal ones.</li>
+</ul>
+<p>Fit checked in 3D with the ESP32-CAM, the sockets and the two cells, the normal risers also with the standing IMU behind them. Not done: anything on real hardware.</p><footer>Generated from risers.md by kicad/scripts/md2html.py. Edit the .md file, then run the script again.</footer></body></html>

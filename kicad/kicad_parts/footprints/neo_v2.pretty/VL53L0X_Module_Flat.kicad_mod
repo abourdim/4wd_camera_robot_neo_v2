@@ -1,0 +1,285 @@
+(footprint "VL53L0X_Module_Flat"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Distance sensor module VL53L0X (GY-530), about 25.3 x 12 mm with its two ears, mounted flat, pins at the bottom, sensor to the front. From the front: 1 VIN, 2 GND, 3 SCL, 4 SDA, 5 GPIO1, 6 XSHUT")
+	(tags "vl53l0x tof distance laser")
+	(property "Reference" "REF**"
+		(at 6.35 -6.5 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Value" "VL53L0X_Module_Flat"
+		(at 6.35 -8.4 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15))))
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15))))
+	(attr through_hole)
+	(fp_line
+		(start -1.65 -10.73)
+		(end 14.35 -10.73)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 1.27)
+		(end 14.35 1.27)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 -10.73)
+		(end -1.65 -6.83)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 -2.03)
+		(end -1.65 1.27)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 14.35 -10.73)
+		(end 14.35 -6.83)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 14.35 -2.03)
+		(end 14.35 1.27)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 -6.83)
+		(end -3.9 -6.83)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 -2.03)
+		(end -3.9 -2.03)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_arc
+		(start -3.9 -6.83)
+		(mid -6.3 -4.43)
+		(end -3.9 -2.03)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 14.35 -6.83)
+		(end 16.6 -6.83)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 14.35 -2.03)
+		(end 16.6 -2.03)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_arc
+		(start 16.6 -6.83)
+		(mid 19 -4.43)
+		(end 16.6 -2.03)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -1.65 -10.73)
+		(end 14.35 -10.73)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -1.65 1.27)
+		(end 14.35 1.27)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -1.65 -10.73)
+		(end -1.65 -6.83)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -1.65 -2.03)
+		(end -1.65 1.27)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 14.35 -10.73)
+		(end 14.35 -6.83)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 14.35 -2.03)
+		(end 14.35 1.27)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -1.65 -6.83)
+		(end -3.9 -6.83)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -1.65 -2.03)
+		(end -3.9 -2.03)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_arc
+		(start -3.9 -6.83)
+		(mid -6.3 -4.43)
+		(end -3.9 -2.03)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 14.35 -6.83)
+		(end 16.6 -6.83)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 14.35 -2.03)
+		(end 16.6 -2.03)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_arc
+		(start 16.6 -6.83)
+		(mid 19 -4.43)
+		(end 16.6 -2.03)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_circle
+		(center -3.9 -4.43)
+		(end -2.4 -4.43)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(fill no)
+		(layer "F.Fab"))
+	(fp_circle
+		(center 16.6 -4.43)
+		(end 18.1 -4.43)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(fill no)
+		(layer "F.Fab"))
+	(fp_rect
+		(start -6.55 -10.98)
+		(end 19.25 1.52)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(fill no)
+		(layer "F.CrtYd"))
+	(fp_text user "${REFERENCE}"
+		(at 6.35 -4.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(pad "5" thru_hole circle
+		(at 10.16 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(pad "6" thru_hole circle
+		(at 12.7 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no))
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../kicad_parts/3dmodels/NEO_V2.3dshapes/VL53L0X_module_flat.wrl"
+		(offset
+			(xyz 0 0 0))
+		(scale
+			(xyz 1 1 1))
+		(rotate
+			(xyz 0 0 0))))

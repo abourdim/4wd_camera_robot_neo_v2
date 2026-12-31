@@ -1,0 +1,2 @@
+# Shell scripts keep Unix line ends on every computer, or Git Bash cannot run them
+*.sh text eol=lf

@@ -1,0 +1,443 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Firmware of the 4WD camera robot NEO v2</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #ddd;padding-bottom:.2em;margin-top:1.6em}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.3em .6em;vertical-align:top}th{background:#f1efe8;text-align:left}
+code{background:#f1efe8;padding:0 .25em;border-radius:3px}pre{background:#f1efe8;padding:.7em;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="firmware-of-the-4wd-camera-robot-neo-v2">Firmware of the 4WD camera robot NEO v2</h1>
+<p>ESPHome firmware for the ESP32-CAM on the NEO v2 board: two 18650 in series, 6 V motors, eyes on a plug-in riser. Made from the
+<a href="https://github.com/abourdim/4wd_camera_robot_neo/tree/master/firmware">v1 firmware</a>: same web page, same demos, same 35 apps. Drive it
+from a phone, watch its camera, start a demo with a button. It also runs while the board is only partly soldered: a missing chip only
+switches off its own functions, and the web page lists what is missing.</p>
+<p><strong>Status (31 December 2026):</strong> every file goes through the ESP32 compiler without an error, and the robot, the board test and the web page
+pass their simulations. The first complete build is the one you start with <code>./launch.sh robot</code>. Not yet tried on a real board.</p>
+<blockquote>
+<p><strong>One firmware per board.</strong> On a v2 board, the v1 firmware measures the battery wrongly and switches off after some seconds. On a
+v1 board, this one says "Battery reads too high" and keeps the motors off.</p>
+</blockquote>
+<h2 id="start">Start</h2>
+<pre><code class="language-bash">./launch.sh robot        # first time: Wi-Fi, compile, flash over USB (J4)
+./launch.sh robot open   # the web page
+./launch.sh robot ota    # later updates over Wi-Fi
+./launch.sh tests        # check the board part by part
+</code></pre>
+<p><code>./launch.sh</code> alone shows the menu. The page is also at <code>http://neo-robot-v2.local</code>. Without your Wi-Fi, the robot opens its own
+network, <code>neo-robot-v2 fallback</code>. ESPHome is the same as for v1: nothing to install again.</p>
+<p><strong>To flash over USB:</strong> robot off, cable out. Hold BOOT, plug the cable into J4, let go of BOOT. The cable feeds the board, the cells
+are not needed. After flashing, pull the cable out and plug it in again.</p>
+<h2 id="power">Power</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cells in, hold <strong>POWER</strong> until the four notes</td>
+<td>On. The firmware keeps the power on</td>
+</tr>
+<tr>
+<td>Hold <strong>POWER</strong> for 2 s</td>
+<td>Off: the cells are cut off when you let go</td>
+</tr>
+<tr>
+<td><strong>USB alone</strong></td>
+<td>ESP32, screens, web page and dimmed lights work. <strong>The wheels do not turn</strong>: "USB only: motors off"</td>
+</tr>
+<tr>
+<td>On USB with the cells in, hold <strong>POWER</strong> until three notes</td>
+<td>Now on the cells: the wheels work</td>
+</tr>
+<tr>
+<td>Switched off with USB plugged in</td>
+<td>The cells are cut off. The ESP32 sleeps until a button or a bumper is pressed</td>
+</tr>
+<tr>
+<td>Cells put in while on USB</td>
+<td>They stay off until POWER is pressed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Low battery:</strong> at 3.3 V per cell the wheels stop, at 3.1 V (10 s) the robot switches off. The weaker cell decides. After 10 minutes
+without use it switches off too. <em>Power</em> says "cells not equal" when the two differ by more than 0.35 V: charge them together, or take
+another pair.</p>
+<p><strong>Check the measurement once.</strong> Compare <em>Battery voltage</em> and <em>Cell 2</em> (tab Sensors) with a multimeter. If one is off by more than 0.1 V,
+correct <code>PACK_X</code> or <code>CELL2_X</code> at the top of <code>neo_board.h</code>: new number = old number × multimeter ÷ shown value.</p>
+<h2 id="which-riser">Which riser</h2>
+<p>The firmware finds out by itself, at the start only: plug a riser in with the robot off.</p>
+<table>
+<thead>
+<tr>
+<th>Plugged into J25 to J27</th>
+<th>Eyes</th>
+<th>VL53L0X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two-eye riser</td>
+<td>one eye on each screen</td>
+<td>on the riser if it has one, else on the nose</td>
+</tr>
+<tr>
+<td>One-OLED riser, or one OLED</td>
+<td>both eyes on the one screen, values in turn</td>
+<td>on the riser if it has one, else on the nose</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>none</td>
+<td>on the nose (J23)</td>
+</tr>
+</tbody>
+</table>
+<p>With two VL53L0X the one on the riser is used and the one on the nose sleeps. On a riser the sensor stands 5.6 cm further back: the
+distance is corrected, so "12 cm" always means 12 cm in front of the nose.</p>
+<p><strong>Camera on a riser</strong> (long ribbon), tab Camera: picture upside down → <em>Camera upside down</em>. Stripes or broken pictures → <em>Camera clock</em>
+to 10 MHz, with half as many pictures per second.</p>
+<h2 id="first-set-up-the-wheels">First: set up the wheels</h2>
+<p>Which way a wheel turns depends on how its two wires are soldered. Lift the robot, switch it on with the cells, open the group <strong>Wheel
+setup</strong> and press <em>Try front left</em>. The wheel must turn <strong>forward</strong>. If not, switch on <em>Front left reversed</em>. Do this for all four:
+"drive straight", the turns and the demos rely on it.</p>
+<p>Then put the robot on the floor, run <code>F100</code> in the Turtle tab and measure: set <em>Turtle: cm per second</em> so that 100 cm is 100 cm. The
+short moves of the demos use this number too. The start values (35 cm/s, 280 °/s) are calculated for 300 rpm motors and 43 mm wheels.</p>
+<h2 id="on-the-robot">On the robot</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Short press</th>
+<th>Long press</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>USER1</strong> (SW4)</td>
+<td>Stops whatever runs. If nothing runs: next demo, it starts 2 s after the last press</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>USER2</strong> (SW5)</td>
+<td>Horn</td>
+<td>1 s: next light show. 3 s: quick test</td>
+</tr>
+<tr>
+<td><strong>POWER</strong> (SW2)</td>
+<td></td>
+<td>2 s: off</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demos">Demos</h2>
+<table>
+<thead>
+<tr>
+<th>Demo</th>
+<th>What it does</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explorer 🤖</td>
+<td>Drives around, slows down near things, turns away from the side that was hit</td>
+<td>bumpers or distance sensor</td>
+</tr>
+<tr>
+<td>Moth 🦋</td>
+<td>Looks for the brightest light</td>
+<td>light sensor or camera</td>
+</tr>
+<tr>
+<td>Guard dog 🚨</td>
+<td>Watches for motion, then siren, police lights and a lunge</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Follow 👋</td>
+<td>Turns towards what moves</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Keep distance 📏</td>
+<td>Stays in front of your hand</td>
+<td>distance sensor</td>
+</tr>
+<tr>
+<td>Turtle 🐢</td>
+<td>Drives a program: <code>REPEAT 4 [F30 R90]</code></td>
+<td>gyro for exact turns</td>
+</tr>
+<tr>
+<td>Sumo 🥊</td>
+<td>Looks for the other robot and pushes, for one minute</td>
+<td>bumpers or distance sensor</td>
+</tr>
+<tr>
+<td>Simon 🎵</td>
+<td>Memory game: the rings play, repeat it on the bumpers</td>
+<td>bumpers, NeoPixels</td>
+</tr>
+<tr>
+<td>Theremin 🎶</td>
+<td>Your hand plays notes</td>
+<td>distance sensor</td>
+</tr>
+<tr>
+<td>Dance 💃</td>
+<td>Wheels, lights and servos to a tune</td>
+<td></td>
+</tr>
+<tr>
+<td>Max power ⚡</td>
+<td>Battery test with everything on. Lift the robot</td>
+<td></td>
+</tr>
+<tr>
+<td>Line follower 🛣️</td>
+<td>Follows tape on the floor. Tape across the track = finish line, lap times</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Colour cards 🎨</td>
+<td>Paper cards on the floor are orders: green dash, red stop, blue left, yellow right</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Maze 🧩</td>
+<td>Right hand on the wall</td>
+<td>bumpers or distance sensor</td>
+</tr>
+<tr>
+<td>Colour hunt 🎯</td>
+<td>Finds the <em>Hunt colour</em> and drives to it</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Card coder 🃏</td>
+<td>Show colour cards one by one, press USER2: they run as a Turtle program</td>
+<td>camera</td>
+</tr>
+<tr>
+<td>Jedi 🖐️</td>
+<td>Wave a hand: it turns, or backs away</td>
+<td>camera</td>
+</tr>
+</tbody>
+</table>
+<p>Also: photo booth, peekaboo, eyes that follow motion, Morse key and sender, a clock now and then.</p>
+<p>A camera on a riser looks straight forward from 9 cm above the floor. For the line follower and the colour cards on the floor it may
+have to point down a little.</p>
+<h2 id="the-web-page">The web page</h2>
+<p>One tab per group, in English, French or Arabic (🌐 at the top). At the bottom, four buttons:</p>
+<ul>
+<li><strong>🎮 Drive pad</strong>: camera, joystick, phone tilt, keyboard.</li>
+<li><strong>🔬 Apps</strong>: the learning apps, see below.</li>
+<li><strong>📷 Studio</strong>: photos, videos, stop-motion, time-lapse, fun filters, a colour picker that lights the robot, and
+  the camera settings (size, brightness, effect...). The video has one viewer place: close the Drive pad first.</li>
+<li><strong>❓ Help</strong>: one sentence for every option. The small <strong>?</strong> beside an option shows the same.</li>
+</ul>
+<p>Three tabs have a panel of their own: <strong>🚗 Drive</strong> (arrows, record and replay, live map, dance DJ), <strong>🐢 Turtle</strong>
+(blocks, draw a path, write your name, light painting, film each step, open and save) and <strong>🎮 Demos</strong> (a card each).</p>
+<p>The page is <code>web_page.js</code>, made by <code>make_web_js.py</code> from ESPHome's own page and our scripts. <code>launch.sh</code> makes it
+before each compile. If you compile without <code>launch.sh</code>, run <code>make_web_js.py</code> first after changing a script.</p>
+<h2 id="apps">Apps 🔬</h2>
+<p>The <strong>🔬 Apps</strong> button (above the Drive pad) opens 35 apps for learning, in French, English or Arabic. The page is
+also at <code>http://neo-robot-v2.local/neo/</code>. Each app says what it does and what it teaches, shows its values live, and
+most can download their measurements as a CSV file for a spreadsheet. The big <strong>STOP</strong> button stops the app and the
+wheels, and a running demo too.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Apps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Control</strong></td>
+<td>1 Video driving · 2 Telemetry dashboard (every sensor live) · 3 Status screens · 4 Car lights · 5 Emergency stop (measures the reaction time)</td>
+</tr>
+<tr>
+<td><strong>Measuring lab</strong></td>
+<td>6 Distance sensor test (against a ruler, on different materials) · 7 Light logger · 8 Inclinometer · 9 Wi-Fi signal map · 10 Motor test bench · 11 Speed test · 12 Battery endurance</td>
+</tr>
+<tr>
+<td><strong>Autonomy</strong></td>
+<td>13 Obstacle avoidance · 14 Parking assistant · 15 Straight line (with and without the gyro) · 16 Precise turns · 17 Radar scan · 18 Follow a target · 19 Line follower (camera) · 20 Colour-card commands (camera)</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>21 Intrusion guard (photo + siren) · 22 Lift and fall alarm · 23 Collision log · 24 Timelapse</td>
+</tr>
+<tr>
+<td><strong>Programming</strong></td>
+<td>25 Record and replay · 26 Waypoint mission (<code>forward 50</code>, <code>turn 90</code>, <code>wait 2</code>… in French or English)</td>
+</tr>
+<tr>
+<td><strong>Lab games</strong></td>
+<td>27 Chameleon · 28 Wi-Fi hunt · 29 Binary clock · 30 Binary quiz · 31 Game of Life · 32 QR code · 33 Robot pet · 34 Colour Simon (with cards) · 35 Wi-Fi treasure (hide and seek between robots)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An app keeps the safety rules of the robot (falls, low battery, USB alone, wheels in the air) but not the obstacle brake:
+  avoidance, parking and following do their own. Apps that drive towards a wall stop at their set distance.</li>
+<li>A fall or a low battery stops the wheels but keeps the app open, with its measurements. Apps made to be carried or
+  tipped (inclinometer, Wi-Fi map, lift alarm, dashboard, light logger...) do not count a tilt as a fall.</li>
+<li>An app stops the wheels when the Apps page is silent for 3 s (phone locked, out of range, page closed). Only the
+  battery endurance test goes on without a phone.</li>
+<li>The robot does not switch off for "no use" while the Apps page is open.</li>
+<li>Battery endurance measures the cells also with USB plugged in. It keeps its last result (minutes, volts) after a power-off. The
+  full table is lost: download the CSV before the robot switches off.</li>
+<li>Precise turns, radar, avoidance, and missions with a turn need the gyro (GY-521) and refuse to start without it.</li>
+<li>Photos (timelapse, guard) stay in the robot's memory, 20 at most, and are lost when it switches off: the microSD
+  pins are used by the board.</li>
+<li>Settings that the apps change (wheel directions, <em>Wheels start turning at</em>, headlights) are the robot's own
+  settings, so they are kept.</li>
+<li>Closing the Apps page, driving with the Drive pad, or starting a demo ends the running app.</li>
+</ul>
+<p><strong>To check on the first robot</strong>, in <code>neo_apps.h</code>:
+- which way the GY-521 points (<code>IMU_STANDING</code>): the module stands across the robot, its chips to the rear. In the Inclinometer,
+  the nose up must give a positive angle, the left side up a positive roll. If both are reversed, set it to 1. "Up" is measured
+  by itself at the start;
+- that the XL9535 interrupt reaches IO13: without it, the Emergency stop app shows <code>--</code> for the reaction time
+  (the stop itself still works), and no button wakes the robot from its sleep on USB;
+- the line follower, colour cards, colour hunt and card games: the thresholds depend on the floor and the light.</p>
+<p>To try the page without a robot: copy the HTML between the two <code>NEOHTML</code> markers of <code>neo_apps_page.h</code> into a file
+and open it in a browser with <code>?demo</code> at the end of the address. It then answers with made-up values.</p>
+<h2 id="safety">Safety</h2>
+<ul>
+<li>Motors are off at start, and stop when no command arrives for 1 s or the connection drops.</li>
+<li>On USB alone the motors never turn.</li>
+<li>The robot brakes for obstacles (12 cm). A pressed bumper blocks that direction only, so you can drive away.</li>
+<li>It stops when it falls over, and when the weaker cell is at 3.3 V. At 3.1 V, or after 10 minutes without use, it switches off.</li>
+<li>The motors are 6 V types on up to 8.4 V: their average voltage is limited to 6 V (<em>Motor voltage limit</em>), so the speed is the same
+  with full and nearly empty cells.</li>
+<li>All NeoPixels together stay under 900 mA on the cells and 150 mA on USB (<code>led_max_ma</code>, <code>led_max_ma_usb</code> in the YAML).</li>
+<li>There is no password on the web page, on updates or on the fallback network: anyone on the same network can drive the robot and see
+  its camera.</li>
+</ul>
+<h2 id="different-from-v1">Different from v1</h2>
+<ul>
+<li>Two cells: voltages, percentage and limits per cell, the weaker one decides. Values for each cell and for the 5 V supply.</li>
+<li>Power: held only while the cells feed the board. USB alone never drives the motors. No slide switch any more.</li>
+<li>6 V motors: limited to 6 V, about 1.5 times the speed of v1 at the same <em>Speed</em> (calculated). The short moves of the demos are shortened to match.</li>
+<li>The riser is found by itself: two screens, one screen with both eyes, VL53L0X on the riser or on the nose.</li>
+<li><em>Camera clock</em> for a long camera ribbon. Lights up to 900 mA.</li>
+<li>Colour hunt aims with the gyro. With v1's timed turns it swung from one side of the target to the other in the simulation.</li>
+</ul>
+<h2 id="servos">Servos</h2>
+<p>They need 50 Hz PWM, and all 16 PCA9685 channels share one frequency. <em>Servos on</em> therefore also slows the motor PWM
+from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without servos.</p>
+<h2 id="if-something-is-wrong">If something is wrong</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Missing parts</strong> starts with "I2C bus:"</td>
+<td>A wire of the bus is stuck, joined or without pull-up: <a href="https://github.com/abourdim/4wd_camera_robot_neo/blob/master/docs/troubleshooting/i2c_bus.md">I²C guide of v1</a>, same wires and same parts</td>
+</tr>
+<tr>
+<td>Wheels do not turn, "USB only: motors off"</td>
+<td>Cells in the right way round? Then hold POWER until three notes. Fuse F1?</td>
+</tr>
+<tr>
+<td>Robot goes off when you let go of POWER</td>
+<td>Hold it longer, until the four notes. If that does not help: ADS7830, R25, R26</td>
+</tr>
+<tr>
+<td>"Battery reads too high"</td>
+<td>Not a v2 board, or a wrong resistor at R7, R17, R25 or R26</td>
+</tr>
+<tr>
+<td>No eyes, or only one</td>
+<td>Riser plugged in while running: restart. Then <code>./launch.sh board eyes</code></td>
+</tr>
+<tr>
+<td>Eyes upside down, or left and right swapped</td>
+<td>Switches in <strong>Eyes and screens</strong></td>
+</tr>
+<tr>
+<td>Wheels only hum at low speed</td>
+<td>Raise <em>Wheels start turning at</em></td>
+</tr>
+<tr>
+<td>Drifts to one side with "Drive straight" on</td>
+<td>A wheel is reversed: do the wheel setup again</td>
+</tr>
+<tr>
+<td>No camera</td>
+<td><em>Camera: try again</em>, then check the ribbon cable</td>
+</tr>
+<tr>
+<td>Stripes or broken pictures</td>
+<td><em>Camera clock</em> to 10 MHz</td>
+</tr>
+<tr>
+<td>Restarts when the motors start</td>
+<td>Weak cells: charge them</td>
+</tr>
+</tbody>
+</table>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4wd_camera_robot_neo_v2.yaml</code></td>
+<td>Pins, web page, settings</td>
+</tr>
+<tr>
+<td><code>neo_board.h</code></td>
+<td>Motors, servos, buttons, power, cells, which riser, gyro, HC-SR04P</td>
+</tr>
+<tr>
+<td><code>neo_robot.h</code></td>
+<td>Driving, safety, demos</td>
+</tr>
+<tr>
+<td><code>neo_lights.h</code>, <code>neo_eyes.h</code>, <code>neo_ui.h</code></td>
+<td>NeoPixels, eyes, screens</td>
+</tr>
+<tr>
+<td><code>neo_vision.h</code>, <code>neo_games.h</code></td>
+<td>Camera picture; Turtle, Morse, Simon</td>
+</tr>
+<tr>
+<td><code>neo_apps.h</code>, <code>neo_apps_page.h</code></td>
+<td>The 35 apps and their page</td>
+</tr>
+<tr>
+<td><code>page.js</code>, <code>help.js</code>, <code>drive.js</code>, <code>studio.js</code></td>
+<td>The web page: tabs, languages and panels; help; Drive pad and Apps button; Studio</td>
+</tr>
+<tr>
+<td><code>make_web_js.py</code>, <code>web_page.js</code></td>
+<td>Joins them with ESPHome's page; the result (do not edit)</td>
+</tr>
+<tr>
+<td><code>launch.sh</code></td>
+<td>Everything from the command line</td>
+</tr>
+<tr>
+<td><code>*_test.*</code></td>
+<td>The board tests</td>
+</tr>
+<tr>
+<td><code>secrets.yaml</code></td>
+<td>Your Wi-Fi, written by <code>launch.sh robot wifi</code>. Not in git</td>
+</tr>
+</tbody>
+</table>
+<p>The order of the 24 NeoPixels is the same as on v1; <code>neopixel_test.yaml</code> lists it.</p><footer>Generated from README.md by kicad/scripts/md2html.py. Edit the .md file, then run the script again.</footer></body></html>
