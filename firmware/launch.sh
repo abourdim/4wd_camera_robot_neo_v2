@@ -538,6 +538,7 @@ board_say() {   # board_say <letter>: 0 pass, 1 fail, 2 a person must judge, 3+ 
 BOARD_TESTS=(
   "scan|s|🔎 Chips on the I2C bus|"
   "levels|l|🔋 Voltages and light sensor|"
+  "knobs|k|🎛️  The two knobs|"
   "buzzer|z|🔔 Buzzer|Did you hear 3 notes?"
   "buttons|b|🔘 USER buttons and bumpers|"
   "motors|1 2 3 4|⚙️  Motors, one by one|Did that wheel, and only that one, turn both ways?"

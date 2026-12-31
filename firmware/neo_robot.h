@@ -63,6 +63,7 @@ struct Ask {                     // requests to the YAML, taken once
   int motor_start = -1;          // percent, from the motor test bench app
   int invert = -1;               // wheel whose "reversed" switch the motor test bench flips
   int headlights = -1;           // 0 / 1, from the car lights app
+  float knob[2] = {NAN, NAN};    // this knob was turned: its new value, 0 .. 100
 };
 static Ask ask;
 
@@ -190,13 +191,14 @@ class Robot {
     board.find_missing(now);
     board.read_inputs();
     if (slot_ % 2 == 0) board.read_imu(l == 0 && r == 0 && now - stopped_ms_ > 800);
-    if (slot_ % 3 == 0) board.read_adc();
+    if (slot_ % 3 < 2) board.read_adc();         // each voltage every 0.3 s, each knob every 0.12 s
     const bool sonar = cfg.sensor == 2 || (cfg.sensor == 0 && !tof_ok);
     if (sonar && slot_ % 5 == 0) { board.read_sonar(now); range_seq++; }
     distance = sonar ? board.sonar_cm : tof_cm;
 
     buttons_(now);
     battery_(now);
+    knobs_(now);
     motion_(now);
     morse_(now);
     if (demo != D_OFF && !going_off) demo_(now);
@@ -376,6 +378,24 @@ class Robot {
 
  protected:
   uint32_t unit_() const { return (uint32_t) (1200 / fmaxf(5, wpm)); }
+
+  // ---------------------------------------------------------------- the two knobs
+  // A knob takes over its setting only while it is turned. At the start, or after a change on the page, it waits.
+  void knobs_(uint32_t now) {
+    for (int i = 0; i < 2; i++) {
+      const float v = board.knob[i];
+      if (std::isnan(v) || std::isnan(knob_at_[i])) { knob_at_[i] = v; knob_ref_ms_[i] = now; continue; }
+      const bool turning = knob_ms_[i] != 0 && now - knob_ms_[i] < 1500;
+      if (fabsf(v - knob_at_[i]) < (turning ? 0.5f : 3)) {
+        if (!turning && now - knob_ref_ms_[i] > 1000) { knob_at_[i] = v; knob_ref_ms_[i] = now; }   // slow drift is no hand
+        continue;
+      }
+      knob_at_[i] = v;
+      knob_ms_[i] = knob_ref_ms_[i] = now;
+      last_use = now;
+      ask.knob[i] = v;
+    }
+  }
 
   // ---------------------------------------------------------------- battery
   bool weak_() const { return low_batt && (demo != D_MAX || too_high); }   // the battery test runs the cells down on purpose
@@ -1083,6 +1103,8 @@ class Robot {
   uint32_t bump_ms_[4] = {}, u2_ms_ = 0, power_ms_ = 0, off_ms_ = 0;
   uint8_t front_bump_ = 0, rear_bump_ = 0;       // hits since the demo last looked: bit 0 = left (front) / right (rear)
   float rest_v_ = NAN;                           // the weaker cell, at rest
+  float knob_at_[2] = {NAN, NAN};
+  uint32_t knob_ms_[2] = {}, knob_ref_ms_[2] = {};
   bool usb_ = false;
   uint32_t unequal_ms_ = 0, low_ms_ = 0, empty_ms_ = 0, low_beep_ = 0, fall_ms_ = 0, up_ms_ = 0, shake_ms_ = 0, dark_ms_ = 0;
   int shakes_ = 0;

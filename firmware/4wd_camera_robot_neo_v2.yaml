@@ -356,6 +356,17 @@ interval:
             }
           }
           if (ask.speed > 0) { auto c = id(speed_pct).make_call(); c.set_value(ask.speed); c.perform(); ask.speed = -1; }
+          for (int i = 0; i < 2; i++) {           // a knob was turned: it moves the setting chosen for it
+            const float v = ask.knob[i];
+            if (std::isnan(v)) continue;
+            ask.knob[i] = NAN;
+            const int job = (int) (i == 0 ? id(knob1_sel).active_index() : id(knob2_sel).active_index()).value_or(0);
+            if (job == 0) continue;
+            auto *n = job == 1 ? id(speed_pct) : job == 2 ? id(brightness) : job == 3 ? id(servo_pan) : id(servo_tilt);
+            const float lo = n->traits.get_min_value(), hi = n->traits.get_max_value(), step = n->traits.get_step();
+            const float to = lo + roundf(v / 100 * (hi - lo) / step) * step;
+            if (to != n->state) { auto c = n->make_call(); c.set_value(to); c.perform(); }
+          }
           if (!ask.turtle.empty()) { id(turtle_status).publish_state(ask.turtle); ask.turtle.clear(); }
           if (ask.lights_next) {
             ask.lights_next = false;
@@ -494,6 +505,8 @@ interval:
           put(id(s_5v), b.v_5v);
           put(id(s_distance), robot.distance);
           put(id(s_light), std::isnan(b.light) ? NAN : roundf(b.light));
+          put(id(s_knob1), std::isnan(b.knob[0]) ? NAN : roundf(b.knob[0]));
+          put(id(s_knob2), std::isnan(b.knob[1]) ? NAN : roundf(b.knob[1]));
           put(id(s_heading), b.imu_ready ? (float) (((int) roundf(-b.yaw) % 360 + 360) % 360) : NAN);
           put(id(s_tilt), b.imu_ready ? roundf(b.tilt) : NAN);
           put(id(s_leds), roundf(lights::last_ma));
@@ -1317,6 +1330,24 @@ select:
     options: ["Automatic", "VL53L0X (laser)", "HC-SR04P (J24)"]
     initial_option: "Automatic"
   - platform: template
+    id: knob1_sel
+    name: "Knob 1 sets"                   # RV1; takes over only while it is turned
+    web_server: { sorting_group_id: g_sense, sorting_weight: 16 }
+    icon: mdi:knob
+    optimistic: true
+    restore_value: true
+    options: ["Nothing", "Speed", "Brightness", "Servo M1 (J20)", "Servo M2 (J19)"]
+    initial_option: "Speed"
+  - platform: template
+    id: knob2_sel
+    name: "Knob 2 sets"                   # RV2
+    web_server: { sorting_group_id: g_sense, sorting_weight: 18 }
+    icon: mdi:knob
+    optimistic: true
+    restore_value: true
+    options: ["Nothing", "Speed", "Brightness", "Servo M1 (J20)", "Servo M2 (J19)"]
+    initial_option: "Brightness"
+  - platform: template
     id: turtle_example
     name: "Turtle example"
     web_server: { sorting_group_id: g_turtle, sorting_weight: 2 }
@@ -1623,6 +1654,8 @@ sensor:
   - { platform: template, id: s_5v, name: "5 V supply", icon: mdi:flash-outline, unit_of_measurement: "V", accuracy_decimals: 2, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 14 } }
   - { platform: template, id: s_distance, name: "Distance", icon: mdi:ruler, unit_of_measurement: "cm", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 4 } }
   - { platform: template, id: s_light, name: "Light", icon: mdi:brightness-5, accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 5 } }
+  - { platform: template, id: s_knob1, name: "Knob 1", icon: mdi:knob, unit_of_measurement: "%", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 15 } }
+  - { platform: template, id: s_knob2, name: "Knob 2", icon: mdi:knob, unit_of_measurement: "%", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 17 } }
   - { platform: template, id: s_heading, name: "Heading", icon: mdi:compass, unit_of_measurement: "°", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 6 } }
   - { platform: template, id: s_tilt, name: "Tilt", icon: mdi:angle-acute, unit_of_measurement: "°", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_sense, sorting_weight: 7 } }
   - { platform: template, id: s_leds, name: "NeoPixel current (estimate)", icon: mdi:current-dc, unit_of_measurement: "mA", accuracy_decimals: 0, update_interval: never, web_server: { sorting_group_id: g_lights, sorting_weight: 10 } }

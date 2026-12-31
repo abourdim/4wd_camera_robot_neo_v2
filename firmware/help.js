@@ -74,6 +74,8 @@
       ["Distance", "How far the thing in front is."],
       ["Distance sensor", "Which sensor to use: the laser (on the nose or on the riser) or the ultrasound one (J24)."],
       ["Light", "How bright it is, 0 to 100."],
+      ["Knob 1 / Knob 2", "The two knobs at the rear, 0 to 100 %. Turned right = more."],
+      ["Knob 1 sets / Knob 2 sets", "What the knob changes: the speed, the lights, a servo (switch Servos on first) or nothing. It takes over only while you turn it, so the page still works."],
       ["Heading", "Which way the robot points, from the gyro."],
       ["Tilt", "How much the robot leans. Too much = it stops the wheels."],
       ["Bumper front left / Bumper front right / Bumper rear left / Bumper rear right", "On while the bumper is pressed."],

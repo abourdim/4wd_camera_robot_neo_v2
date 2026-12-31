@@ -77,6 +77,10 @@ short moves of the demos use this number too. The start values (35 cm/s, 280 °/
 | **USER2** (SW5) | Horn | 1 s: next light show. 3 s: quick test |
 | **POWER** (SW2) | | 2 s: off |
 
+**The two knobs** behind the cells: turned right = more. The left one (RV1) sets *Speed*, the right one (RV2) the *Brightness* of the lights.
+For another job, open the tab Sensors: *Knob 1 sets* and *Knob 2 sets* also offer servo M1, servo M2, or nothing. A knob takes over only
+while it is turned, so the page and the demos can still change the same setting. Without knobs on the board nothing changes by itself.
+
 ## Demos
 
 | Demo | What it does | Needs |
@@ -197,6 +201,7 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 | Wheels do not turn, "USB only: motors off" | Cells in the right way round? Then hold POWER until three notes. Fuse F1? |
 | Robot goes off when you let go of POWER | Hold it longer, until the four notes. If that does not help: ADS7830, R25, R26 |
 | "Battery reads too high" | Not a v2 board, or a wrong resistor at R7, R17, R25 or R26 |
+| A knob shows no value, or does not reach 0 and 100 | `./launch.sh board knobs` names the parts to check |
 | No eyes, or only one | Riser plugged in while running: restart. Then `./launch.sh board eyes` |
 | Eyes upside down, or left and right swapped | Switches in **Eyes and screens** |
 | Wheels only hum at low speed | Raise *Wheels start turning at* |
@@ -210,7 +215,7 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 | File | |
 |---|---|
 | `4wd_camera_robot_neo_v2.yaml` | Pins, web page, settings |
-| `neo_board.h` | Motors, servos, buttons, power, cells, which riser, gyro, HC-SR04P |
+| `neo_board.h` | Motors, servos, buttons, knobs, power, cells, which riser, gyro, HC-SR04P |
 | `neo_robot.h` | Driving, safety, demos |
 | `neo_lights.h`, `neo_eyes.h`, `neo_ui.h` | NeoPixels, eyes, screens |
 | `neo_vision.h`, `neo_games.h` | Camera picture; Turtle, Morse, Simon |

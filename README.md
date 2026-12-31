@@ -33,6 +33,7 @@ Nothing has been built or tested on real hardware yet.
 | Eyes | 2 OLEDs on the board | on a riser: two OLEDs, or one with both eyes |
 | Camera | on the ESP32-CAM | on top of the riser, or on the ESP32-CAM |
 | Distance sensor | on the nose | on the nose or on the riser |
+| Knobs | none | two potentiometers, for speed and lights or another job |
 | USB-C | charge and data | programming only |
 | Board | 134.9 × 157.8 mm | 134.9 × 167.8 mm: front 5 mm forward, rear 5 mm back |
 
@@ -66,5 +67,5 @@ Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/
 ## Safety
 
 - Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.
-- Cells in the holders **or** a pack on J3, never both.
+- Cells in the holders **or** one pack on J1 **or** one pack on J3: never two of them.
 - Never replace the fuse F1 by a wire or a bigger fuse.

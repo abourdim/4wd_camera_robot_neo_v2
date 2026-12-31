@@ -133,7 +133,7 @@ inline Verdict scan() {
 
 // The motors run on the cells only. Reads the voltages (0.3 s for a new value of the battery rail).
 inline bool on_cells() {
-  for (int k = 0; k < 6; k++) { brd.read_adc(); if (!wait(60)) return false; }
+  for (int k = 0; k < 12; k++) { brd.read_adc(); if (!wait(30)) return false; }
   return !brd.on_usb;
 }
 
@@ -201,7 +201,7 @@ inline Verdict levels() {
   ESP_LOGI(TAG, "Cover the light sensor (R46) with your finger, then let go");
   float lo = 999, hi = -1;
   for (int i = 0; i < 12; i++) {
-    for (int k = 0; k < 15; k++) { brd.read_adc(); if (!wait(60)) return FAIL; }      // every channel three times
+    for (int k = 0; k < 30; k++) { brd.read_adc(); if (!wait(30)) return FAIL; }      // every voltage three times
     if (!brd.has_adc) { ESP_LOGI(TAG, "The ADS7830 stopped answering"); return FAIL; }
     if (i > 0) { lo = std::fmin(lo, brd.light); hi = std::fmax(hi, brd.light); }
     if (brd.on_usb) ESP_LOGI(TAG, "light %3.0f %%   5 V supply %.2f V   VSYS %.2f V (USB alone, cells off or missing)", brd.light, brd.v_5v, brd.v_sys);
@@ -218,6 +218,35 @@ inline Verdict levels() {
   }
   check(hi - lo > 5, "The light value did not move: not covered? If it was: R46, R47");
   return ok ? PASS : FAIL;
+}
+
+inline Verdict knobs() {
+  if (!need(ADS7830, "ADS7830")) return FAIL;
+  ESP_LOGI(TAG, "Turn both knobs from one end to the other (30 s)");
+  float lo[2] = {999, 999}, hi[2] = {-1, -1};
+  uint32_t said = 0;
+  const uint32_t t0 = millis();
+  bool both = false;
+  while (!both && millis() - t0 < 30000) {
+    brd.read_adc();
+    if (!wait(20)) return FAIL;
+    both = true;
+    for (int i = 0; i < 2; i++) {
+      if (!std::isnan(brd.knob[i])) { lo[i] = std::fmin(lo[i], brd.knob[i]); hi[i] = std::fmax(hi[i], brd.knob[i]); }
+      both &= lo[i] < 3 && hi[i] > 97;
+    }
+    if (both || millis() - said > 1000) {
+      said = millis();
+      char t[2][8] = {"--", "--"};
+      for (int i = 0; i < 2; i++) if (!std::isnan(brd.knob[i])) snprintf(t[i], sizeof(t[i]), "%.0f %%", brd.knob[i]);
+      ESP_LOGI(TAG, "knob 1 %5s   knob 2 %5s", t[0], t[1]);
+    }
+  }
+  for (int i = 0; i < 2; i++) {
+    if (hi[i] < 0) ESP_LOGI(TAG, "Knob %d: no steady value. Not fitted? Check RV%d, R%d, C%d", i + 1, i + 1, 59 + i, 71 + i);
+    else if (!(lo[i] < 3 && hi[i] > 97)) ESP_LOGI(TAG, "Knob %d went from %.0f to %.0f %%, not from 0 to 100: turned fully? Then check RV%d, R%d", i + 1, lo[i], hi[i], i + 1, 59 + i);
+  }
+  return both ? PASS : FAIL;
 }
 
 inline Verdict buzzer() {
@@ -354,7 +383,7 @@ inline void power_tick() {
   static uint32_t last = 0, since = 0;
   static bool armed = false;
   const uint32_t now = millis();
-  if (now - last < 60) return;
+  if (now - last < 30) return;
   last = now;
   brd.read_adc();
   brd.read_inputs();
@@ -382,6 +411,7 @@ inline void tick() {
     case '1': case '2': case '3': case '4': v = motor(k - '1'); break;
     case 'b': v = buttons(); break;
     case 'l': v = levels(); break;
+    case 'k': v = knobs(); break;
     case 'z': v = buzzer(); break;
     case 'e': v = eyes(); break;
     case 'd': v = sonar(); break;

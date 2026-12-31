@@ -2,7 +2,7 @@
 #
 #   ./launch.sh board          the menu of these tests (entry 1 runs them all)
 #   ./launch.sh board tour     all of them, one after the other, with a summary
-#   ./launch.sh board scan     one test (or motors, buttons, levels, buzzer, eyes, ...)
+#   ./launch.sh board scan     one test (or motors, buttons, levels, knobs, eyes, ...)
 #
 # No Wi-Fi, no secrets.yaml. Each test works even if the later blocks are not soldered yet.
 # Needs J4 and the CH340C (U5): the PC picks the test over the serial line. The USB cable feeds everything but the

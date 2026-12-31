@@ -1,7 +1,7 @@
-NEO v2, checks with KiCad 9.0.8 (kicad-cli), 31 December 2026
+NEO v2, checks with KiCad 9.0.8 (kicad-cli), 31 December 2026, 20:40
 
 === ERC 4wd_camera_robot_neo_v2.kicad_sch (main board and the five riser pages)
-ERC report (2026-12-31T18:52:23+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:17+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -29,7 +29,7 @@ Report includes: Errors, Warnings, Exclusions
 
 === DRC 4wd_camera_robot_neo_v2.kicad_pcb (chassis only: outline, holes, servo windows; no parts yet)
 ** Drc report for 4wd_camera_robot_neo_v2.kicad_pcb **
-** Created on 2026-12-31T18:52:24+0100 **
+** Created on 2026-12-31T20:37:18+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -41,7 +41,7 @@ Report includes: Errors, Warnings, Exclusions
 ** End of Report **
 
 === ERC risers/eyes_riser/neo_eyes_riser.kicad_sch
-ERC report (2026-12-31T18:52:24+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:18+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -49,7 +49,7 @@ Report includes: Errors, Warnings, Exclusions
  ** ERC messages: 0  Errors 0  Warnings 0
 
 === ERC risers/one_oled_riser/neo_one_oled_riser.kicad_sch
-ERC report (2026-12-31T18:52:24+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:18+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -57,7 +57,7 @@ Report includes: Errors, Warnings, Exclusions
  ** ERC messages: 0  Errors 0  Warnings 0
 
 === ERC risers/eyes_riser_light/neo_eyes_riser_light.kicad_sch
-ERC report (2026-12-31T18:52:24+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:18+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -65,7 +65,7 @@ Report includes: Errors, Warnings, Exclusions
  ** ERC messages: 0  Errors 0  Warnings 0
 
 === ERC risers/one_oled_riser_light/neo_one_oled_riser_light.kicad_sch
-ERC report (2026-12-31T18:52:25+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:19+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -73,16 +73,16 @@ Report includes: Errors, Warnings, Exclusions
  ** ERC messages: 0  Errors 0  Warnings 0
 
 === ERC risers/eyes_only_light/neo_eyes_only_light.kicad_sch
-ERC report (2026-12-31T18:52:25+0100, Encoding UTF8)
+ERC report (2026-12-31T20:37:19+0100, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 
  ** ERC messages: 0  Errors 0  Warnings 0
 
-=== DRC risers/eyes_riser/neo_eyes_riser.kicad_pcb, with the comparison to the schematic
+=== DRC risers/eyes_riser/neo_eyes_riser.kicad_pcb, copper areas filled for this check, with the comparison to the schematic
 ** Drc report for neo_eyes_riser.kicad_pcb **
-** Created on 2026-12-31T18:52:26+0100 **
+** Created on 2026-12-31T20:37:20+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -93,9 +93,9 @@ Report includes: Errors, Warnings, Exclusions
 
 ** End of Report **
 
-=== DRC risers/one_oled_riser/neo_one_oled_riser.kicad_pcb, with the comparison to the schematic
+=== DRC risers/one_oled_riser/neo_one_oled_riser.kicad_pcb, copper areas filled for this check, with the comparison to the schematic
 ** Drc report for neo_one_oled_riser.kicad_pcb **
-** Created on 2026-12-31T18:52:26+0100 **
+** Created on 2026-12-31T20:37:21+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -106,9 +106,9 @@ Report includes: Errors, Warnings, Exclusions
 
 ** End of Report **
 
-=== DRC risers/eyes_riser_light/neo_eyes_riser_light.kicad_pcb, with the comparison to the schematic
+=== DRC risers/eyes_riser_light/neo_eyes_riser_light.kicad_pcb, copper areas filled for this check, with the comparison to the schematic
 ** Drc report for neo_eyes_riser_light.kicad_pcb **
-** Created on 2026-12-31T18:52:27+0100 **
+** Created on 2026-12-31T20:37:22+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -119,9 +119,9 @@ Report includes: Errors, Warnings, Exclusions
 
 ** End of Report **
 
-=== DRC risers/one_oled_riser_light/neo_one_oled_riser_light.kicad_pcb, with the comparison to the schematic
+=== DRC risers/one_oled_riser_light/neo_one_oled_riser_light.kicad_pcb, copper areas filled for this check, with the comparison to the schematic
 ** Drc report for neo_one_oled_riser_light.kicad_pcb **
-** Created on 2026-12-31T18:52:27+0100 **
+** Created on 2026-12-31T20:37:23+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -132,9 +132,9 @@ Report includes: Errors, Warnings, Exclusions
 
 ** End of Report **
 
-=== DRC risers/eyes_only_light/neo_eyes_only_light.kicad_pcb, with the comparison to the schematic
+=== DRC risers/eyes_only_light/neo_eyes_only_light.kicad_pcb, copper areas filled for this check, with the comparison to the schematic
 ** Drc report for neo_eyes_only_light.kicad_pcb **
-** Created on 2026-12-31T18:52:28+0100 **
+** Created on 2026-12-31T20:37:24+0100 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **

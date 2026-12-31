@@ -23,6 +23,7 @@ What is done and what is left: [README](../README.md#status). The study that led
 | Eyes | 2 OLEDs plugged into the board | on a riser: two eyes, or one OLED |
 | Camera | on the ESP32-CAM | on top of the riser, with a long ribbon |
 | Distance sensor | on the nose | on the nose **or** on the riser |
+| Knobs | none | two potentiometers, behind the cells |
 | Board | v1 outline, 134.9 × 157.8 mm | [new chassis](#6-layout), 134.9 × **167.8 mm** |
 
 ## 2. The boards
@@ -54,6 +55,7 @@ These come from the design review of 30 and 31 December 2026:
 - The eyes stand **behind** the ESP32-CAM. The IMU is on the centre line, behind the eyes, not between them, and it **stands upright**.
 - **The I²C chips stand near each other**, beside the I²C pins of the ESP32-CAM.
 - The eyes are on a riser with a simple 4-pin I²C connector. The chip that drives two OLEDs is on the riser.
+- The two potentiometers are **centred**: side by side on the centre line, behind the cells.
 - The outline is the new chassis of 31 December 2026, [`chassis.svg`](../chassis.svg), 10 mm longer than v1.
 
 ## 4. Power
@@ -67,12 +69,15 @@ Schematic: [power](png/neo_v2_schematic_1_power.png) · [other changes](png/neo_
 
 | Block | Parts | What it does |
 |---|---|---|
-| Cells | BT1, BT2 (or J3) | two single holders in series. J3 is a screw terminal for an external 2S pack **instead of** the cells |
+| Cells | BT1, BT2 (or J1, or J3) | two single holders in series. For an external 2S pack **instead of** the cells: J1 (JST-PH) or J3 (screw terminal) |
 | Fuse | F1, 5 A, in an SMD holder (Littelfuse 154) | against a short circuit. The fuse can be changed without soldering |
 | Reverse block | Q2 + Q8 (AO3401A), Q9, R56, R57 | cells upside down: nothing happens, even with USB plugged in and POWER pressed |
 | Switch | Q1 + Q7 (AO3401A), R16, C56 | on / off with a soft start of about 10 ms |
 | On / off logic | SW2, D3, D4, Q3, R10, R11, R19 | press = on; the firmware holds `PWR_HOLD`; letting go = off |
 | Battery rail `VSYS` | C68, C69 (220 µF 16 V) | 4 motor drivers and the 5 V converter |
+
+**J1** is the battery connector of v1, with the same polarity: pin 1 = plus. JST-PH is made for 2 A: enough for normal driving. For long, hard
+driving take the cells or J3.
 
 Two transistors side by side share the current: at 4 A each one heats 0.24 W instead of 0.96 W for a single one. The
 gates of both pairs are driven together, so "off" isolates the cells in both directions, even with USB plugged in. Q9 lets the
@@ -131,11 +136,14 @@ L9110S are rated 6.5 V and see up to 8.4 V here.
 |---|---|---|---|---|
 | CH0 | `CELL_SENSE` | R48 / R49, 470k / 470k | 2 | cell 2 alone, 4.2 V → 2.10 V |
 | CH1 | `V5_SENSE` | R50 / R51, 470k / 100k | 5.7 | 5 V rail |
+| CH2 | `KNOB1` | R59 3.3k above RV1 10k | – | knob 1 (left): 0 to 2.48 V, turned right = more |
+| CH3 | `KNOB2` | R60 3.3k above RV2 10k | – | knob 2 (right): the same |
+| CH4 | – | – | – | free |
 | CH5 | `AIN5` | light sensor | – | as v1 |
 | CH6 | `BAT_SENSE` | R7 / R17, 470k / **100k** | **5.7** (v1: 2) | whole pack, 8.4 V → 1.47 V |
 | CH7 | `VSYS_SENSE` | R25 / R26, **470k / 100k** | **5.7** (v1: 2) | after the switch; about 4 V = USB only |
 
-Cell 1 = pack − cell 2. Without the middle point (external pack on J3) CH0 reads 0 V: use half of the pack.
+Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3) CH0 reads 0 V: use half of the pack.
 
 ### The I²C bus
 
@@ -156,6 +164,8 @@ track on the main board, against about 25 cm on the plan before (distances added
 
 | Connector | Pins |
 |---|---|
+| J1, 2S pack, JST-PH | 1 **plus**, 2 GND. Same as v1 |
+| J3, 2S pack, screw terminal | 1 **plus**, 2 GND |
 | J25, riser I²C | 1 SDA, 2 SCL, 3 3.3 V, 4 GND. **From the front, left to right**, same order as the OLED |
 | J26, J27, riser support | all pins GND, they only hold the riser |
 | J5 | now 6 pins: PWM 8 to 11, 5 V, GND (12 to 15 are on J19 to J22) |
@@ -170,16 +180,16 @@ Parts kept from v1 keep their reference; new parts have higher numbers.
 
 | What | References |
 |---|---|
-| Removed | U3, U4, U12, Q4 to Q6, D2, D5 to D7, J1, J2, J10, J11, J13, J14, SW3, R8, R9, R12, R15, R18, R20 to R23, R41 to R45, C2, C3, C6, C13 to C16, C25 |
-| New | BT2, F1, L1, U15, U16, Q7 to Q10, D32 to D34, J25 to J27, R48 to R58, C56 to C70 |
+| Removed | U3, U4, U12, Q4 to Q6, D2, D5 to D7, J2, J10, J11, J13, J14, SW3, R8, R9, R12, R15, R18, R20 to R23, R41 to R45, C2, C3, C6, C13 to C16, C25 |
+| New | BT2, F1, L1, RV1, RV2, U15, U16, Q7 to Q10, D32 to D34, J25 to J27, R48 to R60, C56 to C72 |
 | Other value | R17, R26: 100k · R25: 470k · J5: 6 pins |
-| Other job | R16 is now the gate resistor of the switch (soft start) |
+| Other job | R16 is now the gate resistor of the switch (soft start). J1 is now for a 2S pack |
 | Motor names | now at the real place: v1 had left and right swapped on the schematic. Wiring and PWM channels are the same |
 
 ## 6. Layout
 
 The picture at the top is to scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis.lbrn2`). The plan was
-checked by program: no block overlaps another, a NeoPixel, a hole or the edge. All 193 parts of the schematic have a place, and the parts of each
+checked by program: no block overlaps another, a NeoPixel, a hole or the edge. All 200 parts of the schematic have a place, and the parts of each
 block fit into it.
 
 **The new chassis against v1:**
@@ -197,13 +207,15 @@ block fit into it.
 - Coordinates are those of the v1 board file, so the servos keep their numbers. Centre line x = 132.43, front = small y, y from 1.9 to 169.8.
 - ESP32-CAM: module y 23.4 to 63.4.
 - Left of the ESP32-CAM: power switch, fuse, BOOT, front left driver. Right: the I²C chips, front right driver. Behind the cells: rear drivers,
-  5 V converter, USB, buttons. BOOT is near its pin IO0, because this line also carries the clock of the camera.
+  5 V converter, the two knobs, USB, buttons. BOOT is near its pin IO0, because this line also carries the clock of the camera.
 - Cells: two places of **22 mm** each, y 78.0 to 122.0. The holder is drawn 20.4 mm wide.
 - Riser: back face y = 68.6, front face y = 67.0 (light risers, 0.8 mm: y = 67.8). Sockets J25 to J27: **centre y = 69.87**, x = 118.23 / 132.43 / 146.63.
   A 90° header puts its pins 1.27 mm behind the riser, so the sockets touch its back.
 - IMU: socket J12 on the centre line, y 72.3 to 74.9, between the riser sockets and cell 1. The module **stands upright**, as on v1, on a
   90° header, and reaches 27.4 mm above the board. Between the back of the riser and the module there are 6 mm.
 - J12: pin 1 (VCC) on the left, so the chips of the module look to the rear. The firmware expects this.
+- Knobs: shafts at x = 123.7 and 141.1, y = 139.7, so 17.4 mm apart and centred. They are 6 mm thick and end 15 mm above the board, below the
+  cells (20 mm). Caps up to 15 mm fit.
 - If the IMU shakes in its socket, solder it without the socket: firmer, and 8.5 mm lower.
 - Rear edge at y = 157.4. USB-C and the POWER button stand between the rear bumper arms, which end 12 mm further back, as on v1.
 - 3D view: the ESP32-CAM model already contains its socket. The v1 board file lifts it 8.5 mm more, so v1 shows it too
@@ -235,7 +247,7 @@ block fit into it.
 | C68, 220 µF | 103.2 to 110.4 | 49.2 to 60.7 | 7.7 |
 | C12, 470 µF | 110.8 to 118.0 | 49.2 to 60.7 | 7.7 |
 | C38, 5 V for the LEDs | 100.2 to 102.6 | 49.4 to 53.4 | 1.4 |
-| U7, ADS7830 and the dividers | 162.4 to 173.9 | 50.4 to 72.8 | 1.2 |
+| U7, ADS7830 and the dividers | 162.4 to 173.9 | 50.4 to 77.4 | 1.2 |
 | Q9, R56, R57 | 93.9 to 99.7 | 55.4 to 63.4 | 1.6 |
 | Q1, Q2, Q3, Q7, Q8 and their parts | 100.0 to 112.4 | 61.2 to 77.8 | 1.6 |
 | JP1, solder jumper | 113.6 to 117.6 | 61.6 to 64.6 | 0.5 |
@@ -253,22 +265,27 @@ block fit into it.
 | J21, spare servo | 174.4 to 177.8 | 83.3 to 91.9 | 8.5 |
 | J22, spare servo | 178.6 to 182.0 | 83.3 to 91.9 | 8.5 |
 | Cell 2 | 93.6 to 171.2 | 100.8 to 121.2 | 20 |
-| J17, motor rear left, at the driver | 94.6 to 97.2 | 122.7 to 127.8 | 1 |
-| Driver rear left | 98.0 to 110.0 | 122.7 to 131.9 | 1.8 |
-| U15, L1 and their parts | 110.4 to 134.6 | 122.7 to 134.8 | 3 |
-| C69, 220 µF | 146.0 to 153.2 | 122.7 to 134.2 | 7.7 |
-| Driver rear right | 153.6 to 165.6 | 122.7 to 131.9 | 1.8 |
-| J15, motor rear right, at the driver | 166.9 to 169.5 | 122.7 to 127.8 | 1 |
+| J17, motor rear left, at the driver | 94.6 to 97.2 | 122.5 to 127.6 | 1 |
+| Driver rear left | 98.0 to 110.0 | 122.5 to 131.7 | 1.8 |
+| Q10, D34, R58 | 110.3 to 116.4 | 122.5 to 130.7 | 1.6 |
+| U15, L1 and their parts | 117.9 to 147.0 | 122.5 to 132.7 | 3 |
+| Driver rear right | 153.6 to 165.6 | 122.5 to 131.7 | 1.8 |
+| J15, motor rear right, at the driver | 166.9 to 169.5 | 122.5 to 127.6 | 1 |
+| U5, CH340C, C7, R24 | 101.2 to 110.1 | 132.3 to 145.0 | 1.8 |
+| C69, 220 µF | 110.4 to 117.6 | 132.3 to 143.8 | 7.7 |
+| SW4, USER1 | 147.3 to 154.2 | 132.3 to 143.7 | 5 |
+| SW5, USER2 | 154.5 to 161.4 | 132.3 to 143.7 | 5 |
 | J18, motor rear left, at the motor | 75.2 to 77.8 | 132.8 to 137.9 | 1 |
 | J16, motor rear right, at the motor | 185.5 to 188.1 | 132.8 to 137.9 | 1 |
-| Q10, D34, R58 | 117.4 to 125.4 | 135.2 to 142.8 | 1.6 |
-| U5, CH340C, C7, R24 | 125.8 to 138.8 | 135.2 to 146.0 | 1.8 |
-| U2, D1, R1, R2 | 139.2 to 147.0 | 135.2 to 145.2 | 1.6 |
-| SW2, POWER button | 147.8 to 163.8 | 144.3 to 156.8 | 7.3 |
-| SW4, USER1 | 109.9 to 116.8 | 145.4 to 156.8 | 5 |
-| SW5, USER2 | 117.2 to 124.1 | 145.4 to 156.8 | 5 |
+| RV1, knob 1 (left) | 117.9 to 132.4 | 133.0 to 146.4 | 15 |
+| RV2, knob 2 (right) | 132.4 to 146.9 | 133.0 to 146.4 | 15 |
+| SW2, POWER button | 147.3 to 163.3 | 144.3 to 156.8 | 7.3 |
+| U2, D1, R1, R2 | 118.4 to 126.1 | 146.9 to 156.8 | 1.6 |
+| R59, knob 1 | 139.2 to 143.1 | 147.3 to 149.3 | 0.6 |
 | J4, USB-C | 126.4 to 138.4 | 147.6 to 158.0 | 3.2 |
-| J3, screw terminal | 101.8 to 108.4 | 149.7 to 156.9 | 8 |
+| J1, JST-PH for a 2S pack | 108.2 to 115.2 | 149.2 to 157.9 | 6 |
+| J3, screw terminal | 101.4 to 108.0 | 149.7 to 156.9 | 8 |
+| R60, knob 2 | 139.2 to 143.1 | 149.7 to 151.7 | 0.6 |
 
 </details>
 
@@ -300,6 +317,9 @@ the schematics and the LCSC orders. New or changed parts for one robot:
 | Zeners BZT52C5V1 / BZT52C3V3 | C353516 / C353528 | 1 each | 100 each |
 | 220 µF 16 V | C3342 | 2 | 20 * |
 | 22 µF 25 V, 0805 | C45783 | 5 | 20 |
+| Potentiometer 10k, 15 mm shaft, RK09K1130A6S | C209770 | 2 | 10 |
+| JST-PH connector S2B-PH-K-S | C173752 | 1 | 200 |
+| 3.3k for the knobs | C2930266 | 2 | 1000 |
 | 40.2k / 7.15k / 51k, 1 % | C325815 / C325868 / C325782 | 1 each | 100 each |
 | 1 × 4 socket | C2718488 | 3, or 4 with J24 | 1000 |
 | 1 × 4 header, 90° | C91552 | 3 on a normal riser, 2 on a light one | 100 |
@@ -335,6 +355,7 @@ use it: [firmware](../firmware/README.md).
 | Riser | 0x71 answers = two eyes; only 0x3C = one OLED with both eyes; nothing = no eyes |
 | Distance sensor | the one on the riser first, the nose sensor then sleeps (XSHUT). On a riser 56 mm are subtracted |
 | Camera | upside down, and a slower clock for a long ribbon |
+| Knobs | the left one sets the speed, the right one the lights; another job can be chosen on the page. They take over only while they are turned |
 | IMU | made for the standing module: pitch and roll use its Z axis as front and back |
 
 Unchanged: I²C addresses, motor and servo channels, NeoPixel order, buttons, bumpers.
@@ -356,7 +377,7 @@ Done on 31 December 2026 with **KiCad 9.0.8**, with the board rules of v1. The p
 | Missing connections | no parts yet | 0 | 0 | 0 |
 | Schematic against board | no parts yet | 0 differences | 0 differences | 0 differences |
 
-KiCad reports: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 20:40, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -364,6 +385,7 @@ Other checks:
 
 - Main board: all 47 connections of the new and changed parts match a list written by hand from the design. 108 connections
   are identical to v1. Two independent readers agree on all 133 connections.
+- JST connector and knobs, added in the evening of 31 December: 0 ERC messages, and only the connections of the new parts changed.
 - Power part simulated with ngspice, the simulator inside KiCad, with simplified models: on and off, cells upside down, one cell
   upside down, USB from 4.75 to 5.5 V, cells from 6.1 to 8.4 V. The first schematic of 31 December failed with cells upside down and
   USB, and with USB at 5.5 V. Q9 and Q10 correct this: a schematic without them is out of date.
@@ -406,7 +428,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 - Charge the cells outside, both together, in the 2-slot charger. Always use the same two cells: same type, same age.
 - The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.
-- Cells in the holders **or** a pack on J3, never both.
+- Cells in the holders **or** one pack on J1 **or** one pack on J3: never two of them.
 - Never replace F1 by a wire or a bigger fuse. Spare: 0451005.MRL, 5 A.
 
 ## 13. Files

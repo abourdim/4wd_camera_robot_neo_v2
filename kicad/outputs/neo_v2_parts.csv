@@ -2,7 +2,7 @@
 main board,"BT1, BT2",2,18650 holder,C5290175,BH-18650-A1AJ006,BH-18650-A1AJ006 single holder,40,BatteryHolder_18650_1x_THT
 main board,BZ1,1,PS1240P02BT,C76871,PS1240P02BT,PS1240P02BT,120,Buzzer_TDK_PS1240P02BT_D12.2mm_H6.5mm
 main board,"C1, C8, C27, C29, C38, C42, C44, C60, C61",9,10µF / 10µF 25V,C386085,TMK212BBJ106KG-T,TMK212BBJ106KG-T 25 V,150,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-main board,"C4, C5, C7, C9, C17 to C23, C26, C28, C30 to C37, C39 to C41, C43, C45 to C55, C57 to C59, C62, C64, C70",42,100nF,C314285,0805B104J500CT,0805B104J500CT,500,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
+main board,"C4, C5, C7, C9, C17 to C23, C26, C28, C30 to C37, C39 to C41, C43, C45 to C55, C57 to C59, C62, C64, C70 to C72",44,100nF,C314285,0805B104J500CT,0805B104J500CT,500,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
 main board,"C10, C11, C65 to C67",5,22µF,C45783,CL21A226MAQNNNE,CL21A226MAQNNNE 25 V,20,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
 main board,C12,1,470µF 10V,C335982,RVT1A471M0607,RVT1A471M0607 10 V,200,CP_Elec_6.3x7.7_HandSolder
 main board,"C24, C56",2,1µF,C344178,TCC0805X7R105K500DTS,TCC0805X7R105K500DTS,150,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
@@ -15,6 +15,7 @@ main board,D32,1,BZT52C5V1,C353516,BZT52C5V1,BZT52C5V1,100,D_SOD-123_HandSolder
 main board,D33,1,green 5 V,C7496832,F.0805.00004/P2-0805G2TS2-08,green 0805,1100,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder
 main board,D34,1,BZT52C3V3,C353528,BZT52C3V3,BZT52C3V3,100,D_SOD-123_HandSolder
 main board,F1,1,5 A,C206916,,"Littelfuse 0154005.DR, SMD holder with a 5 A fuse in it, to buy. Spare fuse: 0451005.MRL, C48467",0,Fuseholder_Littelfuse_154_HandSolder
+main board,J1,1,"2S pack, JST-PH",C173752,S2B-PH-K-S(LF)(SN),"S2B-PH-K-S(LF)(SN), 2 A",200,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal
 main board,J3,1,2S pack option,C5188442,MX128-2.54-02P-GN01-Cu-Y-A,MX128-2.54-02P,850,"TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 main board,J4,1,USB-C,C165948,TYPE-C-31-M-12,HRO TYPE-C-31-M-12 16P,10,USB_C_Receptacle_HRO_TYPE-C-31-M-12_HandSolder
 main board,"J5, J19 to J22",5,servo header / PWM 8-11,C2337,C2337,"2.54 mm male header, cut from a 1x40 strip",50,PinHeader_1x03_P2.54mm_Vertical
@@ -39,6 +40,8 @@ main board,R52,1,51k 1%,C325782,RMC080551K1%N,RMC080551K1%N,100,R_0805_2012Metri
 main board,R53,1,40.2k 1%,C325815,RMC080540.2K1%N,RMC080540.2K1%N,100,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
 main board,R54,1,7.15k 1%,C325868,RMC08057.15K1%N,RMC08057.15K1%N,100,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
 main board,R55,1,1k,C95781,RC0805FR-071KL,RC0805FR-071KL,5000,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+main board,"R59, R60",2,3.3k,C2930266,FRC0805J332TS,FRC0805J332TS,1000,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+main board,"RV1, RV2",2,10k linear,C209770,RK09K1130A6S,"RK09K1130A6S, vertical, 15 mm flat shaft",10,Potentiometer_Alps_RK09K_Single_Vertical
 main board,"SW1, SW4, SW5",3,BOOT / USER1 / USER2,C412375,TS665TP,TS665TP 6x6 mm SMD tactile,70,SW_SPST_Omron_B3FS-100xP_HandSolder
 main board,SW2,1,POWER 12x12,C10861,12x12x7.3 ,12x12x7.3 mm THT button,200,SW_PUSH-12mm_Wuerth-430476085716
 main board,SW6 to SW9,4,bumper switch,C19191548,DS037-01C-30-C,DS037-01C-30-C,210,SW_ROCPU_DS037-01C_THT_Horizontal
@@ -88,7 +91,7 @@ one-OLED riser,U1,1,VL53L0X module,,,"GY-530 VL53L0X module, 25 x 11 mm, soldere
 "eyes only, light",C1,1,100nF,C314285,0805B104J500CT,0805B104J500CT,500,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
 "eyes only, light",C2,1,10µF,C386085,TMK212BBJ106KG-T,TMK212BBJ106KG-T 25 V,150,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
 "eyes only, light",J1,1,"I²C, to J25",C91552,2.54-1*4P,1x4 right-angle male header 2.54 mm,100,PinHeader_1x04_P2.54mm_Horizontal_Riser
-"eyes only, light","J2, J3",2,"support, to J26 / support, to J27",C91552,2.54-1*4P,half of a 1x4 right-angle male header 2.54 mm (2 halves = 1 header),100,PinHeader_1x02_P2.54mm_Horizontal_Riser
+"eyes only, light","J2, J3",2,"support, to J27 / support, to J26",C91552,2.54-1*4P,half of a 1x4 right-angle male header 2.54 mm (2 halves = 1 header),100,PinHeader_1x02_P2.54mm_Horizontal_Riser
 "eyes only, light",J4,1,left eye,,,"0.96 inch OLED module SSD1306, pins GND VCC SCL SDA, soldered flat",,OLED_0.96_I2C_Flat_Light
 "eyes only, light",J5,1,right eye,,,"0.96 inch OLED module SSD1306, pins GND VCC SCL SDA, soldered flat",,OLED_0.96_I2C_Flat_Light
 "eyes only, light",R1 to R4,4,4.7k,C17673,0805W8F4701T5E,0805W8F4701T5E,1100,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder

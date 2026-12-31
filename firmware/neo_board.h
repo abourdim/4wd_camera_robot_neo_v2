@@ -2,7 +2,7 @@
 //
 //   PCA9685 (U8, 0x40)   4 motors (L9110S-MS) and 4 servos
 //   XL9535  (U9, 0x20)   bumpers, buttons, power button and power hold, HC-SR04P trigger, XSHUT of the nose VL53L0X
-//   ADS7830 (U7, 0x48)   both cells, cell 2, battery rail, 5 V rail, light sensor
+//   ADS7830 (U7, 0x48)   both cells, cell 2, battery rail, 5 V rail, light sensor, two knobs
 //   GY-521  (J12, 0x68)  gyro + accelerometer (optional)
 //   HC-SR04P (J24)       distance (optional; the VL53L0X is handled by ESPHome)
 // On the riser that is plugged in (find_riser_ finds out which one):
@@ -39,6 +39,8 @@ static const uint8_t A_IO = 0x20, A_PWM = 0x40, A_ADC = 0x48, A_IMU = 0x68, A_MU
 static constexpr float PACK_X = 5.7f, CELL2_X = 2.0f, RAIL_X = 5.7f, V5_X = 5.7f;
 // The battery rail is at 4.0 to 4.8 V on USB alone, at 6 V or more on the cells.
 static constexpr float ON_CELLS = 5.3f;
+// Volts of a knob turned fully right (10k potentiometer, 3.3k above it).
+static constexpr float KNOB_FULL = 2.48f;
 
 inline float clampf(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v; }
 
@@ -95,6 +97,7 @@ class Board {
   float v_cell2 = NAN;                           // cell 2 alone, the one at GND
   float v_5v = NAN;                              // 5 V rail
   float light = NAN;                             // 0 dark .. 100 bright
+  float knob[2] = {NAN, NAN};                    // RV1 and RV2: 0 .. 100, turned right = more. NAN = not fitted
   bool on_usb = false;                           // USB alone feeds the board: the cells are off or missing, no motors
   bool held = false;                             // the firmware keeps the cells switched on
 
@@ -189,9 +192,14 @@ class Board {
     memset(duty_, 0, sizeof(duty_));
   }
 
-  // ---------------------------------------------------------------- voltages and light, one channel per call
+  // ---------------------------------------------------------------- voltages, light and knobs, one channel per call:
+  // the five measurements in turn, and a knob after each of them
   void read_adc() {
-    if (!has_adc) { v_sys = v_bat = v_cell2 = v_5v = light = rail_ = NAN; on_usb = false; return; }
+    if (!has_adc) {
+      v_sys = v_bat = v_cell2 = v_5v = light = rail_ = knob[0] = knob[1] = NAN;
+      on_usb = knob_ok_[0] = knob_ok_[1] = false;
+      return;
+    }
     static const struct { uint8_t ch; float x, k; } IN[5] = {
         {7, RAIL_X, 0.24f}, {6, PACK_X, 0.24f}, {0, CELL2_X, 0.24f}, {1, V5_X, 0.24f}, {5, 40, 0.9f}};
     float *const OUT[5] = {&v_sys, &v_bat, &v_cell2, &v_5v, &light};
@@ -200,13 +208,15 @@ class Board {
     if (!bus_ok_(bus_->read(A_ADC, &v, 1))) { has_adc = false; ESP_LOGW("board", "ADS7830 lost"); return; }
     const float x = v * 2.5f / 255;              // internal 2.5 V reference
     if (adc_skip_ > 0) adc_skip_--;              // the reference is still starting
+    else if (adc_knob_) knob_(knob_i_, x / KNOB_FULL * 100);
     else {
       if (adc_i_ == 0 && v_sys < ON_CELLS && x * RAIL_X > ON_CELLS) v_sys = NAN;   // the cells came on: no slow change
       smooth_(*OUT[adc_i_], x * IN[adc_i_].x, IN[adc_i_].k);
       if (adc_i_ == 0) power_(x * RAIL_X);
     }
-    adc_i_ = (adc_i_ + 1) % 5;
-    ask_adc_(IN[adc_i_].ch);
+    adc_knob_ = !adc_knob_;
+    if (adc_knob_) { knob_i_ ^= 1; ask_adc_(2 + knob_i_); }
+    else { adc_i_ = (adc_i_ + 1) % 5; ask_adc_(IN[adc_i_].ch); }
     on_usb = v_sys > 2.5f && v_sys < ON_CELLS;   // (below 2.5 V: R25 and R26 are not fitted yet)
   }
 
@@ -394,6 +404,18 @@ class Board {
     return bus_ok_(bus_->write(a, b, 2));
   }
   bool read_(uint8_t a, uint8_t reg, uint8_t *buf, size_t n) { return bus_ok_(bus_->write_readv(a, &reg, 1, buf, n)); }
+  // An input without a knob is open: it shows what was measured before it, each time another value. So a knob
+  // counts only after five equal readings in a row.
+  void knob_(int i, float p) {
+    if (!knob_ok_[i]) {
+      if (!(fabsf(p - knob_first_[i]) < 3)) { knob_first_[i] = p; knob_same_[i] = 0; }
+      else if (++knob_same_[i] >= 5) knob_ok_[i] = true;
+      if (!knob_ok_[i]) return;
+    }
+    if (p > 80) p = 80 + (p - 80) * 1.45f;       // a potentiometer 20 % too small ends at 94: it shall reach 100 too
+    p = clampf(p, 0, 100);
+    if (!(fabsf(p - knob[i]) < 0.9f)) knob[i] = p;               // the last bit may dance
+  }
   static void smooth_(float &s, float x, float k) { s = std::isnan(s) ? x : s + (x - s) * k; }
 
   void find_io_() {
@@ -493,6 +515,7 @@ class Board {
     if (!there_(A_ADC)) return;
     has_adc = true;
     adc_i_ = 0;
+    adc_knob_ = false;
     adc_skip_ = 3;
     ask_adc_(7);
     ESP_LOGI("board", "ADS7830 found");
@@ -546,6 +569,9 @@ class Board {
   bool servo_mode_ = false, pwm_set_ = false;
   uint16_t duty_[16] = {};
   uint8_t adc_i_ = 0, adc_skip_ = 0;
+  uint8_t knob_i_ = 0, knob_same_[2] = {};
+  bool adc_knob_ = false, knob_ok_[2] = {};       // the answer now awaited is a knob; this knob is fitted
+  float knob_first_[2] = {NAN, NAN};
   uint32_t imu_us_ = 0;
   float up_[3] = {}, home_[3] = {}, zero_[3] = {}, sum_[3] = {}, last_g_[3] = {};
   int still_ = 0;

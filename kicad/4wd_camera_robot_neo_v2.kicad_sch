@@ -3974,6 +3974,141 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
+		(symbol "Device:R_Potentiometer_MountingPin"
+			(pin_names
+				(offset 1.016)
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "RV"
+				(at -8.255 0 90)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Value" "R_Potentiometer_MountingPin"
+				(at -6.35 0 90)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Potentiometer with a mounting pin"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "resistor variable"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_fp_filters" "Potentiometer*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "R_Potentiometer_MountingPin_0_1"
+				(rectangle
+					(start 1.016 2.54)
+					(end -1.016 -2.54)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type none)))
+				(polyline
+					(pts
+						(xy 1.143 0)
+						(xy 2.286 0.508)
+						(xy 2.286 -0.508))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type outline)))
+				(polyline
+					(pts
+						(xy 2.54 0)
+						(xy 1.524 0))
+					(stroke
+						(width 0)
+						(type default))
+					(fill
+						(type none))))
+			(symbol "R_Potentiometer_MountingPin_1_1"
+				(polyline
+					(pts
+						(xy -2.032 1.016)
+						(xy -2.032 -1.016))
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(text "Mounting"
+					(at -1.651 0 900)
+					(effects
+						(font
+							(size 0.381 0.381))))
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 3.81 0 180)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "Diode:1N4148W"
 			(pin_numbers
 				(hide yes))
@@ -7490,7 +7625,7 @@
 				(size 3 3))
 			(justify left bottom))
 		(uuid "aa48077b-8b48-48ba-92c8-cf93d66e0f10"))
-	(text "ADC ADS7830 (pack, cell 2, rails, light)"
+	(text "ADC ADS7830 (cells, rails, light, knobs)"
 		(exclude_from_sim no)
 		(at 156.26 209.99 0)
 		(effects
@@ -7713,17 +7848,11 @@
 		(at 660.4 220.98)
 		(uuid "458d1c3b-d51a-4bd3-9427-7d132fd8d958"))
 	(no_connect
-		(at 170.18 233.68)
-		(uuid "53adbb16-093d-459f-acaf-1a09db9b63bc"))
-	(no_connect
 		(at 66.04 259.08)
 		(uuid "619f6e1e-5a15-4064-836c-69fa821e3faf"))
 	(no_connect
 		(at 66.04 256.54)
 		(uuid "652a3a2e-9f0e-407f-ac8b-3d6fdefd1c5d"))
-	(no_connect
-		(at 170.18 231.14)
-		(uuid "6aafd59d-f6af-4103-a8c9-d8e59a87818d"))
 	(no_connect
 		(at 238.76 129.54)
 		(uuid "6c12ccb1-1226-41fb-88e9-750d6f632bbd"))
@@ -28116,9 +28245,9 @@
 				(color 90 90 90 1))
 			(justify left bottom))
 		(uuid "9215b5cb-84e1-5258-a633-f877bfe8b1b0"))
-	(text "J3: an external 2S pack\ninstead of the two cells"
+	(text "J1 or J3: external 2S pack\ninstead of the two cells.\nJ1 is made for 2 A."
 		(exclude_from_sim no)
-		(at 487 90.5 0)
+		(at 486 92.6 0)
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -34302,7 +34431,7 @@
 				(size 3 3))
 			(justify left bottom))
 		(uuid "5f28f5de-c011-5b8e-adb4-c68765d00e57"))
-	(text "BATTERY\nTwo 18650 in series: 6.0 to 8.4 V.\nCharged outside the robot.\n\nREMOVED\nTP4056 charger, DW01A, charging USB-C,\nLiPo socket, load sharing, slide switch,\n4 big capacitors.\n\nNEW\nFuse F1.\nTwo AO3401A side by side for the\nreverse block and for the switch.\n5 V converter U15 for the LEDs, the\nservos, the ESP32-CAM and U6.\nLow-battery cut-off in hardware.\nQ9, Q10: USB cannot push current\ninto the cells.\nMeasurement of each cell.\nU16: 5 V data for the NeoPixels.\n\nMOTOR DRIVERS\nOn the battery rail VSYS.\nFit only MSKSEMI L9110S-MS, C19272815\n(12 V). Other L9110S are rated 6.5 V.\n\nEYES\nOn a plug-in riser (J25), with the\nPCA9546A. Or one OLED directly in J25.\n\nNAMES\nMotor names now follow the real place\n(v1: left and right were swapped).\nSame wiring, same PWM channels.\n\nJ5 has PWM 8 to 11 only:\n12 to 15 are on J19 to J22.\n\nEverything else as v1: same parts, same\nreferences, same I²C addresses."
+	(text "BATTERY\nTwo 18650 in series: 6.0 to 8.4 V.\nCharged outside the robot.\n\nREMOVED\nTP4056 charger, DW01A, charging USB-C,\nload sharing, slide switch,\n4 big capacitors.\n\nNEW\nFuse F1. Two knobs RV1, RV2.\nJST socket J1: now for a 2S pack.\nTwo AO3401A side by side for the\nreverse block and for the switch.\n5 V converter U15 for the LEDs, the\nservos, the ESP32-CAM and U6.\nLow-battery cut-off in hardware.\nQ9, Q10: USB cannot push current\ninto the cells.\nMeasurement of each cell.\nU16: 5 V data for the NeoPixels.\n\nMOTOR DRIVERS\nOn the battery rail VSYS.\nFit only MSKSEMI L9110S-MS, C19272815\n(12 V). Other L9110S are rated 6.5 V.\n\nEYES\nOn a plug-in riser (J25), with the\nPCA9546A. Or one OLED directly in J25.\n\nNAMES\nMotor names now follow the real place\n(v1: left and right were swapped).\nSame wiring, same PWM channels.\n\nJ5 has PWM 8 to 11 only:\n12 to 15 are on J19 to J22.\n\nEverything else as v1: same parts, same\nreferences, same I²C addresses."
 		(exclude_from_sim no)
 		(at 359.69 28 0)
 		(effects
@@ -35967,14 +36096,6 @@
 	(wire
 		(pts
 			(xy 495.3 48.26)
-			(xy 495.3 66.04))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "0b086e85-ecdb-548e-9832-999ed4eed219"))
-	(wire
-		(pts
-			(xy 495.3 48.26)
 			(xy 532.13 48.26))
 		(stroke
 			(width 0)
@@ -37317,6 +37438,1052 @@
 				(color 90 90 90 1))
 			(justify left bottom))
 		(uuid "66c300db-4fb6-5cf5-8238-8957852e001a"))
+	(symbol
+		(lib_id "Connector:Conn_01x02_Pin")
+		(at 508 55.88 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fa06eb58-1223-40f3-bd31-1c268ea8cc36")
+		(property "Reference" "J1"
+			(at 509.9 57.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(property "Value" "2S pack, JST-PH"
+			(at 497.1 53.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C173752"
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "S2B-PH-K-S(LF)(SN), 2 A, in stock (200)"
+			(at 508 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "074c546e-07bf-520d-bfde-bca5b85d2cb2"))
+		(pin "2"
+			(uuid "df138b2a-b133-5697-8d28-46dcfce59fe8"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "J1")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 500.38 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f67ec219-be92-5818-bda0-1451e420c5c3")
+		(property "Reference" "#PWR0963"
+			(at 500.38 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 500.38 62.865 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 500.38 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 500.38 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 500.38 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "bf7ca49a-1112-5c6a-adee-f9298eba4a3e"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0963")
+					(unit 1)))))
+	(junction
+		(at 495.3 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "462fb877-1f18-5225-a99c-67ca0dac7c72"))
+	(rectangle
+		(start 139.7 552.45)
+		(end 264.16 602)
+		(stroke
+			(width 0.35)
+			(type solid)
+			(color 0 0 132 1))
+		(fill
+			(type none))
+		(uuid 728bead1-8bb9-5157-9eb7-b496282259d1))
+	(text "Two knobs (potentiometers)"
+		(exclude_from_sim no)
+		(at 141.7 559 0)
+		(effects
+			(font
+				(size 3 3))
+			(justify left bottom))
+		(uuid "20cb53de-247f-588e-9b9b-0e95ff282698"))
+	(symbol
+		(lib_id "Device:R")
+		(at 156.21 570.23 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "24056c0e-4b51-5f11-9933-c7f880daf3dc")
+		(property "Reference" "R59"
+			(at 158.115 569.087 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "3.3k"
+			(at 158.115 571.373 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2930266"
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "FRC0805J332TS, in stock"
+			(at 156.21 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2af81ed4-af5d-590a-a82a-03b0acac7dea"))
+		(pin "2"
+			(uuid "cc3d3b77-eaf3-539f-9ae1-c19400a782d0"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "R59")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R_Potentiometer_MountingPin")
+		(at 156.21 577.85 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b471d08-29e9-5632-9671-b2513299b759")
+		(property "Reference" "RV1"
+			(at 161.41 581.25 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "10k linear"
+			(at 161.41 583.45 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C209770.pdf"
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C209770"
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RK09K1130A6S, vertical, 15 mm flat shaft, in stock (10)"
+			(at 156.21 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "MP"
+			(uuid "c3f5149c-ca3c-5693-8249-636a2ed6fc43"))
+		(pin "1"
+			(uuid "7e48aea0-2167-511e-a9c8-d9ad5203b08f"))
+		(pin "3"
+			(uuid "0018ba8d-32c6-572c-9a34-50cadd75c6c4"))
+		(pin "2"
+			(uuid "798e6baf-7dc0-5c0f-8c7b-cf5d12cbc75a"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "RV1")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 156.21 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a324f43-91f9-5953-9d02-3b794dbf209a")
+		(property "Reference" "#PWR0964"
+			(at 156.21 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 156.21 562.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 156.21 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 156.21 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 156.21 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "1506547c-5025-5db0-ad90-50aa666407e1"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0964")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 156.21 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f7d0eedb-cfac-5e91-9360-17fab9c1ef81")
+		(property "Reference" "#PWR0965"
+			(at 156.21 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 156.21 586.105 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 156.21 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 156.21 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 156.21 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f9428997-b1a6-5033-b680-fd56bf060f7e"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0965")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 151.13 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f3d80a7-94a3-547f-a916-33e9eabe934d")
+		(property "Reference" "#PWR0966"
+			(at 151.13 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 151.13 586.105 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 151.13 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 151.13 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 151.13 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "7d48383b-03cb-592d-a3c4-2e9aae9cd39d"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0966")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 180.34 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "02003b86-9266-597f-ada1-2f023bccb75e")
+		(property "Reference" "C71"
+			(at 183.261 580.517 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100nF"
+			(at 183.261 582.93 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C314285"
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "0805B104J500CT, in stock"
+			(at 180.34 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "8d9bef9b-37f7-5053-9f15-23011141b909"))
+		(pin "2"
+			(uuid "924fdf65-9b48-5425-967d-8e6e60c03d20"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C71")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 180.34 585.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7be7587d-0153-573e-984d-9444ad6d0051")
+		(property "Reference" "#PWR0967"
+			(at 180.34 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 180.34 589.915 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 180.34 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 180.34 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 180.34 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2d6a8018-61a4-507e-8b31-23d8092093ff"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0967")
+					(unit 1)))))
+	(label "KNOB1"
+		(at 186.69 577.85 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "c509cfe8-54f5-5d54-855f-9a255d850b6b"))
+	(text "Knob 1, left, to CH2"
+		(exclude_from_sim no)
+		(at 166.71 571.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "7ea06a1f-d916-5f86-b7ae-ddae8752d006"))
+	(symbol
+		(lib_id "Device:R")
+		(at 217.17 570.23 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a627be1b-8f34-528d-baec-eb78b7b482f9")
+		(property "Reference" "R60"
+			(at 219.075 569.087 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "3.3k"
+			(at 219.075 571.373 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2930266"
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "FRC0805J332TS, in stock"
+			(at 217.17 570.23 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "deb23b83-7e61-5417-bece-ab37e940d37a"))
+		(pin "2"
+			(uuid "499cd613-3a4e-5d34-8587-8c33bca6eb42"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "R60")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R_Potentiometer_MountingPin")
+		(at 217.17 577.85 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd877855-4353-54fb-816e-0b05b19d1b38")
+		(property "Reference" "RV2"
+			(at 222.37 581.25 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "10k linear"
+			(at 222.37 583.45 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C209770.pdf"
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C209770"
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RK09K1130A6S, vertical, 15 mm flat shaft, in stock (10)"
+			(at 217.17 577.85 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "MP"
+			(uuid "9fd9669d-2b92-5750-93ad-d09cf172ca0e"))
+		(pin "1"
+			(uuid "8ae2798e-9432-52cc-80df-ac3c74d5f68d"))
+		(pin "3"
+			(uuid "def5a61f-c4b6-5e55-9245-2947dedfb15d"))
+		(pin "2"
+			(uuid "89ca8ea8-2270-52d8-97bb-6f5f3ea6b1a7"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "RV2")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 217.17 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3c6de916-cf23-5742-9007-332efbbad435")
+		(property "Reference" "#PWR0968"
+			(at 217.17 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 217.17 562.61 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 217.17 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 217.17 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 217.17 566.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "4302aabc-768a-555b-9ff6-f8d02b8b66a9"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0968")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 217.17 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c9eea982-0748-53d8-ba93-743307b5e4bf")
+		(property "Reference" "#PWR0969"
+			(at 217.17 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 217.17 586.105 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 217.17 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 217.17 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 217.17 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2dcfb700-366a-5566-82b1-4caa51b0bfbc"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0969")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 212.09 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c24b1e8-44de-5df6-b828-1066a3570e1f")
+		(property "Reference" "#PWR0970"
+			(at 212.09 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 212.09 586.105 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 212.09 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 212.09 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 212.09 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "5eceacbd-0026-5ff3-a139-9db69a2173cb"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0970")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 241.3 581.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1e8fb515-245c-5630-92f7-38d7ce0ecf51")
+		(property "Reference" "C72"
+			(at 244.221 580.517 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100nF"
+			(at 244.221 582.93 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C314285"
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC_status" "ok"
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "0805B104J500CT, in stock"
+			(at 241.3 581.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "3193b504-6f5b-5a57-810b-785fe9cefe12"))
+		(pin "2"
+			(uuid "31fdaf44-b89f-5945-82e5-879def8b27ff"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C72")
+					(unit 1)))))
+	(symbol
+		(lib_id "power:GND")
+		(at 241.3 585.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4d26ee6c-2a4c-56b8-ae48-c54e1e35494e")
+		(property "Reference" "#PWR0971"
+			(at 241.3 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 241.3 589.915 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 241.3 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 241.3 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 241.3 585.47 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "74af34ce-1912-568f-aa62-eab920579209"))
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0971")
+					(unit 1)))))
+	(label "KNOB2"
+		(at 247.65 577.85 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "6bb24f22-ef9f-5556-a07f-83cf24968bfb"))
+	(text "Knob 2, right, to CH3"
+		(exclude_from_sim no)
+		(at 227.67 571.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "4c4d6d62-a2f0-5c47-a294-84b108719a7d"))
+	(text "Turned right = more. With 3.3k the right end gives 2.48 V,\njust under the full scale of the ADS7830 (2.5 V). CH4 stays free."
+		(exclude_from_sim no)
+		(at 141.7 600.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1))
+			(justify left bottom))
+		(uuid "940ed2b1-9846-5f21-8ab8-ada3cf5747ab"))
+	(label "KNOB1"
+		(at 170.18 231.14 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "bcf5f486-775a-52ba-8f61-6e8c71f55733"))
+	(label "KNOB2"
+		(at 170.18 233.68 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "ec7dfba8-7587-5900-9184-4df021fdf252"))
+	(wire
+		(pts
+			(xy 151.13 577.85)
+			(xy 151.13 581.66))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "edafeb90-8479-5b40-9bde-5dba33627006"))
+	(wire
+		(pts
+			(xy 160.02 577.85)
+			(xy 180.34 577.85))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ea9a19c7-de9c-5053-b30a-96e112f4dd09"))
+	(wire
+		(pts
+			(xy 180.34 577.85)
+			(xy 186.69 577.85))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0d1cc1ff-b293-54b6-8f8c-98057a16ac66"))
+	(wire
+		(pts
+			(xy 212.09 577.85)
+			(xy 212.09 581.66))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3263892c-5f8c-592e-8665-f493b07b9f85"))
+	(wire
+		(pts
+			(xy 220.98 577.85)
+			(xy 241.3 577.85))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "05a0792c-bfc8-5bf2-8b30-c60888b5692d"))
+	(wire
+		(pts
+			(xy 241.3 577.85)
+			(xy 247.65 577.85))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "2c58eb5c-871c-59b9-abc6-9b199af0863f"))
+	(wire
+		(pts
+			(xy 495.3 48.26)
+			(xy 495.3 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ac054128-fde7-54df-aaf4-58e76f9e5a42"))
+	(wire
+		(pts
+			(xy 495.3 55.88)
+			(xy 495.3 66.04))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c3705d0a-2548-57a1-89ff-27f239714a1f"))
+	(wire
+		(pts
+			(xy 495.3 55.88)
+			(xy 502.92 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b6f07b93-27e0-543f-beb4-8bcad3188c47"))
+	(wire
+		(pts
+			(xy 500.38 58.42)
+			(xy 502.92 58.42))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e37a8383-be22-52f7-89d7-fd4b6832339b"))
+	(junction
+		(at 180.34 577.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c2b0657a-8575-5a64-b828-356745a363b3"))
+	(junction
+		(at 241.3 577.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fb5339ba-6618-548d-9822-1ad1c89a92f3"))
 	(sheet_instances
 		(path "/"
 			(page "1")))

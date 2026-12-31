@@ -128,6 +128,9 @@ short moves of the demos use this number too. The start values (35 cm/s, 280 °/
 </tr>
 </tbody>
 </table>
+<p><strong>The two knobs</strong> behind the cells: turned right = more. The left one (RV1) sets <em>Speed</em>, the right one (RV2) the <em>Brightness</em> of the lights.
+For another job, open the tab Sensors: <em>Knob 1 sets</em> and <em>Knob 2 sets</em> also offer servo M1, servo M2, or nothing. A knob takes over only
+while it is turned, so the page and the demos can still change the same setting. Without knobs on the board nothing changes by itself.</p>
 <h2 id="demos">Demos</h2>
 <table>
 <thead>
@@ -356,6 +359,10 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 <td>Not a v2 board, or a wrong resistor at R7, R17, R25 or R26</td>
 </tr>
 <tr>
+<td>A knob shows no value, or does not reach 0 and 100</td>
+<td><code>./launch.sh board knobs</code> names the parts to check</td>
+</tr>
+<tr>
 <td>No eyes, or only one</td>
 <td>Riser plugged in while running: restart. Then <code>./launch.sh board eyes</code></td>
 </tr>
@@ -400,7 +407,7 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 </tr>
 <tr>
 <td><code>neo_board.h</code></td>
-<td>Motors, servos, buttons, power, cells, which riser, gyro, HC-SR04P</td>
+<td>Motors, servos, buttons, knobs, power, cells, which riser, gyro, HC-SR04P</td>
 </tr>
 <tr>
 <td><code>neo_robot.h</code></td>
