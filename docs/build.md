@@ -11,8 +11,10 @@ To zoom in: [the map as PDF](../kicad/outputs/4wd_camera_robot_neo_v2_soldering_
 ## Before you start
 
 - **Before ordering the board:** [print it in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) and put a battery holder on it.
+  With an external antenna: its connector too.
 - For test 1: a bench supply with an adjustable current limit, and a multimeter.
-- In each step: chips first, then the small parts around them, tall parts last.
+- Each step fills whole **frames**: the white frames on the board, with their names. In each frame: chips first, then the small parts around
+  them, tall parts last.
 - JP1, the solder jumper on the left of the ESP32-CAM, stays **open**, as on v1.
 
 **Which way round:**
@@ -29,15 +31,15 @@ v1 has no marks for the diodes and the NeoPixels.
 
 ## Parts of each step
 
-| Step | Parts |
-|---|---|
-| **1. Power** | F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R10, R11, R16, R19, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2 |
-| **2. USB and 3.3 V** | U2, U5, U6, Q10, D1, D34, R1, R2, R24, R58, C7 to C11, J4 |
-| **3. Chips, ESP32-CAM** | U7 to U9, R3 to R5, R7, R17, R25 to R31, R37, R47 to R51, R59, R60, C1, C4, C5, C17 to C24, C55, C57 to C59, C71, C72, SW1, two 1 × 8 sockets for the ESP32-CAM |
-| **4. Lights** | U16, D8 to D31, R13, R14, C32 to C40, C47 to C54, C70 |
-| **5. Motor drivers** | U10, U11, U13, U14, R32 to R36, R38 to R40, C26 to C31, C41 to C46 |
-| **6. Sockets, buttons, knobs** | R6, R46, RV1, RV2, J5, J12, J19 to J27, SW4 to SW9, BZ1 |
-| **7. Cells, motors, servos** | J6 to J9, J15 to J18, BT1, BT2, the two servos, the four motors |
+| Step | Frames on the board | Parts |
+|---|---|---|
+| **1. Power** | POWER SWITCH, 5V CONVERTER, 2S PACK | F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R7, R10, R11, R16, R19, R25, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2 |
+| **2. USB and 3.3 V** | USB-C, USB SERIAL, 3.3V | U2, U5, U6, Q10, D1, D34, R1, R2, R24, R58, C7 to C11, J4 |
+| **3. Chips, ESP32-CAM** | MEASURE, PWM, INPUTS, BUMPERS, 5V CAM | U7 to U9, R3 to R5, R17, R26 to R31, R37, R47 to R51, C1, C4, C5, C17 to C24, C55, C57 to C59, C71, C72, J5, SW1, two 1 × 8 sockets for the ESP32-CAM |
+| **4. Lights** | LED DATA | U16, D8 to D31, R13, R14, C32 to C40, C47 to C54, C70 |
+| **5. Motor drivers** | MOTOR FL, MOTOR FR, MOTOR RL, MOTOR RR | U10, U11, U13, U14, R32 to R36, R38 to R40, C26 to C31, C41 to C46 |
+| **6. Sockets, buttons, knobs** | BUZZER, KNOB 1, KNOB 2, USER 1, USER 2 | R6, R46, R59, R60, RV1, RV2, J12, J19 to J27, SW4 to SW9, BZ1 |
+| **7. Cells, motors, servos** | – | J6 to J9, J15 to J18, BT1, BT2, the two servos, the four motors |
 
 | Value | Parts |
 |---|---|
@@ -106,7 +108,10 @@ Solder the parts of step 3. Then **test 3**. First without any power and without
 | SDA and GND, SCL and GND | more than 4 kΩ. Near 0: a solder bridge at U7, U8 or U9 |
 | VIN and GND | no short circuit |
 
-Now plug in the ESP32-CAM, **antenna towards the nose**, and flash the board test over USB ([how to flash](../firmware/README.md#start)):
+With an external antenna: [fix it](design.md#external-antenna) before you plug in the ESP32-CAM. Its plug and the tiny resistor that chooses the antenna are on the side
+that looks down, and its cable goes through the hole below.
+
+Now plug in the ESP32-CAM, **its printed antenna towards the nose**, and flash the board test over USB ([how to flash](../firmware/README.md#start)):
 
 ```bash
 cd firmware
@@ -118,7 +123,7 @@ cd firmware
 
 ## Step 4: lights
 
-First U16 with its parts and C38, then the LEDs in the order of the chain, each with the 100 nF beside it. **D8, D19, D23 and D28 are on the bottom.**
+First U16 with its parts and C38, then the LEDs in the order of the chain, and the 100 nF between them, four on each round corner. **D8, D19, D23 and D28 are on the bottom.**
 
 | LED number | Parts |
 |---|---|
@@ -147,7 +152,7 @@ are tested in step 7, because they never run on USB alone.
 1. Battery holders: plus of the holder at the `+` of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
    board.
 2. Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
-   lines at the drivers.
+   lines at the drivers. `A` and `B` are printed beside the pads.
 3. **Take the supply or the pack off J1 and J3.** From now on never together with the cells.
 4. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.
 5. USB cable in, press POWER for a second. `./launch.sh board levels` shows each cell. Then, wheels in the air: `./launch.sh board motors`, and

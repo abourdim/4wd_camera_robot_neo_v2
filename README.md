@@ -4,10 +4,10 @@ Second version of the NEO robot: **two 18650 cells in series**, charged outside 
 lights and the servos, and the eyes on a **plug-in riser**. Started on 31 December 2026 from
 [4wd_camera_robot_neo](https://github.com/abourdim/4wd_camera_robot_neo) (v1). v1 is not changed, and v2 does not need its folder.
 
-![The main board in 3D, seen from the rear left](docs/png/neo_v2_main_board_3d.png)
+![The main board in 3D, seen from behind, with an external antenna](docs/png/neo_v2_main_board_3d.png)
 
 More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/neo_v2_main_board_bottom.png) ·
-[copper](docs/png/neo_v2_main_board_copper.png) · [soldering map](docs/png/neo_v2_soldering_map.png) · [layout plan](docs/png/neo_v2_board_layout.png)
+[copper](docs/png/neo_v2_main_board_copper.png) · [soldering map](docs/png/neo_v2_soldering_map.png) · [layout](docs/png/neo_v2_board_layout.png)
 
 ## Status
 
@@ -18,8 +18,9 @@ More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/ne
 | Chassis | [`chassis.svg`](chassis.svg), 134.9 × 167.8 mm |
 | Layout of the main board on this chassis | done |
 | Main board, schematic | drawn, KiCad checks clean |
-| Main board, PCB | all 200 parts placed and connected, KiCad checks clean, **to validate**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
+| Main board, PCB | all 200 parts placed and connected, KiCad checks clean. Parts with the same function stand in one frame with its name. **To validate**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
 | Five risers for the eyes | schematic and board done, **to validate**: [risers](docs/risers.md) |
+| Parts | in stock, except fuse holders, spare fuses and a few more: [list](missing_parts_to_order_31122026.html) |
 | Order files | after validation |
 | Firmware | made: [firmware](firmware/README.md). Compiles, passes its simulation. **Do not flash the v1 firmware on v2** |
 
@@ -37,6 +38,7 @@ Nothing has been built or tested on real hardware yet.
 | Camera | on the ESP32-CAM | on top of the riser, or on the ESP32-CAM |
 | Distance sensor | on the nose | on the nose or on the riser |
 | Knobs | none | two potentiometers, for speed and lights or another job |
+| Wi-Fi antenna | the one of the ESP32-CAM | the same, or an external one: [two holes for it](docs/design.md#external-antenna) |
 | USB-C | charge and data | programming only |
 | Board | 134.9 × 157.8 mm | 134.9 × 167.8 mm: front 5 mm forward, rear 5 mm back |
 
@@ -50,7 +52,8 @@ Open **`kicad/4wd_camera_robot_neo_v2.kicad_pro`**.
 - **Riser boards:** in the main KiCad window, open the folder `risers` in the tree on the left, then double-click a `.kicad_pcb`. KiCad
   has one board per project, so each riser is also a small project of its own.
 - **PCB editor of the main project:** the finished board. Alt+3 shows it in 3D.
-- **Before ordering:** print [`4wd_camera_robot_neo_v2_real_size.pdf`](kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) at 100 % and put a battery holder on it.
+- **Before ordering:** print [`4wd_camera_robot_neo_v2_real_size.pdf`](kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) at 100 % and put a battery holder on it,
+  and the connector of your antenna if you use one.
 
 ## Folders
 

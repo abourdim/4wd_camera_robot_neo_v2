@@ -3,7 +3,7 @@
 Two 18650 cells in series (6.0 to 8.4 V, "2S"), charged **outside** the robot, 6 V motors, a real 5 V supply for the lights and
 the servos, and the eyes on a plug-in riser. v2 is a project of its own, made from [board v1](https://github.com/abourdim/4wd_camera_robot_neo), which is not changed.
 
-![The main board in 3D, seen from the rear left](png/neo_v2_main_board_3d.png)
+![The main board in 3D, seen from behind, with an external antenna](png/neo_v2_main_board_3d.png)
 
 What is done and what is left: [README](../README.md#status). The study that led here:
 [two-cell battery study](https://github.com/abourdim/4wd_camera_robot_neo/blob/master/docs/design/battery_2cell_study.md) (7 December 2026, in the v1 repository).
@@ -24,6 +24,7 @@ What is done and what is left: [README](../README.md#status). The study that led
 | Camera | on the ESP32-CAM | on top of the riser, with a long ribbon |
 | Distance sensor | on the nose | on the nose **or** on the riser |
 | Knobs | none | two potentiometers, behind the cells |
+| Wi-Fi antenna | the printed one of the ESP32-CAM | the same, or an [external one](#external-antenna) in its own hole |
 | Board | v1 outline, 134.9 × 157.8 mm | [new chassis](#6-layout), 134.9 × **167.8 mm** |
 
 ## 2. The boards
@@ -45,7 +46,7 @@ parts list.
 
 ## 3. Rules of this design
 
-These come from the design review of 30 and 31 December 2026:
+These come from the design review of 30 December 2026 to 1 January 2027:
 
 - Parts come from the workshop stock first. Exception: the SMD fuse holder F1, chosen on LCSC.
 - **Everything is on top.** Only exception: the 4 centre NeoPixels, below, as on v1.
@@ -54,6 +55,8 @@ These come from the design review of 30 and 31 December 2026:
 - **No parts under the ESP32-CAM.** The module may move forward (it stands 13 mm closer to the nose than on v1).
 - The eyes stand **behind** the ESP32-CAM. The IMU is on the centre line, behind the eyes, not between them, and it **stands upright**.
 - **The I²C chips stand near each other**, beside the I²C pins of the ESP32-CAM.
+- **Parts with the same function stand together**, in straight rows and columns, inside a white frame with their name.
+- The board has a hole to fix an [external antenna](#external-antenna).
 - The eyes are on a riser with a simple 4-pin I²C connector. The chip that drives two OLEDs is on the riser.
 - The two potentiometers are **centred**: side by side on the centre line, behind the cells.
 - The outline is the new chassis of 31 December 2026, [`chassis.svg`](../chassis.svg), 10 mm longer than v1.
@@ -83,15 +86,22 @@ Two transistors side by side share the current: at 4 A each one heats 0.24 W ins
 gates of both pairs are driven together, so "off" isolates the cells in both directions, even with USB plugged in. Q9 lets the
 button and the firmware reach these gates only when the cells are the right way round.
 
-### The 5 V and 3.3 V rails
+### The two regulators: 5 V and 3.3 V
 
-| What | Value |
-|---|---|
-| 5 V converter | U15 [TPS565208](https://www.ti.com/lit/ds/symlink/tps565208.pdf) (5 A), coil L1 4.7 µH, R53 40.2 kΩ and R54 7.15 kΩ |
-| Output | 0.760 V × (1 + 40.2 / 7.15) = **5.03 V**; 4.90 to 5.17 V with the worst tolerances |
-| Full 5 V down to | about 6.06 V of battery (3.03 V per cell) |
-| 5 V feeds | 24 NeoPixels, servos, ESP32-CAM, U6, LED buffer U16, header J5 |
-| 3.3 V | U6 AP2112K from the 5 V rail: chips, sensors, OLEDs |
+| | 5 V | 3.3 V |
+|---|---|---|
+| Chip | **U15, [TPS565208](https://www.ti.com/lit/ds/symlink/tps565208.pdf)** | **U6, [AP2112K-3.3](https://www.diodes.com/part/view/AP2112)** |
+| LCSC number | C2650336 (5 bought, for Quad2S and Hexa2S too) | C51118 (50 bought) |
+| Kind | switching converter with a coil (L1, 4.7 µH): little heat | linear regulator (LDO): simple, no coil |
+| Takes its power from | `VSYS`, 6.0 to 8.4 V (the chip allows 4.5 to 17 V) | the 5 V rail (the chip allows 2.5 to 6 V) |
+| Gives | **5.03 V**, up to 5 A | **3.3 V** ± 1.5 %, up to 0.6 A |
+| Feeds | 24 NeoPixels, servos, ESP32-CAM, U6, LED buffer U16, header J5 | I²C chips, sensors, OLEDs, USB serial chip, knobs |
+| Frame on the board | `5V CONVERTER`, behind cell 2. Green LED D33 = it works | `3.3V`, just behind the ESP32-CAM |
+
+- R53 and R54 set the 5 V: 0.760 V × (1 + 40.2 / 7.15) = 5.03 V. With the worst tolerances 4.90 to 5.17 V.
+- The output stays at 5 V down to about 6.06 V of battery (3.03 V per cell).
+- The ESP32-CAM gets 5 V and makes its own 3.3 V on the module. It does not load U6.
+- v1 has the same 3.3 V chip, but fed by the cell, and it also feeds the ESP32-CAM there. v1 has no 5 V converter.
 
 ### Low battery: three levels
 
@@ -157,8 +167,8 @@ Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3) C
 | 0x3C | OLED | on the riser, or straight in J25 |
 | 0x71 | PCA9546A, switch for two OLEDs | on the two-eye risers |
 
-SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. The finished board needs 12.5 cm of track for
-SDA and 13.4 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.
+SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. The finished board needs 11.4 cm of track for
+SDA and 11.5 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.
 
 ### Headers and sockets
 
@@ -188,10 +198,10 @@ Parts kept from v1 keep their reference; new parts have higher numbers.
 
 ## 6. Layout
 
-![Layout plan of the main board](png/neo_v2_board_layout.png)
+![Layout of the main board](png/neo_v2_board_layout.png)
 
-The plan is to scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis.lbrn2`). It was checked by program: no block
-overlaps another, a NeoPixel, a hole or the edge. The board was made from this plan: [the finished board](#the-finished-board).
+To scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis.lbrn2`), with the blocks where they are on
+[the finished board](#the-finished-board).
 
 **The new chassis against v1:**
 
@@ -203,12 +213,14 @@ overlaps another, a NeoPixel, a hole or the edge. The board was made from this p
 | Opening under the antenna of the ESP32-CAM, three wire slots in the middle | gone |
 
 - Front to rear wheel: 96 mm (v1: 86 mm).
-- **No opening under the antenna.** The plan keeps it closed: the board has an area without copper there (28 × 11 mm, dashed on the
-  picture), and stays stronger. v1 has both.
+- **No large opening under the antenna of the ESP32-CAM.** The board has an area without copper there (28 × 11 mm, dashed on the
+  picture), and stays stronger. v1 has both. The only hole in this area is the 6 mm one for the cable of an
+  [external antenna](#external-antenna).
 - Coordinates are those of the v1 board file, so the servos keep their numbers. Centre line x = 132.43, front = small y, y from 1.9 to 169.8.
 - ESP32-CAM: module y 23.4 to 63.4.
-- Left of the ESP32-CAM: power switch, fuse, BOOT, front left driver. Right: the I²C chips, front right driver. Behind the cells: rear drivers,
-  5 V converter, the two knobs, USB, buttons. BOOT is near its pin IO0, because this line also carries the clock of the camera.
+- Left of the ESP32-CAM: power switch, fuse, antenna hole, BOOT, front left driver. Right: the I²C chips, front right driver. Just behind it: 3.3 V.
+  Behind the cells: rear drivers, 5 V converter, the two knobs, USB, buttons. BOOT is near its pin IO0, because this line also carries the
+  clock of the camera.
 - Cells: two places of **22 mm** each, y 78.0 to 122.0. The holder BH-18650-A1AJ006 is 75.5 × 21.0 mm (±1) and 18.2 mm high
   ([datasheet](https://www.lcsc.com/datasheet/C5290175.pdf)). Its two flat pins, 5.1 mm wide, stand 70 mm apart (x = 97.4 and 167.4). They are 7.5 mm
   long: cut them below the board.
@@ -217,7 +229,7 @@ overlaps another, a NeoPixel, a hole or the edge. The board was made from this p
 - IMU: socket J12 on the centre line, y 72.3 to 74.9, between the riser sockets and cell 1. The module **stands upright**, as on v1, on a
   90° header, and reaches 27.4 mm above the board. Between the back of the riser and the module there are 6 mm.
 - J12: pin 1 (VCC) on the left, so the chips of the module look to the rear. The firmware expects this.
-- Knobs: shafts at x = 123.7 and 141.1, y = 139.7, so 17.4 mm apart and centred. They are 6 mm thick and end 15 mm above the board, below the
+- Knobs: shafts at x = 123.7 and 141.1, y = 138.9, so 17.4 mm apart and centred. They are 6 mm thick and end 15 mm above the board, below the
   cells (20 mm). Caps up to 15 mm fit.
 - If the IMU shakes in its socket, solder it without the socket: firmer, and 8.5 mm lower.
 - **Ball caster: keep its two 6.5 mm standoffs.** The pins of J23 and J24 end above its plate. Screwed straight onto the board, a metal
@@ -237,39 +249,78 @@ A thick bar shows which way round the diodes and the NeoPixels go: band of the d
 
 **How to solder it and test it step by step: [build](build.md).**
 
+**Frames.** Parts with the same function stand together, in straight rows and columns, inside a white frame with its name. The four
+motor drivers have the same pattern.
+
+| Name on the board | What it does | Parts |
+|---|---|---|
+| **POWER SWITCH** | fuse, protection against cells the wrong way round, on / off by the POWER button | F1, Q1 to Q3, Q7 to Q9, D3, D4, R7, R10, R11, R16, R19, R25, R56, R57, C56 |
+| **5V CONVERTER** | makes 5 V from the cells, up to 5 A. Green LED D33 = 5 V is there | U15, L1, C60 to C67, R52 to R55, D32, D33 |
+| **3.3V** | makes 3.3 V from the 5 V, for chips and sensors | U6, C8 to C11 |
+| **5V CAM** | two capacitors right behind the 5 V pin of the ESP32-CAM | C1, C5 |
+| **MOTOR FL** | motor driver, front left | U11, C28, C29, C31, R34, R35, J8 |
+| **MOTOR FR** | front right | U10, C26, C27, C30, R32, R33, J6 |
+| **MOTOR RL** | rear left | U14, C43, C44, C46, R39, R40, J17 |
+| **MOTOR RR** | rear right | U13, C41, C42, C45, R36, R38, J15 |
+| **PWM** | speed of the motors, the servos, and four free outputs on J5 | U8, C19, J5, and R3, R4: pull-ups of the I²C lines |
+| **INPUTS** | reads the bumpers, the two USER buttons, the POWER button and some lines of the sensors | U9, C17, R5, R31, R37 |
+| **BUMPERS** | one resistor and one capacitor for each bumper | R27 to R30, C20 to C23 |
+| **MEASURE** | measures each cell, 5 V, VSYS, the knobs and the light. Capacitors left, resistors right, mostly one row for one input | U7, C4, C18, C24, C55, C57 to C59, C71, C72, R17, R26, R47, R49 to R51 |
+| **LED DATA** | makes the data signal of the NeoPixels strong enough | U16, C70, R13, R14 |
+| **BUZZER** | sound | BZ1, R6 |
+| **USB-C** | the USB-C socket, its protection, and the way of its 5 V | J4, U2, D1, R1, R2, Q10, D34, R58 |
+| **USB SERIAL** | USB to the serial port of the ESP32-CAM | U5, C7, R24 |
+| **KNOB 1, KNOB 2** | two potentiometers and their resistors | RV1, RV2, R59, R60 |
+| **USER 1, USER 2** | two push buttons, free for your use | SW4, SW5 |
+| **2S PACK** | connectors for a 2S pack, instead of the cells in the holders | J1, J3 |
+
+Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light sensor R46, the large capacitors C12 (5 V), C68 and C69 (`VSYS`), C38
+(5 V for the LEDs), JP1, and R48 at the right edge. Each round corner has 6 NeoPixels, one of them below, and 4 capacitors between them.
+
 ![Copper of the main board, both sides](png/neo_v2_main_board_copper.png)
 
 | Connection | Copper |
 |---|---|
 | Cells, fuse, power switch | areas about 3 mm wide. The part before the fuse keeps 0.4 mm distance from everything else |
-| `VSYS`, after the switch | an area 2.9 mm wide on top, from the switch to the rear. Drivers: 0.8 mm tracks |
+| `VSYS`, after the switch | one area on top, from the switch to all four drivers and the converter: 3.8 mm wide to the rear, 1.5 mm to the front right driver |
 | 5 V | 2.8 mm on the bottom, from the converter to the front; 1.5 mm to the servos; 0.8 mm to the NeoPixels |
 | 3.3 V | 0.4 mm |
 | Motors | 0.8 mm |
 | Signals | 0.25 mm, at least 0.2 mm apart |
-| Ground | all the rest, on both sides, joined by 455 small holes |
-| Under the antenna | no copper, on both sides |
+| Ground | all the rest, on both sides, joined by 469 small holes |
+| Under the antenna of the ESP32-CAM | no copper, on both sides |
 
 **Voltage lost in the copper**, calculated with 6 A from the cells (motors near their limit, all LEDs on):
 
 | Path | Loss |
 |---|---|
-| Cell 1 to the fuse | 16 mV |
+| Cell 1 to the fuse | 17 mV |
 | Between the two cells | 25 mV |
-| `VSYS`, switch to the farthest driver | 69 mV |
-| 5 V, converter to the farthest part | 37 mV |
-| Ground | 23 mV |
-| Pack on J3 / J1 to the fuse | 90 / 97 mV |
+| `VSYS`, switch to the farthest driver | 46 mV |
+| 5 V, converter to the farthest part | 48 mV |
+| Ground | 24 mV |
+| Pack on J3 / J1 to the fuse | 93 / 95 mV |
 
-**Small moves against the plan:**
+**Why some parts stand where they stand:**
 
 - JP1, the solder jumper, stands beside pin 16 of the ESP32-CAM, the pin it connects.
 - R48, which measures cell 2, stands at the right edge, right beside the holder: the line before the fuse stays short.
-- R7 and R25 stand at the power switch, beside the voltages they measure. R11, R19, D4 and Q3 use the free space on its right.
-- J15 and J17, motor pads at the rear drivers, are 1 to 2 mm further inside.
+- R7 and R25 stand at the power switch, beside the voltages they measure, not in the frame MEASURE.
+- J6, J8, J15 and J17, the motor pads at the drivers: on the left side of the robot `A` is in front, on the right side `A` is behind. The
+  letters are on the board.
+- J5: pin 8 is at the rear, GND in front.
+
+**What moved on 1 January 2027**, when the frames were made. The circuit did not change: the same 200 parts and the same connections.
+
+| | Parts |
+|---|---|
+| Stayed at their place (71) | ESP32-CAM, both battery holders, all NeoPixels with their capacitors, servos, bumpers, IMU, all sockets for modules (J12, J19 to J27), motor pads at the motors, USB-C, J1, J3, POWER and USER buttons, buzzer, R48. The outline too |
+| Moved a little | knobs: 0.85 mm forward, still centred. Light sensor: 1 mm to the left. BOOT: 3 mm back |
+| Moved into their frames (the other parts) | U6 from the right side to just behind the ESP32-CAM. Q10, D34 and R58 from the rear left driver to the USB-C socket. J5 from behind the I²C chips to the side of its chip U8. All small parts of the drivers, of the power switch and of the measuring |
+| New | the two holes for an [external antenna](#external-antenna), H1 and H2. They exist only on the board, not on the schematic |
 
 **Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put a battery holder
-on it: its two pins must fall on the two slots.
+on it: its two pins must fall on the two slots. Put your antenna connector on it too, if you use one.
 
 <details><summary>All blocks of the finished board, in mm (x from, to / y from, to / height)</summary>
 
@@ -277,37 +328,37 @@ on it: its two pins must fall on the two slots.
 |---|---|---|---|
 | J23, VL53L0X socket (nose) | 124.4 to 140.6 | 10.1 to 13.6 | 8.5 |
 | J24, HC-SR04P socket | 126.8 to 138.0 | 17.0 to 20.5 | 8.5 |
-| U16, LED data buffer and its parts | 149.7 to 159.5 | 17.4 to 28.3 | 1.6 |
 | BZ1, buzzer | 101.7 to 114.3 | 18.6 to 31.2 | 6.5 |
-| R46, light sensor | 147.0 to 152.7 | 19.4 to 24.0 | 5 |
-| J6, motor front right, at the driver | 147.9 to 151.5 | 25.5 to 31.6 | 1 |
-| Driver front right | 147.7 to 164.1 | 25.7 to 34.7 | 1.8 |
-| R6, buzzer | 114.5 to 116.3 | 28.2 to 31.8 | 0.6 |
-| Driver front left | 102.2 to 112.9 | 32.1 to 41.3 | 1.8 |
-| J8, motor front left, at the driver | 113.1 to 116.7 | 32.1 to 38.2 | 1 |
-| U8, PCA9685 and its parts | 147.2 to 160.9 | 35.1 to 47.1 | 1.2 |
+| R46, light sensor | 146.0 to 151.6 | 19.7 to 24.3 | 5 |
+| U16, LED data buffer and its parts | 152.0 to 163.0 | 20.1 to 23.9 | 1.6 |
+| R6, buzzer | 115.4 to 117.2 | 23.1 to 26.7 | 0.6 |
+| Driver front right | 148.9 to 159.5 | 25.8 to 35.2 | 1.8 |
+| J6, motor front right, at the driver | 159.6 to 163.1 | 27.5 to 33.5 | 1 |
+| Driver front left | 104.2 to 114.8 | 32.4 to 41.8 | 1.8 |
+| J8, motor front left, at the driver | 100.6 to 104.1 | 34.1 to 40.1 | 1 |
+| J5, PWM header | 159.5 to 163.0 | 36.1 to 52.3 | 8.5 |
+| U8, PCA9685 and its parts | 146.6 to 158.7 | 36.2 to 48.2 | 1.2 |
 | J9, motor front left, at the motor | 74.7 to 78.2 | 36.4 to 42.5 | 1 |
 | J7, motor front right, at the motor | 185.0 to 188.5 | 36.5 to 42.6 | 1 |
-| R3, R4, I²C pull-ups | 159.5 to 163.7 | 38.2 to 45.0 | 1.2 |
-| U9, XL9535 and its parts | 146.0 to 167.2 | 39.5 to 61.0 | 1.2 |
+| JP1, solder jumper, at pin 16 of the ESP32-CAM | 115.8 to 118.3 | 39.0 to 42.2 | 0.5 |
 | ESP32-CAM socket, left | 119.0 to 121.7 | 39.8 to 60.3 | 8.5 |
 | ESP32-CAM socket, right | 141.8 to 144.5 | 39.8 to 60.3 | 8.5 |
-| JP1, solder jumper, at pin 16 of the ESP32-CAM | 114.6 to 117.8 | 39.9 to 42.3 | 0.5 |
-| SW1, BOOT | 100.9 to 112.1 | 41.8 to 48.5 | 5 |
-| C38, 5 V for the LEDs | 100.1 to 102.1 | 49.1 to 52.9 | 1.4 |
-| C68, 220 µF | 103.3 to 110.3 | 49.3 to 60.6 | 7.7 |
-| C12, 470 µF | 110.9 to 117.9 | 49.3 to 60.6 | 7.7 |
-| C1, C5, at the 5 V pin of the ESP32-CAM | 145.9 to 147.9 | 55.9 to 63.7 | 1.4 |
-| Q9, R56, R57 | 94.4 to 99.8 | 56.1 to 63.5 | 1.6 |
-| U7, ADS7830 and the dividers | 158.3 to 172.4 | 56.8 to 77.4 | 1.2 |
-| U6, 3.3 V and its capacitors | 150.4 to 159.3 | 59.8 to 71.4 | 1.6 |
-| Q1, Q2, Q3, Q7, Q8 and their parts, R7, R25 | 100.2 to 120.9 | 61.4 to 77.5 | 1.6 |
-| F1, fuse in its SMD holder | 94.0 to 99.6 | 63.8 to 77.0 | 3.9 |
+| SW1, BOOT | 104.2 to 111.0 | 42.8 to 54.1 | 5 |
+| C12, 470 µF | 111.1 to 118.2 | 42.8 to 54.1 | 7.7 |
+| C38, 5 V for the LEDs | 99.8 to 103.6 | 43.5 to 45.5 | 1.4 |
+| R3, R4, I²C pull-ups | 147.4 to 152.2 | 48.5 to 52.2 | 1.2 |
+| U7, ADS7830 and the dividers | 163.9 to 173.4 | 53.4 to 77.5 | 1.2 |
+| U9, XL9535 and its parts | 146.4 to 162.9 | 54.2 to 76.7 | 1.2 |
+| C68, 220 µF | 111.1 to 118.2 | 54.3 to 65.6 | 7.7 |
+| Q9, R56, R57 | 91.5 to 101.0 | 60.7 to 64.4 | 1.6 |
+| Q1, Q2, Q3, Q7, Q8 and their parts, R7, R25 | 98.2 to 121.0 | 60.7 to 77.5 | 1.6 |
+| U6, 3.3 V and its capacitors | 125.0 to 140.0 | 63.6 to 67.4 | 1.6 |
+| C1, C5, at the 5 V pin of the ESP32-CAM | 141.0 to 145.6 | 63.7 to 67.4 | 1.4 |
+| F1, fuse in its SMD holder | 92.6 to 98.1 | 64.4 to 77.6 | 3.9 |
 | J26 or J27, riser support, left | 112.6 to 123.8 | 68.1 to 71.6 | 8.5 |
 | J25, riser I²C | 126.8 to 138.0 | 68.1 to 71.6 | 8.5 |
 | J26 or J27, riser support, right | 141.0 to 152.2 | 68.1 to 71.6 | 8.5 |
 | J12, IMU socket | 121.7 to 143.1 | 71.9 to 75.4 | 8.5 |
-| J5, PWM header | 145.7 to 162.0 | 73.4 to 77.0 | 8.5 |
 | Cell 1 | 94.7 to 170.2 | 78.5 to 99.5 | 20 |
 | J19, servo M2 | 87.0 to 90.5 | 83.1 to 91.7 | 8.5 |
 | J20, servo M1 | 82.5 to 86.0 | 83.2 to 91.8 | 8.5 |
@@ -315,29 +366,66 @@ on it: its two pins must fall on the two slots.
 | J22, spare servo | 178.5 to 182.1 | 83.3 to 91.9 | 8.5 |
 | R48, next to the minus of cell 1 | 171.7 to 173.5 | 93.2 to 96.8 | 0.6 |
 | Cell 2 | 94.7 to 170.2 | 100.5 to 121.5 | 20 |
-| J17, motor rear left, at the driver | 95.0 to 98.5 | 122.0 to 128.0 | 1 |
-| J15, motor rear right, at the driver | 164.8 to 168.4 | 122.0 to 128.0 | 1 |
-| Driver rear left | 98.7 to 109.8 | 122.1 to 131.8 | 1.8 |
-| Q10, D34, R58 | 110.6 to 116.0 | 122.2 to 131.6 | 1.6 |
-| Driver rear right | 152.4 to 164.8 | 122.2 to 131.4 | 1.8 |
-| U15, L1 and their parts | 118.0 to 148.7 | 122.4 to 132.8 | 3 |
+| U15, L1 and their parts | 116.2 to 147.5 | 122.1 to 131.9 | 3 |
+| Driver rear left | 104.2 to 114.8 | 122.4 to 131.7 | 1.8 |
+| Driver rear right | 148.9 to 159.5 | 122.4 to 131.7 | 1.8 |
+| J17, motor rear left, at the driver | 100.6 to 104.1 | 124.0 to 130.1 | 1 |
+| J15, motor rear right, at the driver | 159.6 to 163.1 | 124.0 to 130.1 | 1 |
+| RV1, knob 1 (left) | 118.0 to 132.4 | 132.2 to 145.5 | 15 |
+| RV2, knob 2 (right) | 132.5 to 146.9 | 132.2 to 145.5 | 15 |
 | J18, motor rear left, at the motor | 74.8 to 78.3 | 132.3 to 138.4 | 1 |
 | J16, motor rear right, at the motor | 185.1 to 188.6 | 132.3 to 138.4 | 1 |
-| C69, 220 µF | 110.5 to 117.5 | 132.4 to 143.7 | 7.7 |
+| C69, 220 µF | 110.2 to 117.2 | 132.4 to 143.7 | 7.7 |
 | SW4, USER1 | 147.4 to 154.1 | 132.4 to 143.6 | 5 |
 | SW5, USER2 | 154.6 to 161.3 | 132.4 to 143.6 | 5 |
-| U5, CH340C, C7, R24 | 101.1 to 110.1 | 132.5 to 145.0 | 1.8 |
-| RV1, knob 1 (left) | 118.0 to 132.4 | 133.1 to 146.3 | 15 |
-| RV2, knob 2 (right) | 132.5 to 146.9 | 133.1 to 146.3 | 15 |
+| U5, CH340C, C7, R24 | 100.6 to 109.2 | 132.6 to 145.3 | 1.8 |
 | SW2, POWER button | 147.3 to 163.3 | 144.3 to 156.8 | 7.3 |
-| U2, D1, R1, R2 | 118.1 to 126.1 | 146.9 to 154.5 | 1.6 |
-| R59, knob 1 | 139.3 to 143.0 | 147.4 to 149.3 | 0.6 |
+| R59, knob 1 | 128.7 to 132.3 | 145.6 to 147.4 | 0.6 |
+| R60, knob 2 | 132.5 to 136.2 | 145.6 to 147.4 | 0.6 |
 | J4, USB-C | 126.4 to 138.4 | 147.6 to 158.4 | 3.2 |
+| U2, D1, R1, R2 | 116.2 to 125.3 | 148.5 to 156.3 | 1.6 |
+| Q10, D34, R58 | 139.4 to 145.2 | 148.8 to 156.7 | 1.6 |
 | J3, screw terminal | 101.4 to 108.0 | 149.7 to 156.9 | 8 |
-| R60, knob 2 | 139.3 to 143.0 | 149.7 to 151.5 | 0.6 |
 | J1, JST-PH for a 2S pack | 108.3 to 115.1 | 149.8 to 158.4 | 6 |
 
 </details>
+
+### External antenna
+
+The ESP32-CAM has its own printed antenna. For a longer Wi-Fi range, the board has two holes for an external one:
+
+![How to fix the external antenna](png/neo_v2_antenna.png)
+
+| Hole | Diameter | Centre (x / y) | For |
+|---|---|---|---|
+| `ANTENNA`, left of the ESP32-CAM | 6.5 mm | 98.0 / 53.3 | SMA panel connector: 1/4"-36 thread, 8 mm nut |
+| under the front end of the ESP32-CAM | 6 mm | 121.6 / 28.6 | its thin cable, with the small U.FL (IPEX) plug |
+
+**The parts are there already:** 12 ESP32-CAM were bought on AliExpress "with antenna" (2 in July 2023, 10 in December 2023). The shop pictures show, with each one, a
+2.4 GHz antenna with an SMA plug and a U.FL to SMA cable with nut and washers. Measure the cable: it needs about 10 cm. In the pictures the cables of
+December look long enough (about 13 cm), the two of July shorter.
+
+**How to fix it:**
+
+1. On the ESP32-CAM, look at the tiny 0 Ω resistor beside the U.FL plug. It chooses the antenna: the printed one or the plug ([photos](https://randomnerdtutorials.com/esp32-cam-connect-external-antenna/)).
+   Move it if it is not on the side of the plug. Do this first: on the robot this side looks down.
+2. Push the small U.FL plug of the cable through the 6 mm hole from below and press it onto the ESP32-CAM. Then plug the ESP32-CAM into its sockets.
+3. Push the SMA connector through the 6.5 mm hole from below. Washers and nut on top. Hold the connector below with one 8 mm spanner and turn the nut with
+   another, then screw the antenna on.
+4. Tape the rest of the cable under the board, away from the wheels and the ball caster.
+
+**Is it better?** Leave the robot in one place and read the app *Wi-Fi signal map* with each antenna: −60 dBm is better than −70 dBm. Below −70 dBm the firmware calls
+the signal weak.
+
+- **More needed?** LCSC: cable [C784404](https://www.lcsc.com/product-detail/C784404.html) (15 cm, with nut and two washers) and antenna
+  [C497017](https://www.lcsc.com/product-detail/C497017.html) (SMA, 105 mm, can be folded), about $2 for both. Their datasheets were read, the parts were not tried. The thread is
+  1/4"-36 and 11 mm long: after the board, the washers and the nut, about 6 mm are left for the antenna.
+- **Another antenna?** Both ends must be of the same kind: SMA or RP-SMA. The hole is made for the 1/4"-36 thread (6.35 mm), and 6.5 mm is the smallest hole on
+  [a maker's drawing](https://www.l-com.com/Images/Downloadables/2D/LCCN45957_2D.pdf). For another thread, the hole must change before you order the board.
+- No track runs within 5.8 mm of the centre of the antenna hole, on both sides, so the nut cannot cut one.
+- The place is 35 mm beside the camera and 25 mm in front of the cells, and outside the picture of the camera.
+- In KiCad the holes are the footprints H1 and H2. H1 contains a 3D model of an antenna, hidden at first: properties of H1, tab *3D Models*, tick *Show*.
+- Not used? Leave both holes empty.
 
 ## 7. The risers
 
@@ -376,13 +464,18 @@ the schematics and the LCSC orders. New or changed parts for one robot:
 | 1 × 8 header, 90°, for the IMU: 8 pins cut from a strip of 40 | C74252 | 1 piece | 50 strips |
 | PCA9546A | C149507 | 1 (two-eye riser) | 25 |
 | N20 motor, 6 V, 300 rpm | AliExpress | 4 | 20, more coming |
+| NeoPixel XL-5050RGBC-2812B | C2843785 | 24 | 100, shared with v1 |
+| Antenna 2.4 GHz and cable U.FL to SMA, only for the [external antenna](#external-antenna) | AliExpress, came with ESP32-CAM | 1 each | 12 |
 
 \* bought for the Quad2S and Hexa2S boards: one set less for them.
 
 The orders cover **4 robots**: NeoPixels (100, shared with v1) and 22 µF capacitors (20) run out first. For more, C29277
 (22 µF 10 V, 100 bought) can replace C10, C11 and C65 to C67. These are quantities bought, not counted on the shelf.
 
-**To buy:** the PCBs, the fuse holders and spare fuses, and one camera with a long ribbon. List with quantities and prices:
+**More NeoPixels:** LCSC has only 20 of C2843785 left (1 January 2027). [C22461793](https://www.lcsc.com/product-detail/C22461793.html), XL-5050RGBC-2812B-**S**, is from the same maker
+and has the same size, the same pins and the same cut corner in its datasheet. It is a little less bright: use one type per robot.
+
+**To buy:** the PCBs, the fuse holders and spare fuses, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
 [missing parts](../missing_parts_to_order_31122026.html).
 
 **The fuse F1.** The holder is 9.7 × 5 mm and 3.8 mm high. Its pads are those of the
@@ -427,7 +520,7 @@ Done with **KiCad 9.0.8**, with the board rules of v1. The project was also open
 | Missing connections | 0 | 0 | 0 | 0 |
 | Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 1 January 2027, 08:52, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 1 January 2027, 10:20, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -476,7 +569,8 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 | ESP32-CAM: does the ribbon leave its connector towards the antenna? | the ribbon path assumes yes |
 | Camera with a 120 mm ribbon: buy one, test the picture | before ordering the risers |
 | OLED and VL53L0X modules: compare the pin names with the riser pictures | before ordering the risers |
-| Wi-Fi with the ball caster fitted | the antenna is over the tip of the caster plate |
+| Wi-Fi with the ball caster fitted | the printed antenna is over the tip of the caster plate. Compare it with the [external antenna](#external-antenna) |
+| External antenna: put its connector on the print in real size, and measure its cable | before ordering the main board: hole 6.5 mm, cable about 10 cm |
 | Level where the converter stops | calculated near 5 V, to measure on the first board: [build, test 1](build.md#step-1-power) |
 
 ## 12. Safety

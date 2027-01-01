@@ -211,6 +211,7 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 | No camera | *Camera: try again*, then check the ribbon cable |
 | Stripes or broken pictures | *Camera clock* to 10 MHz |
 | Restarts when the motors start | Weak cells: charge them |
+| Video slow, or the page is lost far from the router | Look at the signal in the app *Wi-Fi signal map*. Below −70 dBm it is weak: go closer, or fix an [external antenna](../docs/design.md#external-antenna) |
 
 ## Files
 

@@ -6,9 +6,9 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 <p>Second version of the NEO robot: <strong>two 18650 cells in series</strong>, charged outside the robot, <strong>6 V motors</strong>, a real 5 V supply for the
 lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started on 31 December 2026 from
 <a href="https://github.com/abourdim/4wd_camera_robot_neo">4wd_camera_robot_neo</a> (v1). v1 is not changed, and v2 does not need its folder.</p>
-<p><img alt="The main board in 3D, seen from the rear left" src="docs/png/neo_v2_main_board_3d.png" /></p>
+<p><img alt="The main board in 3D, seen from behind, with an external antenna" src="docs/png/neo_v2_main_board_3d.png" /></p>
 <p>More pictures: <a href="docs/png/neo_v2_main_board_top.png">top</a> · <a href="docs/png/neo_v2_main_board_bottom.png">bottom</a> ·
-<a href="docs/png/neo_v2_main_board_copper.png">copper</a> · <a href="docs/png/neo_v2_soldering_map.png">soldering map</a> · <a href="docs/png/neo_v2_board_layout.png">layout plan</a></p>
+<a href="docs/png/neo_v2_main_board_copper.png">copper</a> · <a href="docs/png/neo_v2_soldering_map.png">soldering map</a> · <a href="docs/png/neo_v2_board_layout.png">layout</a></p>
 <h2 id="status">Status</h2>
 <p>1 January 2027:</p>
 <table>
@@ -33,11 +33,15 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td>Main board, PCB</td>
-<td>all 200 parts placed and connected, KiCad checks clean, <strong>to validate</strong>: <a href="docs/design.html#the-finished-board">the board</a>, <a href="docs/build.html">how to solder and test it</a></td>
+<td>all 200 parts placed and connected, KiCad checks clean. Parts with the same function stand in one frame with its name. <strong>To validate</strong>: <a href="docs/design.html#the-finished-board">the board</a>, <a href="docs/build.html">how to solder and test it</a></td>
 </tr>
 <tr>
 <td>Five risers for the eyes</td>
 <td>schematic and board done, <strong>to validate</strong>: <a href="docs/risers.html">risers</a></td>
+</tr>
+<tr>
+<td>Parts</td>
+<td>in stock, except fuse holders, spare fuses and a few more: <a href="missing_parts_to_order_31122026.html">list</a></td>
 </tr>
 <tr>
 <td>Order files</td>
@@ -101,6 +105,11 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 <td>two potentiometers, for speed and lights or another job</td>
 </tr>
 <tr>
+<td>Wi-Fi antenna</td>
+<td>the one of the ESP32-CAM</td>
+<td>the same, or an external one: <a href="docs/design.html#external-antenna">two holes for it</a></td>
+</tr>
+<tr>
 <td>USB-C</td>
 <td>charge and data</td>
 <td>programming only</td>
@@ -120,7 +129,8 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 <li><strong>Riser boards:</strong> in the main KiCad window, open the folder <code>risers</code> in the tree on the left, then double-click a <code>.kicad_pcb</code>. KiCad
   has one board per project, so each riser is also a small project of its own.</li>
 <li><strong>PCB editor of the main project:</strong> the finished board. Alt+3 shows it in 3D.</li>
-<li><strong>Before ordering:</strong> print <a href="kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf"><code>4wd_camera_robot_neo_v2_real_size.pdf</code></a> at 100 % and put a battery holder on it.</li>
+<li><strong>Before ordering:</strong> print <a href="kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf"><code>4wd_camera_robot_neo_v2_real_size.pdf</code></a> at 100 % and put a battery holder on it,
+  and the connector of your antenna if you use one.</li>
 </ul>
 <h2 id="folders">Folders</h2>
 <table>
