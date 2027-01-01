@@ -8,9 +8,9 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "4WD camera robot NEO v2, main board")
+		(title "4wd_camera_robot_neo")
 		(date "2027-01-01")
-		(rev "1")
+		(rev "v2")
 		(company "workshop-diy")
 		(comment 1 "2 cells in series, 6 V motors, chassis from chassis.svg")
 	)
@@ -1279,6 +1279,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8889eef8-6772-4c2d-a308-99006b7129fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "90"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f888ea7-2034-5910-a3a4-2f3458c8ae57")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3197,6 +3209,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdbbdbee-8a65-5d4d-8f2c-cc4d62c485a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/361dd4e8-612b-4357-bbc8-3d322379a087")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -4581,6 +4605,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dec17232-0477-50d9-8166-6652d5fa98d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bb8993eb-aa73-465a-b677-495fabcb7dbb")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -5701,6 +5737,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bf7308e1-1b7e-40e9-ad1e-f8f8fc101ae1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aae58f13-97c6-5894-be7a-7b4d266a9f5f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7057,6 +7105,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b9e5b14-6e3f-516a-8938-8c9264005721")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ae888fcb-297c-4764-9820-d88ca0ea8695")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -7341,6 +7401,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "860bb2b3-fe58-5217-8c4b-684e28703ca9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d742241a-4898-41ba-b42a-9b66db159b62")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -7618,6 +7690,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f42f3c74-7ca7-43d8-a633-e064a1239ed0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb169d72-2a9b-5b1d-8436-841d9bcd3dc8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8139,6 +8223,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c412cea3-adb7-5645-9a8a-fe078b3e6f44")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ed3b25ca-ec47-41c1-b1ad-d01c664da537")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -8595,6 +8691,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4390ad6a-631c-4632-916f-f80ba1d954ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "90"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de4a97e2-61fa-55ca-b111-df2e45ec9059")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15355,6 +15463,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb0c1059-94c4-52e8-ace0-6cd3aa1fdf4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/8c98006d-6a5a-4341-a57c-36802a4b0a28")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -15986,6 +16106,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b21b1e44-00b9-4143-b134-f51617dc7b05")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b31b705-0b11-5cfe-b9e8-12eeb2eebab5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22011,6 +22143,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb1ffedb-d01b-543c-9384-960ad86a5de9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/829d50a0-d221-44a8-b0df-20194f539423")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -22465,6 +22609,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "664f3fc0-fa1d-4b42-a790-8a03a6a83c4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7db7aa3b-7d39-57d9-a344-eeef6751b1e5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24676,6 +24832,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5fb5194-c47d-505a-b14e-92ad90f3a547")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/109da2f9-0701-49ce-89a4-67e7cce3b10f")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -26251,6 +26419,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fac5b894-2bc5-5704-a054-1fedaa017fb1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/987e5c9c-b880-5e7a-8c82-9ed3d7898976")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -27020,6 +27200,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "87c757d2-4548-460f-8c77-ddfee21fc1e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "90"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66a44a21-cff6-55ee-8e43-9a69e60b0ed7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29052,6 +29244,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5cac3caa-18a7-5d9a-a1be-4544dbdb165b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ea01679a-6ac6-4265-960b-cde7055255c4")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -30737,6 +30941,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6f608538-6ec8-4935-b902-1ea318377edc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d252ec83-7a15-5388-b634-ebb1a382cf49")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37872,6 +38088,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88fab6bb-c4ae-5e7d-9e92-1d5e2ffe1e1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c17c89f3-02e9-4baa-8b70-80eb888dbf6d")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -38149,6 +38377,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6f516fae-5284-4819-ab83-5d042b156353")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c0553ba-eec7-5237-b9f8-57b6c524e9f2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39449,6 +39689,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4847886-bcae-5015-8ad9-89c4e669198f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/33d6272d-cf7a-443c-b130-c38099152d17")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -40082,6 +40334,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bf276844-aa4e-4412-afa3-45a658de491c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ee45544-53e4-5777-bc67-4d0b2ed1c778")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40956,6 +41220,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "73084ef6-c44d-4f98-a6e6-438522f8c57f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ddc0e9a4-a008-5f41-bf6f-bc7bf923ad68")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42938,6 +43214,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e16fa1c-b33d-555f-b7f8-a89cbb560c5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bf438238-1aca-463f-8de4-2b8881671f11")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -43588,6 +43876,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b3be24c-bf5c-5679-beb4-12eb70f3cadc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/28ce4049-f2c3-47c7-9f1d-41a88102a276")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -43865,6 +44165,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "74080540-f6bd-474d-bf04-7eb11b181e7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "998eee99-245c-5921-b82a-1534340377ad")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -47414,6 +47726,19 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0d5bc278-1a31-5f99-841e-360399ba7240")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/9c3f92c7-3614-4dff-aac0-2a95321af37e")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -47698,6 +48023,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "28b36825-d539-4518-8c07-1f2244f53ac7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a358c550-a6d2-5145-ad7d-d439af0ac42e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -47998,6 +48336,19 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c3ffd974-c30d-53ab-8196-03d021e13520")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d61fc900-0398-4b66-b811-bf3aa63977cb")
 		(sheetname "/")
 		(sheetfile "4wd_camera_robot_neo_v2.kicad_sch")
@@ -48282,6 +48633,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b2fbf449-8cb6-4928-a79d-92810b13d0ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a38a7a25-4391-5d98-a094-5aef09bb2016")
 			(effects
 				(font
 					(size 1.27 1.27)

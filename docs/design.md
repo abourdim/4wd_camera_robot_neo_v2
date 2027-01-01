@@ -320,7 +320,7 @@ Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light 
 | New | the two holes for an [external antenna](#external-antenna), H1 and H2. They exist only on the board, not on the schematic |
 
 **Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put a battery holder
-on it: its two pins must fall on the two slots. Put your antenna connector on it too, if you use one.
+on it: its two pins must fall on the two slots. Put your antenna connector on it too, if you use one. Then: [order the board](build.md#order-the-board).
 
 <details><summary>All blocks of the finished board, in mm (x from, to / y from, to / height)</summary>
 
@@ -520,7 +520,7 @@ Done with **KiCad 9.0.8**, with the board rules of v1. The project was also open
 | Missing connections | 0 | 0 | 0 | 0 |
 | Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 1 January 2027, 10:20, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 1 January 2027, 11:22, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -540,6 +540,8 @@ Other checks:
 - Board against v1: NeoPixels, servos, bumpers and the outer motor pads are at their places of v1, moved only by the 5 mm of the new chassis.
   USB-C and JST stand at the rear edge exactly as on v1.
 - Copper: a second program, not KiCad, measured all distances between different connections, and found one single piece of ground.
+- Order files: a third program (gerbv) drew every layer from the zip again. No difference to the board in KiCad. All 825 plated and 10 unplated holes and slots
+  are in the drill files, the outline is closed, with its 35 cut-outs.
 - Chassis in the board file: closed outline, at most 0.03 mm away from `chassis.svg`. Copper stays 0.5 mm away from the edge and the holes.
 - Every diode, LED, chip and large capacitor has a mark for its direction. The cut corner of the NeoPixel was read in its
   [datasheet](https://www.lcsc.com/datasheet/C2843785.pdf) (XL-5050RGBC-2812B): it is the GND pin.
@@ -590,6 +592,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 | `kicad/risers/` | the five risers, one folder each: a KiCad project with schematic and board |
 | `kicad/kicad_parts/` | the parts library: the one of v1 (`4wd_camera_robot`), unchanged, and the new parts (`neo_v2`) |
 | `kicad/outputs/` | schematic PDFs, board in real size and soldering map (PDF), parts list, KiCad check reports |
+| `kicad/production/` | order files of the main board: [how to order it](build.md#order-the-board) |
 | `firmware/` | the [firmware](../firmware/README.md), the board tests, `launch.sh` |
 | `docs/` | this page, [build](build.md), [the risers](risers.md), and their pictures in `docs/png/` |
 

@@ -11840,6 +11840,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 969.01 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "355e06f4-9560-4ca6-9360-864980ab40ba"))
 		(pin "2"
@@ -12171,6 +12177,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 828.04 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "0c02e106-3a86-4234-aae1-e4550db1e90a"))
 		(pin "2"
@@ -12322,6 +12334,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 867.41 471.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 867.41 471.17 0)
 			(effects
 				(font
@@ -13459,6 +13477,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 787.4 471.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "a160efa6-a9f7-4576-b0bc-c7bf5a64902a"))
 		(pin "2"
@@ -13522,6 +13546,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 1009.65 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 1009.65 383.54 0)
 			(effects
 				(font
@@ -13634,6 +13664,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "PCA9685PW,118"
+			(at 304.8 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "90"
 			(at 304.8 246.38 0)
 			(effects
 				(font
@@ -14103,6 +14139,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 828.04 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "8dd6f339-64c9-4130-95c9-66f7837e9ef9"))
 		(pin "2"
@@ -14370,6 +14412,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 867.41 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 867.41 350.52 0)
 			(effects
 				(font
@@ -15601,6 +15649,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 828.04 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "a6d34709-de41-468e-8a75-590b714813d7"))
 		(pin "2"
@@ -15880,6 +15934,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "USBLC6-2SC6"
+			(at 287.02 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "90"
 			(at 287.02 50.8 0)
 			(effects
 				(font
@@ -16520,6 +16580,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 929.64 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 929.64 350.52 0)
 			(effects
 				(font
@@ -17556,6 +17622,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 930.91 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "7f8f72d2-9f20-4f98-a8f9-12a460986094"))
 		(pin "2"
@@ -18146,6 +18218,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 787.4 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 787.4 383.54 0)
 			(effects
 				(font
@@ -18766,6 +18844,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 787.4 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 787.4 350.52 0)
 			(effects
 				(font
@@ -19855,6 +19939,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 1009.65 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "90c4164c-8d94-4855-b8d0-160f0f368966"))
 		(pin "2"
@@ -20134,6 +20224,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 929.64 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 929.64 383.54 0)
 			(effects
 				(font
@@ -21210,6 +21306,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 930.91 472.44 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "1e33d8a0-12dd-48d2-93ac-c7f2d6b38b81"))
 		(pin "2"
@@ -22159,6 +22261,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 1010.92 472.44 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "b076df1e-5d5b-404c-8262-23c38eba5a3a"))
 		(pin "2"
@@ -22845,6 +22953,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 1010.92 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "73dfbd58-41b8-4450-a72f-321f3b3c6931"))
 		(pin "2"
@@ -22908,6 +23022,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 867.41 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 867.41 383.54 0)
 			(effects
 				(font
@@ -23349,6 +23469,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 971.55 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "67a78770-c14a-49bb-8f48-be391749f18b"))
 		(pin "2"
@@ -23456,6 +23582,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 828.04 471.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 828.04 471.17 0)
 			(effects
 				(font
@@ -25006,6 +25138,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 867.41 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "48fe8bbf-ec32-40a8-af7c-0391646351ee"))
 		(pin "2"
@@ -25069,6 +25207,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 969.01 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 969.01 383.54 0)
 			(effects
 				(font
@@ -26418,6 +26562,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "270"
+			(at 787.4 504.19 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "72ec2a9d-89f9-4a2a-b098-6c945d595806"))
 		(pin "2"
@@ -26766,6 +26916,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "XL-5050RGBC-2812B"
+			(at 971.55 472.44 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "270"
 			(at 971.55 472.44 0)
 			(effects
 				(font
@@ -32716,6 +32872,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "90"
+			(at 764.54 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "116113a1-3efa-5b37-a2fe-b0b963871d56"))
 		(pin "3"
@@ -33394,6 +33556,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "180"
+			(at 830.58 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "595b00a0-1df0-5b33-8d32-54bca7790c7c"))
 		(pin "2"
@@ -33550,6 +33718,12 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
+		(property "FT Rotation Offset" "180"
+			(at 855.98 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
 		(pin "1"
 			(uuid "86791540-4a24-5e10-b4d9-f006deba76d5"))
 		(pin "2"
@@ -33701,6 +33875,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "RVT1A471M0607 10 V, in stock"
+			(at 881.38 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "FT Rotation Offset" "180"
 			(at 881.38 133.35 0)
 			(effects
 				(font

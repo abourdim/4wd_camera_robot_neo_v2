@@ -33,7 +33,7 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td>Main board, PCB</td>
-<td>all 200 parts placed and connected, KiCad checks clean. Parts with the same function stand in one frame with its name. <strong>To validate</strong>: <a href="docs/design.html#the-finished-board">the board</a>, <a href="docs/build.html">how to solder and test it</a></td>
+<td>all 200 parts placed and connected, KiCad checks clean. Parts with the same function stand in one frame with its name. <strong>Validated on 1 January 2027</strong>: <a href="docs/design.html#the-finished-board">the board</a>, <a href="docs/build.html">how to solder and test it</a></td>
 </tr>
 <tr>
 <td>Five risers for the eyes</td>
@@ -45,7 +45,7 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td>Order files</td>
-<td>after validation</td>
+<td>main board: ready, <a href="docs/build.html#order-the-board">how to order it</a>. Risers: after validation</td>
 </tr>
 <tr>
 <td>Firmware</td>
@@ -130,7 +130,7 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
   has one board per project, so each riser is also a small project of its own.</li>
 <li><strong>PCB editor of the main project:</strong> the finished board. Alt+3 shows it in 3D.</li>
 <li><strong>Before ordering:</strong> print <a href="kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf"><code>4wd_camera_robot_neo_v2_real_size.pdf</code></a> at 100 % and put a battery holder on it,
-  and the connector of your antenna if you use one.</li>
+  and the connector of your antenna if you use one. Then: <a href="docs/build.html#order-the-board">order the board</a>.</li>
 </ul>
 <h2 id="folders">Folders</h2>
 <table>
@@ -166,8 +166,12 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 <td>schematic PDFs, board in real size and soldering map (PDF), parts list with order numbers, KiCad check reports</td>
 </tr>
 <tr>
+<td><code>kicad/production/</code></td>
+<td>order files of the main board: <code>4wd_camera_robot_neo_v2.zip</code> for the board maker, parts lists, part positions</td>
+</tr>
+<tr>
 <td><code>kicad/scripts/</code></td>
-<td><code>md2html.py</code>, makes the HTML pages</td>
+<td><code>md2html.py</code> makes the HTML pages, <code>split_bom.py</code> the two short parts lists</td>
 </tr>
 <tr>
 <td><code>firmware/</code></td>
@@ -175,7 +179,7 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td><code>docs/</code></td>
-<td><a href="docs/design.html">design</a> (power, connections, layout, parts, safety), <a href="docs/build.html">build</a> (soldering order, tests) and <a href="docs/risers.html">risers</a> (which one, dimensions, weights, soldering)</td>
+<td><a href="docs/design.html">design</a> (power, connections, layout, parts, safety), <a href="docs/build.html">build</a> (ordering, soldering order, tests) and <a href="docs/risers.html">risers</a> (which one, dimensions, weights, soldering)</td>
 </tr>
 </tbody>
 </table>

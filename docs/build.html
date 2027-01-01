@@ -1,16 +1,89 @@
-<!doctype html><html><head><meta charset="utf-8"><title>NEO v2: solder and test the main board</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
+<!doctype html><html><head><meta charset="utf-8"><title>NEO v2: order, solder and test the main board</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
 h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #ddd;padding-bottom:.2em;margin-top:1.6em}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.3em .6em;vertical-align:top}th{background:#f1efe8;text-align:left}
 code{background:#f1efe8;padding:0 .25em;border-radius:3px}pre{background:#f1efe8;padding:.7em;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
-a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="neo-v2-solder-and-test-the-main-board">NEO v2: solder and test the main board</h1>
+a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="neo-v2-order-solder-and-test-the-main-board">NEO v2: order, solder and test the main board</h1>
 <p>Seven steps, with a test after each important one: a mistake shows up before it can damage the next parts.</p>
 <p><strong>State on 1 January 2027:</strong> no board has been made yet. The voltages on this page are calculated and simulated, not measured.</p>
 <p><img alt="Soldering map: which part in which step, and where to measure" src="png/neo_v2_soldering_map.png" /></p>
 <p>To zoom in: <a href="../kicad/outputs/4wd_camera_robot_neo_v2_soldering_map.pdf">the map as PDF</a>. Order numbers: <a href="../kicad/outputs/neo_v2_parts.csv">neo_v2_parts.csv</a>.</p>
+<h2 id="order-the-board">Order the board</h2>
+<ol>
+<li><strong>Try it on paper first.</strong> Print <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the board in real size</a> on A4 at 100 %. Put a battery holder on it: its two
+   pins must fall on the two slots. With an external antenna, put its connector on the hole too.</li>
+<li>At <a href="https://cart.jlcpcb.com/quote">JLCPCB</a>, upload <a href="../kicad/production/4wd_camera_robot_neo_v2.zip"><code>4wd_camera_robot_neo_v2.zip</code></a> from <code>kicad/production/</code>. This one file is
+   enough for bare boards.</li>
+<li>Choose the options of this table. Then compare their picture with the one below: it is drawn from the same file.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers, size</td>
+<td>2 layers, about 135 × 168 mm. Both are read from the file</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>5 is the smallest</td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td><strong>1.6 mm</strong></td>
+</tr>
+<tr>
+<td>Copper</td>
+<td><strong>1 oz</strong>: the wide tracks are calculated for it</td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>any, green is the cheapest</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td>HASL lead-free</td>
+</tr>
+<tr>
+<td>The rest</td>
+<td>leave it as it is</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="The order file of the main board, top and bottom" src="png/neo_v2_order_file.png" /></p>
+<p><strong>The other files in <code>kicad/production/</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bom.csv</code></td>
+<td>all parts with their LCSC numbers. <code>bom_cms.csv</code>: only the 164 surface-mount parts. <code>bom_tht.csv</code>: the 35 others</td>
+</tr>
+<tr>
+<td><code>positions.csv</code></td>
+<td>place and direction of each part. Only needed if JLCPCB solders the parts</td>
+</tr>
+<tr>
+<td><code>designators.csv</code>, <code>netlist.ipc</code></td>
+<td>list of the part names, and the connections for an electrical test</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If JLCPCB solders the parts:</strong> top side only, with <code>bom_cms.csv</code> and <code>positions.csv</code>. D8, D19, D23 and D28 are on the bottom: solder them by hand. In their preview,
+look at every chip, diode, LED and large capacitor before you pay: pin 1 and the plus must be as on the board. The directions were compared with the part drawings
+of LCSC, and 30 parts needed a correction: U2, U6, U8, C12, C68, C69 and all NeoPixels. Not compared: U9, which has no drawing there.</p>
+<p><strong>After a change on the board,</strong> make all these files again: button <em>Fabrication Toolkit</em> in the KiCad PCB editor, then <code>scripts/split_bom.py</code> as written in it. The
+corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 <h2 id="before-you-start">Before you start</h2>
 <ul>
-<li><strong>Before ordering the board:</strong> <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">print it in real size</a> and put a battery holder on it.
-  With an external antenna: its connector too.</li>
 <li>For test 1: a bench supply with an adjustable current limit, and a multimeter.</li>
 <li>Each step fills whole <strong>frames</strong>: the white frames on the board, with their names. In each frame: chips first, then the small parts around
   them, tall parts last.</li>
