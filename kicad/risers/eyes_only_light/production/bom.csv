@@ -1,0 +1,11 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+C1,0805,1,100nF,C314285
+C2,0805,1,10µF,C386085
+J1,PinHeader_1x04_P2.54mm_Horizontal_Riser,1,"I²C, to J25",C91552
+J2,PinHeader_1x02_P2.54mm_Horizontal_Riser,1,"support, to J26",C91552
+J3,PinHeader_1x02_P2.54mm_Horizontal_Riser,1,"support, to J27",C91552
+J4,OLED_0.96_I2C_Flat_Light,1,left eye,"0.96 inch OLED module SSD1306, pins GND VCC SCL SDA, soldered flat"
+J5,OLED_0.96_I2C_Flat_Light,1,right eye,"0.96 inch OLED module SSD1306, pins GND VCC SCL SDA, soldered flat"
+"R1, R2, R3, R4",0805,4,4.7k,C17673
+R7,0805,1,10k,C2930231
+U1,TSSOP-16_4.4x5mm_P0.65mm_HandSolder,1,PCA9546APW,C149507
