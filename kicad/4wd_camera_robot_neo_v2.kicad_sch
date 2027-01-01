@@ -11309,7 +11309,7 @@
 		)
 		(uuid "2300e772-1b98-5ffe-b640-1f3befbfc724")
 	)
-	(text "Always a clean 5 V signal for the first LED (D11). R13 (at U1) keeps it low at start-up."
+	(text "Always a clean 5 V signal for the first LED (D15). R13 (at U1) keeps it low at start-up."
 		(exclude_from_sim no)
 		(at 927 319 0)
 		(effects
@@ -12689,7 +12689,7 @@
 		(uuid "ad488aa5-0427-44d6-8fdb-e3d3f98ba103")
 	)
 	(no_connect
-		(at 1000.76 509.27)
+		(at 817.88 508)
 		(uuid "b67b97db-f8dd-462e-8ce6-bd2870971700")
 	)
 	(no_connect
@@ -15894,7 +15894,7 @@
 		)
 		(uuid "03c866fc-ef9b-4668-bf50-363c494b0c76")
 	)
-	(label "NEO_RL4"
+	(label "NEO_RL2"
 		(at 920.75 509.27 180)
 		(effects
 			(font
@@ -15914,7 +15914,7 @@
 		)
 		(uuid "066e2675-8dbf-4f9d-8d6d-4cb7b0dcc910")
 	)
-	(label "NEO_FR3"
+	(label "NEO_FR2"
 		(at 797.56 379.73 0)
 		(effects
 			(font
@@ -15994,7 +15994,7 @@
 		)
 		(uuid "0deee5b7-0d63-5f1b-a4ff-be62c4f5315c")
 	)
-	(label "NEO_D2"
+	(label "NEO_FL4"
 		(at 999.49 387.35 180)
 		(effects
 			(font
@@ -16024,7 +16024,7 @@
 		)
 		(uuid "110c8847-745a-46a4-8a80-bff4e1f5dc86")
 	)
-	(label "NEO_D4"
+	(label "NEO_FR2"
 		(at 857.25 387.35 180)
 		(effects
 			(font
@@ -16154,7 +16154,7 @@
 		)
 		(uuid "284a5b29-984f-52a6-a003-7d4a490d4f0e")
 	)
-	(label "NEO_FL3"
+	(label "NEO_D2"
 		(at 939.8 379.73 0)
 		(effects
 			(font
@@ -16184,7 +16184,7 @@
 		)
 		(uuid "2bee4736-9551-5be8-9f13-e8c1e1b299ea")
 	)
-	(label "NEO_FR4"
+	(label "NEO_FR3"
 		(at 777.24 387.35 180)
 		(effects
 			(font
@@ -16204,7 +16204,7 @@
 		)
 		(uuid "366d3469-ef45-4692-8451-576ba4128cfa")
 	)
-	(label "NEO_RR3"
+	(label "NEO_RR2"
 		(at 857.25 474.98 180)
 		(effects
 			(font
@@ -16234,7 +16234,7 @@
 		)
 		(uuid "38b8f20a-6ec9-57c4-bd04-8329f5286ed4")
 	)
-	(label "NEO_FR2"
+	(label "NEO_FR5"
 		(at 817.88 354.33 180)
 		(effects
 			(font
@@ -16264,7 +16264,7 @@
 		)
 		(uuid "3d1eccc3-05f7-4051-87e8-b1b07d771b72")
 	)
-	(label "NEO_FL5"
+	(label "NEO_D4"
 		(at 958.85 387.35 180)
 		(effects
 			(font
@@ -16274,7 +16274,7 @@
 		)
 		(uuid "3e3e70ab-b6b8-45e7-b247-2c4c4f61eb93")
 	)
-	(label "NEO_RL1"
+	(label "NEO_RL5"
 		(at 981.71 468.63 0)
 		(effects
 			(font
@@ -16284,7 +16284,7 @@
 		)
 		(uuid "3ebfb198-d96e-475a-b926-7e090b8290c2")
 	)
-	(label "NEO_RR2"
+	(label "NEO_RR1"
 		(at 877.57 467.36 0)
 		(effects
 			(font
@@ -16324,7 +16324,7 @@
 		)
 		(uuid "48ae572d-36f5-4139-b51b-2d1583d3219a")
 	)
-	(label "NEO_FR3"
+	(label "NEO_D2"
 		(at 857.25 354.33 180)
 		(effects
 			(font
@@ -16334,7 +16334,7 @@
 		)
 		(uuid "4b4e465c-cfb8-43c2-a9b4-a31e104fe403")
 	)
-	(label "NEO_RL2"
+	(label "NEO_D6"
 		(at 961.39 476.25 180)
 		(effects
 			(font
@@ -16394,7 +16394,7 @@
 		)
 		(uuid "524b25c7-7260-4143-9159-d13e931c5cd6")
 	)
-	(label "NEO_FL1"
+	(label "NEO_FL2"
 		(at 979.17 346.71 0)
 		(effects
 			(font
@@ -16424,8 +16424,8 @@
 		)
 		(uuid "5597c9e2-19b5-4ff2-a4fb-5fb9db1741ee")
 	)
-	(label "NEO_RR5"
-		(at 817.88 508 180)
+	(label "NEO_RL4"
+		(at 1000.76 509.27 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16504,7 +16504,7 @@
 		)
 		(uuid "5c5e5bac-6a38-4e9c-95a3-63101ae3cc5c")
 	)
-	(label "NEO_RL3"
+	(label "NEO_RL1"
 		(at 941.07 501.65 0)
 		(effects
 			(font
@@ -16544,7 +16544,7 @@
 		)
 		(uuid "60d29d21-9fd9-572e-b79d-6041d641fdb8")
 	)
-	(label "NEO_FL4"
+	(label "NEO_FL5"
 		(at 979.17 379.73 0)
 		(effects
 			(font
@@ -16554,7 +16554,7 @@
 		)
 		(uuid "64ebd99b-9c30-4385-950d-c3f7eb3ff84f")
 	)
-	(label "NEO_FR1"
+	(label "NEO_FR4"
 		(at 777.24 354.33 180)
 		(effects
 			(font
@@ -16644,7 +16644,7 @@
 		)
 		(uuid "7795173d-42fd-5035-9555-45825ac8dc81")
 	)
-	(label "NEO_D6"
+	(label "NEO_RL4"
 		(at 941.07 468.63 0)
 		(effects
 			(font
@@ -16654,7 +16654,7 @@
 		)
 		(uuid "79205d9c-5f73-4671-bb9c-59578677b1e4")
 	)
-	(label "NEO_FR4"
+	(label "NEO_DIN"
 		(at 838.2 379.73 0)
 		(effects
 			(font
@@ -16674,7 +16674,7 @@
 		)
 		(uuid "7b39c739-b4e8-445f-aa88-cd5e52dc52fb")
 	)
-	(label "NEO_D2"
+	(label "NEO_FR3"
 		(at 797.56 346.71 0)
 		(effects
 			(font
@@ -16714,7 +16714,7 @@
 		)
 		(uuid "81f58ff1-a294-4ab2-8947-9f9e3b4a845f")
 	)
-	(label "NEO_FL3"
+	(label "NEO_FL2"
 		(at 999.49 354.33 180)
 		(effects
 			(font
@@ -16724,7 +16724,7 @@
 		)
 		(uuid "83505eac-f511-4362-b115-b930104e1360")
 	)
-	(label "NEO_RR4"
+	(label "NEO_RR5"
 		(at 777.24 508 180)
 		(effects
 			(font
@@ -16754,7 +16754,7 @@
 		)
 		(uuid "88c3e683-1acf-5ff2-a5c2-caa7c8b98b8b")
 	)
-	(label "NEO_FL5"
+	(label "NEO_FL3"
 		(at 1019.81 379.73 0)
 		(effects
 			(font
@@ -16774,7 +16774,7 @@
 		)
 		(uuid "8a6d337c-7282-478b-bdfa-ecc1b7c16dfe")
 	)
-	(label "NEO_DIN"
+	(label "NEO_FL4"
 		(at 939.8 346.71 0)
 		(effects
 			(font
@@ -16784,7 +16784,7 @@
 		)
 		(uuid "8a9a38de-c7d8-4112-9830-b0a43ad286b7")
 	)
-	(label "NEO_FL2"
+	(label "NEO_FL1"
 		(at 1019.81 346.71 0)
 		(effects
 			(font
@@ -16824,7 +16824,7 @@
 		)
 		(uuid "9046ea4d-31e7-467a-8e34-3e837129bb5f")
 	)
-	(label "NEO_D4"
+	(label "NEO_RR2"
 		(at 797.56 467.36 0)
 		(effects
 			(font
@@ -16884,7 +16884,7 @@
 		)
 		(uuid "9b9a3e72-ac91-4dd5-80de-b09e2a247fbc")
 	)
-	(label "NEO_RR4"
+	(label "NEO_RR5"
 		(at 838.2 500.38 0)
 		(effects
 			(font
@@ -16954,7 +16954,7 @@
 		)
 		(uuid "a3ecbd3b-fae8-45fd-b342-23f7115550d8")
 	)
-	(label "NEO_RL5"
+	(label "NEO_RL3"
 		(at 1021.08 501.65 0)
 		(effects
 			(font
@@ -16964,7 +16964,7 @@
 		)
 		(uuid "ad25b9af-8b86-4f04-9b16-a84684db41b7")
 	)
-	(label "NEO_RR1"
+	(label "NEO_D6"
 		(at 838.2 467.36 0)
 		(effects
 			(font
@@ -16974,7 +16974,7 @@
 		)
 		(uuid "ae34cf6b-f8c3-4c20-b72a-8b47d2f1219f")
 	)
-	(label "NEO_D6"
+	(label "NEO_RR4"
 		(at 857.25 508 180)
 		(effects
 			(font
@@ -17044,7 +17044,7 @@
 		)
 		(uuid "b78207ae-dd72-467d-ac1c-fdcd66b0fac0")
 	)
-	(label "NEO_RR1"
+	(label "NEO_RR3"
 		(at 777.24 474.98 180)
 		(effects
 			(font
@@ -17094,7 +17094,7 @@
 		)
 		(uuid "bcf5f486-775a-52ba-8f61-6e8c71f55733")
 	)
-	(label "NEO_RL1"
+	(label "NEO_RL5"
 		(at 920.75 476.25 180)
 		(effects
 			(font
@@ -17104,7 +17104,7 @@
 		)
 		(uuid "bee7d465-0add-4c12-b5b5-24b543da27e6")
 	)
-	(label "NEO_FR1"
+	(label "NEO_FR4"
 		(at 838.2 346.71 0)
 		(effects
 			(font
@@ -17154,7 +17154,7 @@
 		)
 		(uuid "c3804e81-38f7-4590-a365-354f61e33db1")
 	)
-	(label "NEO_RR3"
+	(label "NEO_RR4"
 		(at 797.56 500.38 0)
 		(effects
 			(font
@@ -17254,7 +17254,7 @@
 		)
 		(uuid "cc9db82b-4243-4a6f-9c6f-699d4c11a143")
 	)
-	(label "NEO_RR5"
+	(label "NEO_RR3"
 		(at 877.57 500.38 0)
 		(effects
 			(font
@@ -17264,7 +17264,7 @@
 		)
 		(uuid "d07b006b-efed-4dd6-a268-79405271a54b")
 	)
-	(label "NEO_FR5"
+	(label "NEO_FR1"
 		(at 817.88 387.35 180)
 		(effects
 			(font
@@ -17314,7 +17314,7 @@
 		)
 		(uuid "d44d8f04-4660-4aea-94c0-d7e0e5b1af11")
 	)
-	(label "NEO_FR5"
+	(label "NEO_FR1"
 		(at 877.57 379.73 0)
 		(effects
 			(font
@@ -17324,7 +17324,7 @@
 		)
 		(uuid "d629f360-1880-469c-8f12-a47ff2a6d630")
 	)
-	(label "NEO_RL5"
+	(label "NEO_RL1"
 		(at 961.39 509.27 180)
 		(effects
 			(font
@@ -17364,7 +17364,7 @@
 		)
 		(uuid "dd81c310-7ef0-4b48-a4c1-2a122c251c7b")
 	)
-	(label "NEO_RL4"
+	(label "NEO_D4"
 		(at 981.71 501.65 0)
 		(effects
 			(font
@@ -17394,7 +17394,7 @@
 		)
 		(uuid "e365c5d4-8b7b-4a3c-b7c0-26b36aac1cb1")
 	)
-	(label "NEO_FL1"
+	(label "NEO_FL5"
 		(at 919.48 354.33 180)
 		(effects
 			(font
@@ -17414,7 +17414,7 @@
 		)
 		(uuid "e68a3821-6285-41ec-a75e-9738dbd6ee92")
 	)
-	(label "NEO_FL4"
+	(label "NEO_FL1"
 		(at 919.48 387.35 180)
 		(effects
 			(font
@@ -17424,7 +17424,7 @@
 		)
 		(uuid "e6a6704c-71ad-4988-b58c-e8979411b277")
 	)
-	(label "NEO_FL2"
+	(label "NEO_FL3"
 		(at 958.85 354.33 180)
 		(effects
 			(font
@@ -17464,7 +17464,7 @@
 		)
 		(uuid "ec7dfba8-7587-5900-9184-4df021fdf252")
 	)
-	(label "NEO_FR2"
+	(label "NEO_FR5"
 		(at 877.57 346.71 0)
 		(effects
 			(font
@@ -17474,7 +17474,7 @@
 		)
 		(uuid "ee38fd05-5d14-4484-9ce4-da90cf047a66")
 	)
-	(label "NEO_RR2"
+	(label "NEO_RR1"
 		(at 817.88 474.98 180)
 		(effects
 			(font

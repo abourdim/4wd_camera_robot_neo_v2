@@ -229,4 +229,4 @@ from 1.5 kHz to 50 Hz, and the motors run a little rougher. Leave it off without
 | `*_test.*` | The board tests |
 | `secrets.yaml` | Your Wi-Fi, written by `launch.sh robot wifi`. Not in git |
 
-The order of the 24 NeoPixels is the same as on v1; `neopixel_test.yaml` lists it.
+The chain of the 24 NeoPixels is shorter than on v1 and has another order; `neopixel_test.yaml` lists it. The table `CHAIN` in `neo_lights.h` translates it, so all light effects look the same as on v1.

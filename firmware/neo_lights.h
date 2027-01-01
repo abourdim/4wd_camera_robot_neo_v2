@@ -16,7 +16,7 @@ namespace neo::lights {
 using esphome::Color;
 using esphome::millis;
 
-// Rings in chain order, seen from above with the camera at the front
+// Rings as the effects and apps count them, seen from above with the camera at the front
 enum Ring : uint8_t { R_FL = 0, R_FR, R_RR, R_RL };
 enum Spot : uint8_t { CENTRE = 0, FRONT, RIGHT, REAR, LEFT, UNDER };
 // place in the ring's six LEDs (the same places as on v1):
@@ -25,6 +25,12 @@ inline int px(int ring, int spot) {
   static const uint8_t A[6] = {0, 2, 3, 4, 1, 5}, B[6] = {5, 4, 1, 2, 3, 0};
   return ring * 6 + ((ring & 1) ? B[spot] : A[spot]);
 }
+
+// The wiring of the v2 board is shorter than that of v1 and runs FR, FL, RL, RR:
+//   D15 16 14 8 9 10   D17 13 12 19 11 18   D30 29 25 31 23 24   D21 22 20 28 26 27
+// CHAIN[i] = which LED of the drawing the LED number i of the chain shows
+static const uint8_t CHAIN[24] = {10, 11, 9, 6, 7, 8, 3, 2, 1, 5, 0, 4,
+                                  22, 21, 20, 23, 18, 19, 13, 14, 12, 17, 15, 16};
 
 enum Mode : int { AUTO = 0, WHEELS, RADAR, RAINBOW, COMET, FIRE, OCEAN, TWINKLE, BREATHE, POLICE, PARTY, COLOUR, OFF, MODE_COUNT };
 
@@ -274,8 +280,10 @@ inline void frame(esphome::light::AddressableLight &it) {
   const float scale = ma > limit ? (limit - 24) / (ma - 24) : 1;
   last_ma = ma > limit ? limit : ma;
   const int n = it.size() < 24 ? it.size() : 24;
-  for (int i = 0; i < n; i++)
-    it[i] = Color((uint8_t) (out[i][0] * scale), (uint8_t) (out[i][1] * scale), (uint8_t) (out[i][2] * scale));
+  for (int i = 0; i < n; i++) {
+    const uint8_t *c = out[CHAIN[i]];
+    it[i] = Color((uint8_t) (c[0] * scale), (uint8_t) (c[1] * scale), (uint8_t) (c[2] * scale));
+  }
 }
 
 }  // namespace neo::lights

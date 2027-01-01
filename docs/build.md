@@ -57,7 +57,7 @@ corrections are in the KiCad files (field `FT Rotation Offset`).
 | Diodes D1, D3, D4, D32, D34 | thick bar = the band of the diode |
 | NeoPixels D8 to D31 | thick bar = the **cut corner** of the LED (GND), from its [datasheet](https://www.lcsc.com/datasheet/C2843785.pdf) |
 | LED D33 | closed end of the frame = minus (cathode) |
-| Chips and transistors | triangle or circle = pin 1 |
+| Chips and transistors | triangle or circle = pin 1. On every chip it is at the **top right**, seen from above with the nose up |
 | C12, C68, C69 | `+` = plus. The black stripe on the can is the minus |
 
 v1 has no marks for the diodes and the NeoPixels.
@@ -160,10 +160,10 @@ First U16 with its parts and C38, then the LEDs in the order of the chain, and t
 
 | LED number | Parts |
 |---|---|
-| 1 to 6 | D11, D12, D13, D17, D18, D19 |
-| 7 to 12 | D8, D9, D10, D14, D15, D16 |
-| 13 to 18 | D20, D21, D22, D26, D27, D28 |
-| 19 to 24 | D23, D24, D25, D29, D30, D31 |
+| 1 to 6, front right | D15, D16, D14, D8, D9, D10 |
+| 7 to 12, front left | D17, D13, D12, D19, D11, D18 |
+| 13 to 18, rear left | D30, D29, D25, D31, D23, D24 |
+| 19 to 24, rear right | D21, D22, D20, D28, D26, D27 |
 
 Test after the first six with `./launch.sh neo 6`, at the end with `./launch.sh all`. The chain stops at the first bad LED: look at that one and at the
 one before it.

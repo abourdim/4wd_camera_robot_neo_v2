@@ -14,11 +14,11 @@
 #   2. RED     all red      3. GREEN  all green      4. BLUE  all blue
 #   5. ORDER   LED 1 red, 2 green, 3 blue, 4 yellow, 5 pink, then again from red
 #
-# Chain order on the board (the same as v1):
-#    1-6   D11 D12 D13 D17 D18 D19
-#    7-12  D8  D9  D10 D14 D15 D16
-#   13-18  D20 D21 D22 D26 D27 D28
-#   19-24  D23 D24 D25 D29 D30 D31
+# Chain order on the v2 board (not the same as v1: shorter tracks):
+#    1-6   D15 D16 D14 D8  D9  D10     front right
+#    7-12  D17 D13 D12 D19 D11 D18     front left
+#   13-18  D30 D29 D25 D31 D23 D24     rear left
+#   19-24  D21 D22 D20 D28 D26 D27     rear right
 
 substitutions:
   led_count: "24"        # LEDs soldered so far, counted along the chain (max 24)
