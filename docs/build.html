@@ -82,6 +82,138 @@ look at every chip, diode, LED and large capacitor before you pay: pin 1 and the
 of LCSC, and 30 parts needed a correction: U2, U6, U8, C12, C68, C69 and all NeoPixels. Not compared: U9, which has no drawing there.</p>
 <p><strong>After a change on the board,</strong> make all these files again: button <em>Fabrication Toolkit</em> in the KiCad PCB editor, then <code>scripts/split_bom.py</code> as written in it. The
 corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
+<h2 id="what-it-costs">What it costs</h2>
+<p>Estimate of 1 January 2027, for robots with the riser "eyes only, light". You solder the boards yourself.</p>
+<p><strong>Full value</strong>, as if nothing were in stock:</p>
+<table>
+<thead>
+<tr>
+<th>Robots</th>
+<th>Boards, with shipping</th>
+<th>Electronic parts</th>
+<th>Modules, motors, wheels, cells</th>
+<th>Total</th>
+<th>Per robot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>€47</td>
+<td>€68</td>
+<td>€114</td>
+<td><strong>€230</strong></td>
+<td><strong>€46</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>€94</td>
+<td>€264</td>
+<td>€457</td>
+<td><strong>€814</strong></td>
+<td><strong>€41</strong></td>
+</tr>
+<tr>
+<td>50</td>
+<td>€175</td>
+<td>€646</td>
+<td>€1,141</td>
+<td><strong>€1,963</strong></td>
+<td><strong>€39</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>€302</td>
+<td>€1,271</td>
+<td>€2,283</td>
+<td><strong>€3,856</strong></td>
+<td><strong>€39</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>With the workshop stock</strong>, only the boards and the missing electronic parts. Modules and motors are not in this table:</p>
+<table>
+<thead>
+<tr>
+<th>Robots</th>
+<th>Boards</th>
+<th>Missing parts</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>€47</td>
+<td>€2</td>
+<td><strong>€49</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>€94</td>
+<td>€57</td>
+<td><strong>€151</strong></td>
+</tr>
+<tr>
+<td>50</td>
+<td>€175</td>
+<td>€357</td>
+<td><strong>€533</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>€302</td>
+<td>€966</td>
+<td><strong>€1,268</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Motors:</strong> 30 of 6 V, 300 rpm were bought, 10 of them still on the way: enough for 7 robots. More cost about €8.80 per robot.</p>
+<p><strong>JLCPCB, before shipping</strong>, lead-free, green:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Main board, 1.6 mm</th>
+<th>Riser, 0.8 mm</th>
+<th>Shipping, estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>$16.60</td>
+<td>$3.20</td>
+<td>$30.43</td>
+</tr>
+<tr>
+<td>20</td>
+<td>$50.80</td>
+<td>$7.00</td>
+<td>$41.47</td>
+</tr>
+<tr>
+<td>50</td>
+<td>$109.40</td>
+<td>$16.90</td>
+<td>$59.67</td>
+</tr>
+<tr>
+<td>100</td>
+<td>$199.70</td>
+<td>$20.50</td>
+<td>$100.29</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Boards:</strong> JLCPCB price calculator, from the board sizes, without uploading the files. Shipping is for the main boards by UPS; the risers are assumed to travel in the same parcel.</li>
+<li><strong>Parts:</strong> LCSC price of the day for the fuse, the NeoPixels, the 5 V chip and its coil. The others: the last price paid.</li>
+<li><strong>Modules:</strong> AliExpress prices paid, with shipping where the order shows it: ESP32-CAM, 2 OLEDs, 4 motors with brackets and wheels, IMU, VL53L0X, 2 cells.</li>
+<li><strong>Exchange rate:</strong> €1 = $1.0597 (30 December 2026).</li>
+<li><strong>Not counted:</strong> LCSC shipping, customs or VAT, ball caster, screws, external antenna, servos, charger.</li>
+</ul>
+<p>Order 5 first: v2 has not been tested on real hardware yet.</p>
 <h2 id="before-you-start">Before you start</h2>
 <ul>
 <li>For test 1: a bench supply with an adjustable current limit, and a multimeter.</li>

@@ -19,9 +19,10 @@ More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/ne
 | Layout of the main board on this chassis | done |
 | Main board, schematic | drawn, KiCad checks clean |
 | Main board, PCB | all 200 parts placed and connected, and four empty places for large capacitors. KiCad checks clean. Parts with the same function stand in one frame with its name. **Validated on 1 January 2027**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
-| Five risers for the eyes | schematic and board done, **to validate**: [risers](docs/risers.md) |
+| Five risers for the eyes | schematic and board done. To be ordered first: **"eyes only, light"**. [risers](docs/risers.md) |
 | Parts | in stock, except the fuses and a few more: [list](missing_parts_to_order_31122026.html) |
-| Order files | main board: ready, [how to order it](docs/build.md#order-the-board). Risers: after validation |
+| Order files | main board: ready, [how to order it](docs/build.md#order-the-board). Riser "eyes only, light": ready, `kicad/risers/eyes_only_light/production/`, **0.8 mm thick**. The other risers: after validation |
+| Cost | about €46 per robot for 5, €39 for 100: [what it costs](docs/build.md#what-it-costs) |
 | Firmware | made: [firmware](firmware/README.md). Compiles, passes its simulation. **Do not flash the v1 firmware on v2** |
 
 Nothing has been built or tested on real hardware yet.

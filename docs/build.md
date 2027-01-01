@@ -43,6 +43,47 @@ of LCSC, and 30 parts needed a correction: U2, U6, U8, C12, C68, C69 and all Neo
 **After a change on the board,** make all these files again: button *Fabrication Toolkit* in the KiCad PCB editor, then `scripts/split_bom.py` as written in it. The
 corrections are in the KiCad files (field `FT Rotation Offset`).
 
+## What it costs
+
+Estimate of 1 January 2027, for robots with the riser "eyes only, light". You solder the boards yourself.
+
+**Full value**, as if nothing were in stock:
+
+| Robots | Boards, with shipping | Electronic parts | Modules, motors, wheels, cells | Total | Per robot |
+|---|---|---|---|---|---|
+| 5 | €47 | €68 | €114 | **€230** | **€46** |
+| 20 | €94 | €264 | €457 | **€814** | **€41** |
+| 50 | €175 | €646 | €1,141 | **€1,963** | **€39** |
+| 100 | €302 | €1,271 | €2,283 | **€3,856** | **€39** |
+
+**With the workshop stock**, only the boards and the missing electronic parts. Modules and motors are not in this table:
+
+| Robots | Boards | Missing parts | Sum |
+|---|---|---|---|
+| 5 | €47 | €2 | **€49** |
+| 20 | €94 | €57 | **€151** |
+| 50 | €175 | €357 | **€533** |
+| 100 | €302 | €966 | **€1,268** |
+
+**Motors:** 30 of 6 V, 300 rpm were bought, 10 of them still on the way: enough for 7 robots. More cost about €8.80 per robot.
+
+**JLCPCB, before shipping**, lead-free, green:
+
+| Quantity | Main board, 1.6 mm | Riser, 0.8 mm | Shipping, estimate |
+|---|---|---|---|
+| 5 | $16.60 | $3.20 | $30.43 |
+| 20 | $50.80 | $7.00 | $41.47 |
+| 50 | $109.40 | $16.90 | $59.67 |
+| 100 | $199.70 | $20.50 | $100.29 |
+
+- **Boards:** JLCPCB price calculator, from the board sizes, without uploading the files. Shipping is for the main boards by UPS; the risers are assumed to travel in the same parcel.
+- **Parts:** LCSC price of the day for the fuse, the NeoPixels, the 5 V chip and its coil. The others: the last price paid.
+- **Modules:** AliExpress prices paid, with shipping where the order shows it: ESP32-CAM, 2 OLEDs, 4 motors with brackets and wheels, IMU, VL53L0X, 2 cells.
+- **Exchange rate:** €1 = $1.0597 (30 December 2026).
+- **Not counted:** LCSC shipping, customs or VAT, ball caster, screws, external antenna, servos, charger.
+
+Order 5 first: v2 has not been tested on real hardware yet.
+
 ## Before you start
 
 - For test 1: a bench supply with an adjustable current limit, and a multimeter.
