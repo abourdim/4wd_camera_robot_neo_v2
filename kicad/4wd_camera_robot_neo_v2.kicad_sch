@@ -8053,6 +8053,7 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "neo_v2:SW_Slide_SPDT" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "SW" (at 0 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "SW_Slide_SPDT" (at 0 -5.08 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Slide switch, changeover. Pin 2 is the common contact" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "SW_Slide_SPDT_0_1" (circle (center -2.032 0) (radius 0.508) (stroke (width 0) (type default)) (fill (type none))) (circle (center 2.032 2.54) (radius 0.508) (stroke (width 0) (type default)) (fill (type none))) (circle (center 2.032 -2.54) (radius 0.508) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -1.524 0.254) (xy 1.651 2.286)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "SW_Slide_SPDT_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 2.54 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -2.54 180) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
 		(symbol "Switch:SW_Push"
 			(pin_numbers
 				(hide yes)
@@ -11879,7 +11880,7 @@
 		)
 		(uuid "b750eb86-524b-51ea-8842-f29b650ae91f")
 	)
-	(text "On / off: button, then the firmware holds it"
+	(text "On / off: button, then the firmware holds it, or SW3"
 		(exclude_from_sim no)
 		(at 674 29.5 0)
 		(effects
@@ -12107,7 +12108,7 @@
 		)
 		(uuid "ea74f3a8-0bf5-460e-bc86-5eb4b23a5d12")
 	)
-	(text "Press = on. XL9535 P07 (PWR_HOLD) keeps it on;\nfirmware lets go, or 3.3 V disappears = off."
+	(text "Press = on. XL9535 P07 (PWR_HOLD) keeps it on;\nfirmware lets go, or 3.3 V disappears = off. SW3 on ON: always on."
 		(exclude_from_sim no)
 		(at 674 91.5 0)
 		(effects
@@ -32635,6 +32636,130 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(reference "#PWR0920")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "neo_v2:SW_Slide_SPDT")
+		(at 756.92 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e1d78af-4716-581e-a705-5df69a83f4e0")
+		(property "Reference" "SW3" (at 750 33.6 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "slide ON / OFF" (at 750 36.2 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "neo_v2:SW_Slide_SHOUHAN_SS12D10_Vertical" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7431054.pdf" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C7431054" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC_status" "ok" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "SS12D10G5, SHOU HAN, slide switch 12.7 x 6.7 mm" (at 756.92 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1"
+			(uuid "3ede8599-cca8-5d9d-a0e8-892132711ebc")
+		)
+		(pin "2"
+			(uuid "ede91e82-957b-5f55-8690-81eb82becd28")
+		)
+		(pin "3"
+			(uuid "b9e6770b-24f1-5cdd-8293-cfd52e3b230e")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 742.95 43.18) (xy 751.84 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26fdbaba-9d79-50d6-91e8-36a160606ff8")
+	)
+	(label "PWR_PULL"
+		(at 742.95 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2358d7a8-e95b-5bfb-be08-1a3e1302e89e")
+	)
+	(no_connect
+		(at 762 40.64)
+		(uuid "cb187b92-fbd7-55ff-8c90-9354fdc4a662")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 762 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b2f5ea29-66b3-5adc-8b14-df171a865e06")
+		(property "Reference" "#PWR0981"
+			(at 762 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 762 50.165 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 762 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 762 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 762 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae1744f4-8637-5ddd-a1dd-ae951efb611a")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0981")
 					(unit 1)
 				)
 			)

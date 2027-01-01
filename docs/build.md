@@ -32,7 +32,7 @@ To zoom in: [the map as PDF](../kicad/outputs/4wd_camera_robot_neo_v2_soldering_
 
 | File | What |
 |---|---|
-| `bom.csv` | all parts with their LCSC numbers. `bom_cms.csv`: only the 164 surface-mount parts. `bom_tht.csv`: the 35 others |
+| `bom.csv` | all parts with their LCSC numbers. `bom_cms.csv`: only the 164 surface-mount parts. `bom_tht.csv`: the 36 others |
 | `positions.csv` | place and direction of each part. Only needed if JLCPCB solders the parts |
 | `designators.csv`, `netlist.ipc` | list of the part names, and the connections for an electrical test |
 
@@ -113,7 +113,7 @@ v1 has no marks for the diodes and the NeoPixels.
 
 | Step | Frames on the board | Parts |
 |---|---|---|
-| **1. Power** | POWER SWITCH, 5V CONVERTER, 2S PACK | F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R7, R10, R11, R16, R19, R25, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2 |
+| **1. Power** | POWER SWITCH, 5V CONVERTER, 2S PACK | F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R7, R10, R11, R16, R19, R25, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2, SW3 |
 | **2. USB and 3.3 V** | USB-C, USB SERIAL, 3.3V | U2, U5, U6, Q10, D1, D34, R1, R2, R24, R58, C7 to C11, J4 |
 | **3. Chips, ESP32-CAM** | MEASURE, PWM, INPUTS, BUMPERS, 5V CAM | U7 to U9, R3 to R5, R17, R26 to R31, R37, R47 to R51, C1, C4, C5, C17 to C24, C55, C57 to C59, C71, C72, J5, SW1, two 1 × 8 sockets for the ESP32-CAM |
 | **4. Lights** | LED DATA | U16, D8 to D31, R13, R14, C32 to C40, C47 to C54, C70 |
@@ -158,10 +158,11 @@ limit 1 A.
 | Do | Expect |
 |---|---|
 | Nothing | E: 7.4 V. D and B: 0 V. No current |
-| Hold POWER | D: 7.4 V. **B: 4.9 to 5.2 V.** The green LED D33 lights. Current below 0.03 A |
+| Slide switch SW3 on `OFF`, hold POWER | D: 7.4 V. **B: 4.9 to 5.2 V.** The green LED D33 lights. Current below 0.03 A |
 | Let go | D33 goes out after about a second |
 | Hold POWER, turn the supply down slowly | D33 goes out near 5 V. Write the value down: it is the last protection of the cells |
-| Supply off, swap its two wires, supply on, press POWER | D and B: 0 V, no current. Then put the wires back |
+| Slide SW3 to `ON`, without touching POWER | as with POWER held: D 7.4 V, B 4.9 to 5.2 V. On `OFF` it goes out again |
+| Supply off, swap its two wires, supply on, press POWER, then SW3 on `ON` | D and B: 0 V, no current. Then SW3 on `OFF`, and put the wires back |
 
 **Do not go on if B is above 5.3 V:** it would destroy the next parts. Check R53 (40.2 kΩ), R54 (7.15 kΩ) and U15.
 
@@ -234,7 +235,7 @@ are tested in step 7, because they never run on USB alone.
 2. Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
    lines at the drivers. `A` and `B` are printed beside the pads.
 3. Double holder: measure its wires with both cells before you solder them, about 8 V. **Take the supply or the pack off J1 and J3.** From now on never together with the cells.
-4. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.
+4. Slide switch SW3 on `OFF`. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.
 5. USB cable in, press POWER for a second. `./launch.sh board levels` shows each cell. Then, wheels in the air: `./launch.sh board motors`, and
    `./launch.sh board servos`.
 6. `./launch.sh robot` puts the robot firmware on the board: [firmware](../firmware/README.md).
@@ -247,7 +248,7 @@ are tested in step 7, because they never run on USB alone.
 |---|---|
 | E: 0 V | polarity of the supply, F1, J3 |
 | D: 0 V while POWER is held | D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8 |
-| D stays on after letting go | Q3, R10, R19 |
+| D stays on after letting go | slide switch SW3 on `ON`? Then Q3, R10, R19 |
 | D is good, B is 0 V | U15, L1, C64, D32, R52, C63 |
 | B is wrong by more than 0.2 V | R53, R54 |
 | D33 stays on far below 5 V | D32 (band) |

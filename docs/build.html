@@ -65,7 +65,7 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 <tbody>
 <tr>
 <td><code>bom.csv</code></td>
-<td>all parts with their LCSC numbers. <code>bom_cms.csv</code>: only the 164 surface-mount parts. <code>bom_tht.csv</code>: the 35 others</td>
+<td>all parts with their LCSC numbers. <code>bom_cms.csv</code>: only the 164 surface-mount parts. <code>bom_tht.csv</code>: the 36 others</td>
 </tr>
 <tr>
 <td><code>positions.csv</code></td>
@@ -271,7 +271,7 @@ corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 <tr>
 <td><strong>1. Power</strong></td>
 <td>POWER SWITCH, 5V CONVERTER, 2S PACK</td>
-<td>F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R7, R10, R11, R16, R19, R25, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2</td>
+<td>F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R7, R10, R11, R16, R19, R25, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2, SW3</td>
 </tr>
 <tr>
 <td><strong>2. USB and 3.3 V</strong></td>
@@ -425,7 +425,7 @@ limit 1 A.</p>
 <td>E: 7.4 V. D and B: 0 V. No current</td>
 </tr>
 <tr>
-<td>Hold POWER</td>
+<td>Slide switch SW3 on <code>OFF</code>, hold POWER</td>
 <td>D: 7.4 V. <strong>B: 4.9 to 5.2 V.</strong> The green LED D33 lights. Current below 0.03 A</td>
 </tr>
 <tr>
@@ -437,8 +437,12 @@ limit 1 A.</p>
 <td>D33 goes out near 5 V. Write the value down: it is the last protection of the cells</td>
 </tr>
 <tr>
-<td>Supply off, swap its two wires, supply on, press POWER</td>
-<td>D and B: 0 V, no current. Then put the wires back</td>
+<td>Slide SW3 to <code>ON</code>, without touching POWER</td>
+<td>as with POWER held: D 7.4 V, B 4.9 to 5.2 V. On <code>OFF</code> it goes out again</td>
+</tr>
+<tr>
+<td>Supply off, swap its two wires, supply on, press POWER, then SW3 on <code>ON</code></td>
+<td>D and B: 0 V, no current. Then SW3 on <code>OFF</code>, and put the wires back</td>
 </tr>
 </tbody>
 </table>
@@ -548,7 +552,7 @@ are tested in step 7, because they never run on USB alone.</p>
 <li>Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
    lines at the drivers. <code>A</code> and <code>B</code> are printed beside the pads.</li>
 <li>Double holder: measure its wires with both cells before you solder them, about 8 V. <strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
-<li>Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
+<li>Slide switch SW3 on <code>OFF</code>. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
 <li>USB cable in, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
    <code>./launch.sh board servos</code>.</li>
 <li><code>./launch.sh robot</code> puts the robot firmware on the board: <a href="../firmware/README.html">firmware</a>.</li>
@@ -573,7 +577,7 @@ are tested in step 7, because they never run on USB alone.</p>
 </tr>
 <tr>
 <td>D stays on after letting go</td>
-<td>Q3, R10, R19</td>
+<td>slide switch SW3 on <code>ON</code>? Then Q3, R10, R19</td>
 </tr>
 <tr>
 <td>D is good, B is 0 V</td>

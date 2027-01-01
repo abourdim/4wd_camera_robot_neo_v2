@@ -78,7 +78,7 @@ Schematic: [power](png/neo_v2_schematic_1_power.png) · [other changes](png/neo_
 | Fuse | F1, 5 A fast, SMD, soldered on the board (Littelfuse 0451005.MRL) | against a short circuit. A new fuse must be soldered |
 | Reverse block | Q2 + Q8 (AO3401A), Q9, R56, R57 | cells upside down: nothing happens, even with USB plugged in and POWER pressed |
 | Switch | Q1 + Q7 (AO3401A), R16, C56 | on / off with a soft start of about 10 ms |
-| On / off logic | SW2, D3, D4, Q3, R10, R11, R19 | press = on; the firmware holds `PWR_HOLD`; letting go = off |
+| On / off logic | SW2, SW3, D3, D4, Q3, R10, R11, R19 | press POWER (SW2) = on; the firmware holds `PWR_HOLD`; letting go = off. Or the [slide switch](#button-and-slide-switch) SW3: ON = always on |
 | Battery rail `VSYS` | C68, C69 (220 µF 16 V) | 4 motor drivers and the 5 V converter |
 | Reserve on the rear ears, **not fitted** | left C13 (4700 µF) or C16 (10000 µF), right C14 (4700 µF) or C15 (10000 µF) | places for large capacitors on `VSYS`, [see below](#large-capacitors-on-the-rear-ears) |
 
@@ -249,13 +249,13 @@ To scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis
 - If the IMU shakes in its socket, solder it without the socket: firmer, and 8.5 mm lower.
 - **Ball caster: keep its two 6.5 mm standoffs.** The pins of J23 and J24 end above its plate. Screwed straight onto the board, a metal
   plate would short them.
-- Rear edge at y = 157.4. USB-C and the POWER button stand between the rear bumper arms, which end 12 mm further back, as on v1.
+- Rear edge at y = 157.4. USB-C, the POWER button and, at its right, the slide switch SW3 stand between the rear bumper arms, which end 12 mm further back, as on v1.
 - 3D view: the ESP32-CAM model already contains its socket. The v1 board file lifts it 8.5 mm more, so v1 shows it too
   high (display only). The v2 board uses 0.
 
 ### The finished board
 
-`kicad/4wd_camera_robot_neo_v2.kicad_pcb`: two copper layers, 200 parts and 4 empty capacitor places, all connections made, 0 messages in the KiCad check.
+`kicad/4wd_camera_robot_neo_v2.kicad_pcb`: two copper layers, 201 parts and 4 empty capacitor places, all connections made, 0 messages in the KiCad check.
 
 ![The main board from the top](png/neo_v2_main_board_top.png)
 
@@ -271,7 +271,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 
 | Name on the board | What it does | Parts |
 |---|---|---|
-| **POWER SWITCH** | fuse, protection against cells the wrong way round, on / off by the POWER button | F1, Q1 to Q3, Q7 to Q9, D3, D4, R7, R10, R11, R16, R19, R25, R56, R57, C56 |
+| **POWER SWITCH** | fuse, protection against cells the wrong way round, on / off by the POWER button or the slide switch | F1, Q1 to Q3, Q7 to Q9, D3, D4, R7, R10, R11, R16, R19, R25, R56, R57, C56 |
 | **5V CONVERTER** | makes 5 V from the cells, up to 5 A. Green LED D33 = 5 V is there | U15, L1, C60 to C67, R52 to R55, D32, D33 |
 | **3.3V** | makes 3.3 V from the 5 V, for chips and sensors | U6, C8 to C11 |
 | **5V CAM** | two capacitors right behind the 5 V pin of the ESP32-CAM | C1, C5 |
@@ -285,13 +285,13 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 | **MEASURE** | measures each cell, 5 V, VSYS, the knobs and the light. Capacitors left, resistors right, mostly one row for one input | U7, C4, C18, C24, C55, C57 to C59, C71, C72, R17, R26, R47, R49 to R51 |
 | **LED DATA** | makes the data signal of the NeoPixels strong enough | U16, C70, R13, R14 |
 | **BUZZER** | sound | BZ1, R6 |
-| **USB-C** | the USB-C socket, its protection, and the way of its 5 V | J4, U2, D1, R1, R2, Q10, D34, R58 |
+| **USB-C** | the USB-C socket and its protection | J4, U2, D1, R1, R2 |
 | **USB SERIAL** | USB to the serial port of the ESP32-CAM | U5, C7, R24 |
 | **KNOB 1, KNOB 2** | two potentiometers and their resistors | RV1, RV2, R59, R60 |
 | **USER 1, USER 2** | two push buttons, free for your use | SW4, SW5 |
 | **2S PACK** | connectors for a 2S pack, instead of the cells in the holders | J1, J3 |
 
-Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light sensor R46, the large capacitors C12 (5 V), C68 and C69 (`VSYS`), the empty places C13 to C16 on the rear ears, C38
+Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the slide switch SW3, D34, R58 and Q10 (5 V from USB, in front of the battery connectors), the light sensor R46, the large capacitors C12 (5 V), C68 and C69 (`VSYS`), the empty places C13 to C16 on the rear ears, C38
 (5 V for the LEDs), JP1, and R48 at the right edge. Each round corner has 6 NeoPixels, one of them below, and 4 capacitors between them.
 
 ![Copper of the main board, both sides](png/neo_v2_main_board_copper.png)
@@ -328,14 +328,14 @@ Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light 
   letters are on the board.
 - J5: pin 8 is at the rear, GND in front.
 
-**What moved on 1 January 2027**, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit has the same 200 parts and the same connections. New are four empty places for [large capacitors](#large-capacitors-on-the-rear-ears) on the rear ears, and the order of the NeoPixels in their chain: 41 cm of data track instead of 56 cm.
+**What moved on 1 January 2027**, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit kept its parts and connections, except for one new part, the slide switch SW3. New are also four empty places for [large capacitors](#large-capacitors-on-the-rear-ears) on the rear ears, and the order of the NeoPixels in their chain: 41 cm of data track instead of 56 cm.
 
 | | Parts |
 |---|---|
-| Stayed at their place (71) | ESP32-CAM, both battery holders, all NeoPixels with their capacitors, servos, bumpers, IMU, all sockets for modules (J12, J19 to J27), motor pads at the motors, USB-C, J1, J3, POWER and USER buttons, buzzer, R48. The outline too |
-| Moved a little | knobs: 0.85 mm forward, still centred. Light sensor: 1 mm to the left. BOOT: 3 mm back |
-| Moved into their frames (the other parts) | U6 with its capacitors to its own frame between INPUTS and BUMPERS. Q10, D34 and R58 from the rear left driver to the USB-C socket. J5 from behind the I²C chips to the side of its chip U8. All small parts of the drivers, of the power switch and of the measuring |
-| New | the two holes for an [external antenna](#external-antenna), H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a [double holder](#the-double-holder), BT3, for which three signal tracks under the cells were moved a little (`M_RL_IA`, `BUMP_RL`, `PWR_BTN`) |
+| Stayed at their place (70) | ESP32-CAM, both battery holders, all NeoPixels with their capacitors, servos, bumpers, IMU, all sockets for modules (J12, J19 to J27), motor pads at the motors, USB-C, J1, J3, USER buttons, buzzer, R48. The outline too |
+| Moved a little | POWER button: 6.9 mm to the left, for the slide switch. Knobs: 0.85 mm forward, still centred. Light sensor: 1 mm to the left. BOOT: 3 mm back |
+| Moved into their frames (the other parts) | U6 with its capacitors to its own frame between INPUTS and BUMPERS. Q10, D34 and R58 from the rear left driver to the free place in front of the battery connectors J3 and J1. J5 from behind the I²C chips to the side of its chip U8. All small parts of the drivers, of the power switch and of the measuring |
+| New | the [slide switch](#button-and-slide-switch) SW3, at the right of POWER. The two holes for an [external antenna](#external-antenna), H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a [double holder](#the-double-holder), BT3, for which three signal tracks under the cells were moved a little (`M_RL_IA`, `BUMP_RL`, `PWR_BTN`) |
 
 **Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put your battery holder
 on it. Single holder: its two pins must fall on the two slots. Double holder: its two screw holes must lie over the two M3 slots. Put your antenna connector on it too, if you use one. Then: [order the board](build.md#order-the-board).
@@ -397,16 +397,34 @@ on it. Single holder: its two pins must fall on the two slots. Double holder: it
 | C69, 220 µF | 110.8 to 117.9 | 132.4 to 143.7 | 7.7 |
 | SW4, USER1 | 147.4 to 154.1 | 132.4 to 143.6 | 5 |
 | SW5, USER2 | 154.6 to 161.3 | 132.4 to 143.6 | 5 |
-| SW2, POWER button | 147.3 to 163.3 | 144.3 to 156.8 | 7.3 |
+| SW2, POWER button | 140.5 to 156.5 | 144.8 to 157.2 | 7.3 |
+| SW3, slide switch | 157.1 to 163.8 | 144.8 to 157.5 | 11.3 |
 | R59, knob 1 | 128.7 to 132.3 | 145.6 to 147.4 | 0.6 |
 | R60, knob 2 | 132.5 to 136.2 | 145.6 to 147.4 | 0.6 |
 | J4, USB-C | 126.4 to 138.4 | 147.6 to 158.4 | 3.2 |
 | U2, D1, R1, R2 | 116.2 to 124.7 | 147.7 to 156.3 | 1.6 |
-| Q10, D34, R58 | 139.4 to 145.2 | 148.8 to 156.7 | 1.6 |
+| Q10, D34, R58 | 105.8 to 117.3 | 145.4 to 149.7 | 1.6 |
 | J3, screw terminal | 101.4 to 108.0 | 149.7 to 156.9 | 8 |
 | J1, JST-PH for a 2S pack | 108.3 to 115.1 | 149.8 to 158.4 | 6 |
 
 </details>
+
+### Button and slide switch
+
+As on v1, there are two ways to switch the robot on, side by side at the rear edge:
+
+| | POWER button (SW2) | Slide switch (SW3) |
+|---|---|---|
+| On | press: the firmware then holds the power | slide to `ON`, towards the rear edge |
+| Off | the firmware lets go | slide to `OFF`, and the firmware must have let go too |
+| Empty cells | the robot switches itself off | **the robot cannot switch itself off** |
+
+- **Normal use: leave the slide switch on `OFF`** and use the button. Only then the low-battery protection of the firmware can switch the robot off.
+- `ON` is for tests, and for a robot without firmware. Do not leave it on `ON`: the cells would be emptied too far.
+- The switch carries no motor current. It only connects `PWR_PULL` to ground, as the transistor Q3 does. The firmware does not see it as a pressed button.
+- The reverse block works in both cases: with the cells the wrong way round, nothing switches on.
+- Part: SS12D10G5 of SHOU HAN, [C7431054](https://www.lcsc.com/product-detail/C7431054.html), 12.7 × 6.7 mm, lever 5 mm, 3 pins at 4.8 mm. The middle pin is the common one; the pin at the side of `OFF` is not connected.
+- Not needed? Leave its place empty: the button works without it.
 
 ### The double holder
 
@@ -494,6 +512,7 @@ the schematics and the LCSC orders. New or changed parts for one robot:
 | 22 µF 25 V, 0805 | C45783 | 5 | 20 |
 | Potentiometer 10k, 15 mm shaft, RK09K1130A6S | C209770 | 2 | 10 |
 | JST-PH connector S2B-PH-K-S | C173752 | 1 | 200 |
+| Slide switch SS12D10G5 | C7431054 | 1 | none, to order |
 | 3.3k for the knobs | C2930266 | 2 | 1000 |
 | 40.2k / 7.15k / 51k, 1 % | C325815 / C325868 / C325782 | 1 each | 100 each |
 | 1 × 4 socket | C2718488 | 3, or 4 with J24 | 1000 |
@@ -512,7 +531,7 @@ The orders cover **4 robots**: NeoPixels (100, shared with v1) and 22 µF capaci
 **More NeoPixels:** LCSC has only 20 of C2843785 left (1 January 2027). [C22461793](https://www.lcsc.com/product-detail/C22461793.html), XL-5050RGBC-2812B-**S**, is from the same maker
 and has the same size, the same pins and the same cut corner in its datasheet. It is a little less bright: use one type per robot.
 
-**To buy:** the PCBs, the fuses, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
+**To buy:** the PCBs, the fuses, the slide switches, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
 [missing parts](../missing_parts_to_order_31122026.html).
 
 **The fuse F1** is the small 0451005.MRL, 6.1 × 2.7 mm, soldered **directly on the two large pads**, in the middle. It has no direction. To change
@@ -558,7 +577,7 @@ Done with **KiCad 9.0.8**, with the board rules of v1. The project was also open
 | Missing connections | 0 | 0 | 0 | 0 |
 | Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 1 January 2027, 19:42, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 1 January 2027, 20:23, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -619,6 +638,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 - The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.
 - Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
+- Slide switch SW3 on `OFF` when you do not use the robot: on `ON` nothing protects the cells against being emptied.
 - Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.
 
 ## 13. Files
