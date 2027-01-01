@@ -1,0 +1,233 @@
+(footprint "LED_5050_HandSolder_Mark"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "NeoPixel 5050 for hand soldering. Thick bar = GND pad = cut corner of the LED")
+	(tags "LED RGB NeoPixel")
+	(property "Reference" "REF**"
+		(at 0 -3.5 180)
+		(layer "F.SilkS")
+		(uuid "91480712-c512-4091-a9ae-dc6d82bfec75")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "led_tx1812db_5050"
+		(at 0 4 180)
+		(layer "F.Fab")
+		(uuid "410edbed-6bc1-4f99-a938-e47861f91951")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "47ca8995-258d-4d82-b799-43fc7da82a9e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "33e49ade-f4a8-4f4d-ae37-7c5c7fc28545")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.49 -2.75)
+		(end 1.39 -2.75)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ac79fb9f-b445-4fa1-af67-d3e8f1746a72")
+	)
+	(fp_line
+		(start -1.49 2.75)
+		(end 1.39 2.75)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "898c0691-21ee-49c4-b961-a9c6c493e635")
+	)
+	(fp_line
+		(start 1.65 2.92)
+		(end 3.55 2.92)
+		(stroke
+			(width 0.3)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "20b70050-4169-4c7e-86a5-fcf893660eee")
+	)
+	(fp_line
+		(start -3.45 -2.75)
+		(end -3.45 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "44536d99-9730-496f-8186-966eced11aae")
+	)
+	(fp_line
+		(start -3.45 2.75)
+		(end 3.45 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f7ed1b03-924b-4de0-b968-ad778acf09c6")
+	)
+	(fp_line
+		(start 3.45 -2.75)
+		(end -3.45 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "667b4f1b-5020-421b-b80d-0baa842a9a80")
+	)
+	(fp_line
+		(start 3.45 2.75)
+		(end 3.45 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "adfdebbb-608d-462f-97ec-c7205cd25a92")
+	)
+	(fp_line
+		(start -2.5 -2.5)
+		(end -2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "206e68f5-59fc-468e-95b3-87b06a272547")
+	)
+	(fp_line
+		(start -2.5 2.5)
+		(end 2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0e85c494-2e4f-43a8-82ca-bea49d1d9fc0")
+	)
+	(fp_line
+		(start 2.5 -2.5)
+		(end -2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "480adf54-cd4e-47c4-84fb-5300a8afc3f2")
+	)
+	(fp_line
+		(start 2.5 1.5)
+		(end 1.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "934e017f-5c92-4eb7-9445-a20271003d48")
+	)
+	(fp_line
+		(start 2.5 2.5)
+		(end 2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7ee7080e-b2d3-4699-800e-7a69e4abcdad")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "079b90f2-87ec-47fc-836c-baf607e4ca0d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.0635 -3.6195 180)
+		(layer "F.Fab")
+		(uuid "a1714dfc-ebe1-432d-bcab-5460bc3c2f84")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.7 -1.8)
+		(size 2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "73f0e81a-27cd-4522-a271-3683097c02fc")
+	)
+	(pad "2" smd rect
+		(at -2.7 1.8)
+		(size 2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5a486316-95f6-4820-8c1b-5f4cb8256ba7")
+	)
+	(pad "3" smd rect
+		(at 2.6 1.8)
+		(size 2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "55f11bf7-ee58-420a-8642-916bf17e743b")
+	)
+	(pad "4" smd rect
+		(at 2.6 -1.8)
+		(size 2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "27e46f5d-96ea-4370-acae-d79799ee4e3a")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/LED_SMD.3dshapes/LED_SK6812_PLCC4_5.0x5.0mm_P3.2mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

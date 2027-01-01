@@ -20,6 +20,8 @@ pass their simulations. The first complete build is the one you start with `./la
 ./launch.sh tests        # check the board part by part
 ```
 
+New board? The soldering order and the first tests are in [build](../docs/build.md).
+
 `./launch.sh` alone shows the menu. The page is also at `http://neo-robot-v2.local`. Without your Wi-Fi, the robot opens its own
 network, `neo-robot-v2 fallback`. ESPHome is the same as for v1: nothing to install again.
 

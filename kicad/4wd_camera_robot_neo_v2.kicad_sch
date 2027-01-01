@@ -10630,7 +10630,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:SW_ROCPU_DS037-01C_THT_Horizontal"
+		(property "Footprint" "neo_v2:SW_ROCPU_DS037-01C_THT_Horizontal_Edge"
 			(at 541.02 218.44 0)
 			(effects
 				(font
@@ -11804,7 +11804,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 969.01 350.52 0)
 			(effects
 				(font
@@ -12135,7 +12135,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 828.04 350.52 0)
 			(effects
 				(font
@@ -12291,7 +12291,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 867.41 471.17 0)
 			(effects
 				(font
@@ -13423,7 +13423,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 787.4 471.17 0)
 			(effects
 				(font
@@ -13491,7 +13491,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 1009.65 383.54 0)
 			(effects
 				(font
@@ -14067,7 +14067,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 828.04 383.54 0)
 			(effects
 				(font
@@ -14135,7 +14135,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:USB_C_Receptacle_HRO_TYPE-C-31-M-12_HandSolder"
+		(property "Footprint" "neo_v2:USB_C_Receptacle_HRO_TYPE-C-31-M-12_HandSolder_Edge"
 			(at 238.76 50.8 0)
 			(effects
 				(font
@@ -14273,7 +14273,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:SW_ROCPU_DS037-01C_THT_Horizontal"
+		(property "Footprint" "neo_v2:SW_ROCPU_DS037-01C_THT_Horizontal_Edge"
 			(at 655.32 218.44 0)
 			(effects
 				(font
@@ -14339,7 +14339,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 867.41 350.52 0)
 			(effects
 				(font
@@ -15565,7 +15565,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 828.04 504.19 0)
 			(effects
 				(font
@@ -16489,7 +16489,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 929.64 350.52 0)
 			(effects
 				(font
@@ -17520,7 +17520,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 930.91 505.46 0)
 			(effects
 				(font
@@ -17676,7 +17676,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:SW_ROCPU_DS037-01C_THT_Horizontal"
+		(property "Footprint" "neo_v2:SW_ROCPU_DS037-01C_THT_Horizontal_Edge"
 			(at 596.9 218.44 0)
 			(effects
 				(font
@@ -18115,7 +18115,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 787.4 383.54 0)
 			(effects
 				(font
@@ -18355,7 +18355,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:D_SOD-123_HandSolder"
+		(property "Footprint" "neo_v2:D_SOD-123_HandSolder_Mark"
 			(at 321.31 35.56 0)
 			(effects
 				(font
@@ -18735,7 +18735,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 787.4 350.52 0)
 			(effects
 				(font
@@ -19819,7 +19819,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 1009.65 350.52 0)
 			(effects
 				(font
@@ -20103,7 +20103,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 929.64 383.54 0)
 			(effects
 				(font
@@ -21174,7 +21174,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 930.91 472.44 0)
 			(effects
 				(font
@@ -22123,7 +22123,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 1010.92 472.44 0)
 			(effects
 				(font
@@ -22809,7 +22809,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 1010.92 505.46 0)
 			(effects
 				(font
@@ -22877,7 +22877,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 867.41 383.54 0)
 			(effects
 				(font
@@ -23313,7 +23313,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 971.55 505.46 0)
 			(effects
 				(font
@@ -23425,7 +23425,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 828.04 471.17 0)
 			(effects
 				(font
@@ -24970,7 +24970,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 867.41 504.19 0)
 			(effects
 				(font
@@ -25038,7 +25038,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 969.01 383.54 0)
 			(effects
 				(font
@@ -26382,7 +26382,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 787.4 504.19 0)
 			(effects
 				(font
@@ -26735,7 +26735,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:led_tx1812cxa_5050_hand_soldering"
+		(property "Footprint" "neo_v2:LED_5050_HandSolder_Mark"
 			(at 971.55 472.44 0)
 			(effects
 				(font
@@ -26803,7 +26803,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:SW_ROCPU_DS037-01C_THT_Horizontal"
+		(property "Footprint" "neo_v2:SW_ROCPU_DS037-01C_THT_Horizontal_Edge"
 			(at 711.2 218.44 0)
 			(effects
 				(font
@@ -27955,13 +27955,13 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "4wd_camera_robot:BatteryHolder_18650_1x_THT"
+		(property "Footprint" "neo_v2:BatteryHolder_18650_MYOUNG_BH-18650-A1AJ006"
 			(at 467.36 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5290175.pdf"
 			(at 467.36 55.88 0)
 			(effects
 				(font
@@ -27985,7 +27985,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "BH-18650-A1AJ006 single holder, in stock (measure its pins before the PCB)"
+		(property "MPN" "BH-18650-A1AJ006, single holder, MYOUNG, in stock (40)"
 			(at 467.36 55.88 0)
 			(effects
 				(font
@@ -28021,13 +28021,13 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "4wd_camera_robot:BatteryHolder_18650_1x_THT"
+		(property "Footprint" "neo_v2:BatteryHolder_18650_MYOUNG_BH-18650-A1AJ006"
 			(at 467.36 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5290175.pdf"
 			(at 467.36 76.2 0)
 			(effects
 				(font
@@ -28051,7 +28051,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "BH-18650-A1AJ006 single holder, in stock (measure its pins before the PCB)"
+		(property "MPN" "BH-18650-A1AJ006, single holder, MYOUNG, in stock (40)"
 			(at 467.36 76.2 0)
 			(effects
 				(font
@@ -28087,7 +28087,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "neo_v2:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal_Edge"
 			(at 508 66.04 0)
 			(effects
 				(font
@@ -28942,7 +28942,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:D_SOD-123_HandSolder"
+		(property "Footprint" "neo_v2:D_SOD-123_HandSolder_Mark"
 			(at 692.15 48.26 0)
 			(effects
 				(font
@@ -29006,7 +29006,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:D_SOD-123_HandSolder"
+		(property "Footprint" "neo_v2:D_SOD-123_HandSolder_Mark"
 			(at 715.01 48.26 0)
 			(effects
 				(font
@@ -31605,7 +31605,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:D_SOD-123_HandSolder"
+		(property "Footprint" "neo_v2:D_SOD-123_HandSolder_Mark"
 			(at 523.24 130.81 0)
 			(effects
 				(font
@@ -32007,7 +32007,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm"
+		(property "Footprint" "neo_v2:L_Bourns_SRP7028A_7.3x6.6mm"
 			(at 612.14 132.08 0)
 			(effects
 				(font
@@ -34289,7 +34289,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "4wd_camera_robot:D_SOD-123_HandSolder"
+		(property "Footprint" "neo_v2:D_SOD-123_HandSolder_Mark"
 			(at 328.93 66.04 0)
 			(effects
 				(font
@@ -37353,7 +37353,7 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(page "4")))))
-	(text "circuit of the two-eye riser\nboard 39.4 x 58.4 mm, 1.5 g"
+	(text "circuit of the two-eye riser\nboard 39.4 x 58.4 mm, 1.6 g"
 		(exclude_from_sim no)
 		(at 534.5 351.0 0)
 		(effects
@@ -37391,7 +37391,7 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(page "5")))))
-	(text "circuit of the one-OLED riser\nboard 29.2 x 58.4 mm, 1.1 g"
+	(text "circuit of the one-OLED riser\nboard 29.2 x 58.4 mm, 1.2 g"
 		(exclude_from_sim no)
 		(at 606.5 351.0 0)
 		(effects
@@ -37429,7 +37429,7 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(page "6")))))
-	(text "2 OLEDs, no tower\nboard 39.4 x 12.5 mm, 0.7 g"
+	(text "2 OLEDs, no tower\nboard 39.4 x 16.0 mm, 0.8 g"
 		(exclude_from_sim no)
 		(at 678.5 351.0 0)
 		(effects
@@ -37460,7 +37460,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify right)))
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
+		(property "Footprint" "neo_v2:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal_Edge"
 			(at 508 55.88 0)
 			(effects
 				(font
@@ -37661,7 +37661,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+		(property "Footprint" "neo_v2:Potentiometer_Alps_RK09K_Single_Vertical"
 			(at 156.21 577.85 0)
 			(effects
 				(font
@@ -38060,7 +38060,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+		(property "Footprint" "neo_v2:Potentiometer_Alps_RK09K_Single_Vertical"
 			(at 217.17 577.85 0)
 			(effects
 				(font

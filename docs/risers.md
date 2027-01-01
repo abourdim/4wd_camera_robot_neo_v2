@@ -65,7 +65,7 @@ Each riser is also a project of its own, with the same files. Use it to order th
 | 57.7 to 66.3 mm | camera head, lens at 62 mm |
 | 67.2 mm | top edge: the ribbon folds over it. Normal risers have two ears up to 68.6 mm that keep it in place |
 
-"Eyes only" ends at 21.3 mm; its two OLEDs reach 44.2 mm like the others.
+"Eyes only" ends at 24.8 mm; its two OLEDs reach 44.2 mm like the others.
 
 ## 4. The normal risers
 
@@ -109,7 +109,7 @@ the distance sensor. What changes is the board:
 | | Normal | Light |
 |---|---|---|
 | Thickness | 1.6 mm | **0.8 mm**, to choose in the order form (the usual default is 1.6 mm) |
-| Size, two eyes | 57.2 × 59.8 mm | 39.4 × 58.4 mm; eyes only 39.4 × 12.5 mm |
+| Size, two eyes | 57.2 × 59.8 mm | 39.4 × 58.4 mm; eyes only 39.4 × 16.0 mm |
 | Size, one OLED | 40.0 × 59.8 mm | 29.2 × 58.4 mm |
 | Shape | full plate | a frame, with a window behind the OLEDs; "eyes only" is a plain bar |
 | Copper | ground plane on both sides | tracks only: 0.4 mm for 3.3 V and GND, 0.2 mm for the signals |
@@ -124,7 +124,7 @@ the distance sensor. What changes is the board:
 
 - No tower: the camera stays on the ESP32-CAM with its own short ribbon, as on v1. The distance sensor goes on the nose, in J23
   (VL53L0X) or J24 (HC-SR04P).
-- It has the lightest board (0.7 g, about 11 g with its two OLEDs). With the camera and the sensor, which then sit
+- It has the lightest board (0.8 g, about 11 g with its two OLEDs). With the camera and the sensor, which then sit
   elsewhere, the robot is only about 1 g lighter than with "Two eyes, light". The real gain: no long ribbon, and nothing high
   that can shake.
 
@@ -134,7 +134,7 @@ The camera stands on top of a thin frame, so it can swing. First vibration, **ca
 
 | | 0.8 mm | 0.8 mm, OLED taped to the frame | 1.0 mm | Normal riser, 1.6 mm |
 |---|---|---|---|---|
-| Two eyes | 49 Hz | 67 Hz | 59 Hz | 83 Hz |
+| Two eyes | 52 Hz | 67 Hz | 61 Hz | 83 Hz |
 | One OLED | 43 Hz | 59 Hz | 54 Hz | 89 Hz |
 
 If the camera picture shakes:
@@ -151,7 +151,7 @@ comparing the boards, not for exact values.
 
 | Idea | Why not |
 |---|---|
-| 0.6 mm board | saves only 0.3 g more, and falls to 31 to 35 Hz |
+| 0.6 mm board | saves only 0.3 g more, and falls to 31 to 38 Hz |
 | The normal shape in 0.8 mm | 5.5 g and 3.6 g: more than three times the weight of the frames |
 | The chip on the tower, or beside the slot | no room for the tracks |
 
@@ -171,9 +171,9 @@ In grams:
 |---|---|---|---|---|---|---|---|
 | Two eyes | 9.3 | 9.0 | 1.3 | 1.3 | 1.3 | **22** | 22 |
 | One OLED | 6.1 | 4.5 | 1.3 | 1.3 | 1.1 | **14** | 14 |
-| Two eyes, light | 1.5 | 9.0 | 1.3 | 1.3 | 1.0 | **14** | 14 |
-| One OLED, light | 1.1 | 4.5 | 1.3 | 1.3 | 0.8 | **9** | 9 |
-| Eyes only, light | 0.7 | 9.0 | – | – | 0.9 | **11** | 13 |
+| Two eyes, light | 1.6 | 9.0 | 1.3 | 1.3 | 1.0 | **14** | 14 |
+| One OLED, light | 1.2 | 4.5 | 1.3 | 1.3 | 0.8 | **9** | 9 |
+| Eyes only, light | 0.8 | 9.0 | – | – | 0.9 | **11** | 13 |
 | One OLED in J25 | – | 4.5 | – | – | 0.3 | **5** | 7 |
 
 - **Boards:** calculated from the KiCad files. Board area × thickness × 1.85 g/cm³, plus the copper (35 µm) and the solder mask.

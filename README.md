@@ -4,18 +4,21 @@ Second version of the NEO robot: **two 18650 cells in series**, charged outside 
 lights and the servos, and the eyes on a **plug-in riser**. Started on 31 December 2026 from
 [4wd_camera_robot_neo](https://github.com/abourdim/4wd_camera_robot_neo) (v1). v1 is not changed, and v2 does not need its folder.
 
-![Layout plan of the main board](docs/png/neo_v2_board_layout.png)
+![The main board in 3D, seen from the rear left](docs/png/neo_v2_main_board_3d.png)
+
+More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/neo_v2_main_board_bottom.png) ·
+[copper](docs/png/neo_v2_main_board_copper.png) · [soldering map](docs/png/neo_v2_soldering_map.png) · [layout plan](docs/png/neo_v2_board_layout.png)
 
 ## Status
 
-31 December 2026:
+1 January 2027:
 
 | Step | State |
 |---|---|
 | Chassis | [`chassis.svg`](chassis.svg), 134.9 × 167.8 mm |
-| Layout of the main board on this chassis | done, **to validate** |
-| Main board, schematic | drawn, KiCad checks clean, **to validate** |
-| Main board, PCB | the file contains the chassis. Parts and tracks: after the OK and the [measures of a battery holder](docs/design.md#11-to-measure-to-buy-to-test) |
+| Layout of the main board on this chassis | done |
+| Main board, schematic | drawn, KiCad checks clean |
+| Main board, PCB | all 200 parts placed and connected, KiCad checks clean, **to validate**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
 | Five risers for the eyes | schematic and board done, **to validate**: [risers](docs/risers.md) |
 | Order files | after validation |
 | Firmware | made: [firmware](firmware/README.md). Compiles, passes its simulation. **Do not flash the v1 firmware on v2** |
@@ -46,7 +49,8 @@ Open **`kicad/4wd_camera_robot_neo_v2.kicad_pro`**.
 - **Schematic editor:** page 1 is the main board, pages 2 to 6 are the five risers (hierarchy on the left).
 - **Riser boards:** in the main KiCad window, open the folder `risers` in the tree on the left, then double-click a `.kicad_pcb`. KiCad
   has one board per project, so each riser is also a small project of its own.
-- **PCB editor of the main project:** the chassis with its holes, no parts yet.
+- **PCB editor of the main project:** the finished board. Alt+3 shows it in 3D.
+- **Before ordering:** print [`4wd_camera_robot_neo_v2_real_size.pdf`](kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) at 100 % and put a battery holder on it.
 
 ## Folders
 
@@ -57,12 +61,12 @@ Open **`kicad/4wd_camera_robot_neo_v2.kicad_pro`**.
 | `kicad/` | the main project: `4wd_camera_robot_neo_v2.kicad_pro / .kicad_sch / .kicad_pcb` |
 | `kicad/risers/` | the five risers: `eyes_riser`, `one_oled_riser`, `eyes_riser_light`, `one_oled_riser_light`, `eyes_only_light` |
 | `kicad/kicad_parts/` | symbols, footprints and 3D models: the v1 library, unchanged, and the new parts of v2 |
-| `kicad/outputs/` | schematic PDFs, parts list with order numbers, KiCad check reports |
+| `kicad/outputs/` | schematic PDFs, board in real size and soldering map (PDF), parts list with order numbers, KiCad check reports |
 | `kicad/scripts/` | `md2html.py`, makes the HTML pages |
 | `firmware/` | the [firmware](firmware/README.md) and its `launch.sh`: robot, board tests |
-| `docs/` | [design](docs/design.md) (power, connections, layout, parts, safety) and [risers](docs/risers.md) (which one, dimensions, weights, soldering) |
+| `docs/` | [design](docs/design.md) (power, connections, layout, parts, safety), [build](docs/build.md) (soldering order, tests) and [risers](docs/risers.md) (which one, dimensions, weights, soldering) |
 
-Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/md2html.py README.md docs/design.md docs/risers.md firmware/README.md`.
+Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/md2html.py README.md docs/design.md docs/build.md docs/risers.md firmware/README.md`.
 
 ## Safety
 

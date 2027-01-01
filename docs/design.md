@@ -3,7 +3,7 @@
 Two 18650 cells in series (6.0 to 8.4 V, "2S"), charged **outside** the robot, 6 V motors, a real 5 V supply for the lights and
 the servos, and the eyes on a plug-in riser. v2 is a project of its own, made from [board v1](https://github.com/abourdim/4wd_camera_robot_neo), which is not changed.
 
-![Layout plan of the main board](png/neo_v2_board_layout.png)
+![The main board in 3D, seen from the rear left](png/neo_v2_main_board_3d.png)
 
 What is done and what is left: [README](../README.md#status). The study that led here:
 [two-cell battery study](https://github.com/abourdim/4wd_camera_robot_neo/blob/master/docs/design/battery_2cell_study.md) (7 December 2026, in the v1 repository).
@@ -33,9 +33,9 @@ What is done and what is left: [README](../README.md#status). The study that led
 | Main board | `kicad/`, project `4wd_camera_robot_neo_v2` | chassis, power, drivers, sensors, sockets for a riser |
 | Two-eye riser | `kicad/risers/eyes_riser/` | 2 OLEDs, their I²C switch, camera, VL53L0X as an option |
 | One-OLED riser | `kicad/risers/one_oled_riser/` | 1 OLED, VL53L0X, camera; no chip |
-| Two-eye riser, light | `kicad/risers/eyes_riser_light/` | the same on a frame: board 1.5 g instead of 9.3 g |
-| One-OLED riser, light | `kicad/risers/one_oled_riser_light/` | the same on a frame: board 1.1 g instead of 6.1 g |
-| Eyes only, light | `kicad/risers/eyes_only_light/` | 2 OLEDs and their switch, board 0.7 g. Camera on the ESP32-CAM, sensor on the nose |
+| Two-eye riser, light | `kicad/risers/eyes_riser_light/` | the same on a frame: board 1.6 g instead of 9.3 g |
+| One-OLED riser, light | `kicad/risers/one_oled_riser_light/` | the same on a frame: board 1.2 g instead of 6.1 g |
+| Eyes only, light | `kicad/risers/eyes_only_light/` | 2 OLEDs and their switch, board 0.8 g. Camera on the ESP32-CAM, sensor on the nose |
 
 All risers plug into the same three sockets. A single OLED can also go straight into the middle socket, with a 90° header on it.
 **Which riser to choose, dimensions, weights, soldering: [risers](risers.md).**
@@ -157,8 +157,8 @@ Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3) C
 | 0x3C | OLED | on the riser, or straight in J25 |
 | 0x71 | PCA9546A, switch for two OLEDs | on the two-eye risers |
 
-SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. On this layout the bus needs about 15 cm of
-track on the main board, against about 25 cm on the plan before (distances added up from part to part).
+SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. The finished board needs 12.5 cm of track for
+SDA and 13.4 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.
 
 ### Headers and sockets
 
@@ -188,9 +188,10 @@ Parts kept from v1 keep their reference; new parts have higher numbers.
 
 ## 6. Layout
 
-The picture at the top is to scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis.lbrn2`). The plan was
-checked by program: no block overlaps another, a NeoPixel, a hole or the edge. All 200 parts of the schematic have a place, and the parts of each
-block fit into it.
+![Layout plan of the main board](png/neo_v2_board_layout.png)
+
+The plan is to scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis.lbrn2`). It was checked by program: no block
+overlaps another, a NeoPixel, a hole or the edge. The board was made from this plan: [the finished board](#the-finished-board).
 
 **The new chassis against v1:**
 
@@ -202,13 +203,15 @@ block fit into it.
 | Opening under the antenna of the ESP32-CAM, three wire slots in the middle | gone |
 
 - Front to rear wheel: 96 mm (v1: 86 mm).
-- **No opening under the antenna.** The plan keeps it closed: the board gets an area without copper there (28 × 11 mm, dashed on the
+- **No opening under the antenna.** The plan keeps it closed: the board has an area without copper there (28 × 11 mm, dashed on the
   picture), and stays stronger. v1 has both.
 - Coordinates are those of the v1 board file, so the servos keep their numbers. Centre line x = 132.43, front = small y, y from 1.9 to 169.8.
 - ESP32-CAM: module y 23.4 to 63.4.
 - Left of the ESP32-CAM: power switch, fuse, BOOT, front left driver. Right: the I²C chips, front right driver. Behind the cells: rear drivers,
   5 V converter, the two knobs, USB, buttons. BOOT is near its pin IO0, because this line also carries the clock of the camera.
-- Cells: two places of **22 mm** each, y 78.0 to 122.0. The holder is drawn 20.4 mm wide.
+- Cells: two places of **22 mm** each, y 78.0 to 122.0. The holder BH-18650-A1AJ006 is 75.5 × 21.0 mm (±1) and 18.2 mm high
+  ([datasheet](https://www.lcsc.com/datasheet/C5290175.pdf)). Its two flat pins, 5.1 mm wide, stand 70 mm apart (x = 97.4 and 167.4). They are 7.5 mm
+  long: cut them below the board.
 - Riser: back face y = 68.6, front face y = 67.0 (light risers, 0.8 mm: y = 67.8). Sockets J25 to J27: **centre y = 69.87**, x = 118.23 / 132.43 / 146.63.
   A 90° header puts its pins 1.27 mm behind the riser, so the sockets touch its back.
 - IMU: socket J12 on the centre line, y 72.3 to 74.9, between the riser sockets and cell 1. The module **stands upright**, as on v1, on a
@@ -217,75 +220,122 @@ block fit into it.
 - Knobs: shafts at x = 123.7 and 141.1, y = 139.7, so 17.4 mm apart and centred. They are 6 mm thick and end 15 mm above the board, below the
   cells (20 mm). Caps up to 15 mm fit.
 - If the IMU shakes in its socket, solder it without the socket: firmer, and 8.5 mm lower.
+- **Ball caster: keep its two 6.5 mm standoffs.** The pins of J23 and J24 end above its plate. Screwed straight onto the board, a metal
+  plate would short them.
 - Rear edge at y = 157.4. USB-C and the POWER button stand between the rear bumper arms, which end 12 mm further back, as on v1.
 - 3D view: the ESP32-CAM model already contains its socket. The v1 board file lifts it 8.5 mm more, so v1 shows it too
-  high (display only). The v2 board must use 0.
-- `kicad/4wd_camera_robot_neo_v2.kicad_pcb` contains this chassis: outline, 33 holes and the two servo windows. No other parts yet.
+  high (display only). The v2 board uses 0.
 
-<details><summary>All blocks, in mm (x from, to / y from, to / height)</summary>
+### The finished board
+
+`kicad/4wd_camera_robot_neo_v2.kicad_pcb`: two copper layers, 200 parts, all connections made, 0 messages in the KiCad check.
+
+![The main board from the top](png/neo_v2_main_board_top.png)
+
+[Bottom view](png/neo_v2_main_board_bottom.png). The names of all pins are also on the bottom, as on v1. The QR code opens the v2 repository.
+A thick bar shows which way round the diodes and the NeoPixels go: band of the diode, cut corner of the LED. v1 has no such marks.
+
+**How to solder it and test it step by step: [build](build.md).**
+
+![Copper of the main board, both sides](png/neo_v2_main_board_copper.png)
+
+| Connection | Copper |
+|---|---|
+| Cells, fuse, power switch | areas about 3 mm wide. The part before the fuse keeps 0.4 mm distance from everything else |
+| `VSYS`, after the switch | an area 2.9 mm wide on top, from the switch to the rear. Drivers: 0.8 mm tracks |
+| 5 V | 2.8 mm on the bottom, from the converter to the front; 1.5 mm to the servos; 0.8 mm to the NeoPixels |
+| 3.3 V | 0.4 mm |
+| Motors | 0.8 mm |
+| Signals | 0.25 mm, at least 0.2 mm apart |
+| Ground | all the rest, on both sides, joined by 455 small holes |
+| Under the antenna | no copper, on both sides |
+
+**Voltage lost in the copper**, calculated with 6 A from the cells (motors near their limit, all LEDs on):
+
+| Path | Loss |
+|---|---|
+| Cell 1 to the fuse | 16 mV |
+| Between the two cells | 25 mV |
+| `VSYS`, switch to the farthest driver | 69 mV |
+| 5 V, converter to the farthest part | 37 mV |
+| Ground | 23 mV |
+| Pack on J3 / J1 to the fuse | 90 / 97 mV |
+
+**Small moves against the plan:**
+
+- JP1, the solder jumper, stands beside pin 16 of the ESP32-CAM, the pin it connects.
+- R48, which measures cell 2, stands at the right edge, right beside the holder: the line before the fuse stays short.
+- R7 and R25 stand at the power switch, beside the voltages they measure. R11, R19, D4 and Q3 use the free space on its right.
+- J15 and J17, motor pads at the rear drivers, are 1 to 2 mm further inside.
+
+**Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put a battery holder
+on it: its two pins must fall on the two slots.
+
+<details><summary>All blocks of the finished board, in mm (x from, to / y from, to / height)</summary>
 
 | Block | x | y | Height |
 |---|---|---|---|
-| J23, VL53L0X socket (nose) | 124.3 to 140.6 | 10.6 to 13.1 | 8.5 |
-| J24, HC-SR04P socket | 126.8 to 138.0 | 17.2 to 20.2 | 8.5 |
-| U16, LED data buffer and its parts | 154.0 to 162.4 | 18.1 to 24.9 | 1.6 |
+| J23, VL53L0X socket (nose) | 124.4 to 140.6 | 10.1 to 13.6 | 8.5 |
+| J24, HC-SR04P socket | 126.8 to 138.0 | 17.0 to 20.5 | 8.5 |
+| U16, LED data buffer and its parts | 149.7 to 159.5 | 17.4 to 28.3 | 1.6 |
 | BZ1, buzzer | 101.7 to 114.3 | 18.6 to 31.2 | 6.5 |
-| R46, light sensor | 147.0 to 152.7 | 19.2 to 24.2 | 5 |
-| Driver front right | 151.6 to 163.6 | 25.3 to 34.5 | 1.8 |
-| J6, motor front right, at the driver | 148.4 to 151.0 | 26.0 to 31.1 | 1 |
-| R6, buzzer | 114.9 to 117.0 | 27.2 to 31.1 | 0.6 |
-| Driver front left | 100.8 to 112.8 | 32.0 to 41.2 | 1.8 |
-| J8, motor front left, at the driver | 113.6 to 116.2 | 32.6 to 37.7 | 1 |
-| U8, PCA9685 and its parts | 146.0 to 158.4 | 35.0 to 47.1 | 1.2 |
-| J9, motor front left, at the motor | 75.2 to 77.8 | 36.9 to 42.0 | 1 |
-| J7, motor front right, at the motor | 185.5 to 188.1 | 37.0 to 42.1 | 1 |
+| R46, light sensor | 147.0 to 152.7 | 19.4 to 24.0 | 5 |
+| J6, motor front right, at the driver | 147.9 to 151.5 | 25.5 to 31.6 | 1 |
+| Driver front right | 147.7 to 164.1 | 25.7 to 34.7 | 1.8 |
+| R6, buzzer | 114.5 to 116.3 | 28.2 to 31.8 | 0.6 |
+| Driver front left | 102.2 to 112.9 | 32.1 to 41.3 | 1.8 |
+| J8, motor front left, at the driver | 113.1 to 116.7 | 32.1 to 38.2 | 1 |
+| U8, PCA9685 and its parts | 147.2 to 160.9 | 35.1 to 47.1 | 1.2 |
+| J9, motor front left, at the motor | 74.7 to 78.2 | 36.4 to 42.5 | 1 |
+| J7, motor front right, at the motor | 185.0 to 188.5 | 36.5 to 42.6 | 1 |
+| R3, R4, I²C pull-ups | 159.5 to 163.7 | 38.2 to 45.0 | 1.2 |
+| U9, XL9535 and its parts | 146.0 to 167.2 | 39.5 to 61.0 | 1.2 |
 | ESP32-CAM socket, left | 119.0 to 121.7 | 39.8 to 60.3 | 8.5 |
 | ESP32-CAM socket, right | 141.8 to 144.5 | 39.8 to 60.3 | 8.5 |
-| SW1, BOOT | 100.8 to 112.2 | 41.7 to 48.6 | 5 |
-| R3, R4, I²C pull-ups | 158.8 to 162.9 | 42.8 to 47.1 | 1.2 |
-| U9, XL9535 and its parts | 146.0 to 162.0 | 47.5 to 63.3 | 1.2 |
-| C68, 220 µF | 103.2 to 110.4 | 49.2 to 60.7 | 7.7 |
-| C12, 470 µF | 110.8 to 118.0 | 49.2 to 60.7 | 7.7 |
-| C38, 5 V for the LEDs | 100.2 to 102.6 | 49.4 to 53.4 | 1.4 |
-| U7, ADS7830 and the dividers | 162.4 to 173.9 | 50.4 to 77.4 | 1.2 |
-| Q9, R56, R57 | 93.9 to 99.7 | 55.4 to 63.4 | 1.6 |
-| Q1, Q2, Q3, Q7, Q8 and their parts | 100.0 to 112.4 | 61.2 to 77.8 | 1.6 |
-| JP1, solder jumper | 113.6 to 117.6 | 61.6 to 64.6 | 0.5 |
-| C1, C5, at the 5 V pin of the ESP32-CAM | 146.0 to 150.2 | 63.6 to 67.8 | 1.4 |
-| U6, 3.3 V and its capacitors | 152.4 to 162.0 | 63.7 to 72.1 | 1.6 |
-| F1, fuse in its SMD holder | 93.9 to 99.7 | 63.8 to 77.0 | 3.9 |
-| J26 or J27, riser support, left | 113.1 to 123.4 | 68.6 to 71.1 | 8.5 |
-| J25, riser I²C | 127.3 to 137.6 | 68.6 to 71.1 | 8.5 |
-| J26 or J27, riser support, right | 141.5 to 151.8 | 68.6 to 71.1 | 8.5 |
-| J12, IMU socket | 122.1 to 142.7 | 72.3 to 74.9 | 8.5 |
-| J5, PWM header | 145.7 to 162.1 | 73.4 to 77.0 | 8.5 |
-| Cell 1 | 93.6 to 171.2 | 78.8 to 99.2 | 20 |
-| J20, servo M1 | 82.5 to 85.9 | 83.2 to 91.8 | 8.5 |
-| J19, servo M2 | 87.1 to 90.5 | 83.2 to 91.8 | 8.5 |
-| J21, spare servo | 174.4 to 177.8 | 83.3 to 91.9 | 8.5 |
-| J22, spare servo | 178.6 to 182.0 | 83.3 to 91.9 | 8.5 |
-| Cell 2 | 93.6 to 171.2 | 100.8 to 121.2 | 20 |
-| J17, motor rear left, at the driver | 94.6 to 97.2 | 122.5 to 127.6 | 1 |
-| Driver rear left | 98.0 to 110.0 | 122.5 to 131.7 | 1.8 |
-| Q10, D34, R58 | 110.3 to 116.4 | 122.5 to 130.7 | 1.6 |
-| U15, L1 and their parts | 117.9 to 147.0 | 122.5 to 132.7 | 3 |
-| Driver rear right | 153.6 to 165.6 | 122.5 to 131.7 | 1.8 |
-| J15, motor rear right, at the driver | 166.9 to 169.5 | 122.5 to 127.6 | 1 |
-| U5, CH340C, C7, R24 | 101.2 to 110.1 | 132.3 to 145.0 | 1.8 |
-| C69, 220 µF | 110.4 to 117.6 | 132.3 to 143.8 | 7.7 |
-| SW4, USER1 | 147.3 to 154.2 | 132.3 to 143.7 | 5 |
-| SW5, USER2 | 154.5 to 161.4 | 132.3 to 143.7 | 5 |
-| J18, motor rear left, at the motor | 75.2 to 77.8 | 132.8 to 137.9 | 1 |
-| J16, motor rear right, at the motor | 185.5 to 188.1 | 132.8 to 137.9 | 1 |
-| RV1, knob 1 (left) | 117.9 to 132.4 | 133.0 to 146.4 | 15 |
-| RV2, knob 2 (right) | 132.4 to 146.9 | 133.0 to 146.4 | 15 |
+| JP1, solder jumper, at pin 16 of the ESP32-CAM | 114.6 to 117.8 | 39.9 to 42.3 | 0.5 |
+| SW1, BOOT | 100.9 to 112.1 | 41.8 to 48.5 | 5 |
+| C38, 5 V for the LEDs | 100.1 to 102.1 | 49.1 to 52.9 | 1.4 |
+| C68, 220 µF | 103.3 to 110.3 | 49.3 to 60.6 | 7.7 |
+| C12, 470 µF | 110.9 to 117.9 | 49.3 to 60.6 | 7.7 |
+| C1, C5, at the 5 V pin of the ESP32-CAM | 145.9 to 147.9 | 55.9 to 63.7 | 1.4 |
+| Q9, R56, R57 | 94.4 to 99.8 | 56.1 to 63.5 | 1.6 |
+| U7, ADS7830 and the dividers | 158.3 to 172.4 | 56.8 to 77.4 | 1.2 |
+| U6, 3.3 V and its capacitors | 150.4 to 159.3 | 59.8 to 71.4 | 1.6 |
+| Q1, Q2, Q3, Q7, Q8 and their parts, R7, R25 | 100.2 to 120.9 | 61.4 to 77.5 | 1.6 |
+| F1, fuse in its SMD holder | 94.0 to 99.6 | 63.8 to 77.0 | 3.9 |
+| J26 or J27, riser support, left | 112.6 to 123.8 | 68.1 to 71.6 | 8.5 |
+| J25, riser I²C | 126.8 to 138.0 | 68.1 to 71.6 | 8.5 |
+| J26 or J27, riser support, right | 141.0 to 152.2 | 68.1 to 71.6 | 8.5 |
+| J12, IMU socket | 121.7 to 143.1 | 71.9 to 75.4 | 8.5 |
+| J5, PWM header | 145.7 to 162.0 | 73.4 to 77.0 | 8.5 |
+| Cell 1 | 94.7 to 170.2 | 78.5 to 99.5 | 20 |
+| J19, servo M2 | 87.0 to 90.5 | 83.1 to 91.7 | 8.5 |
+| J20, servo M1 | 82.5 to 86.0 | 83.2 to 91.8 | 8.5 |
+| J21, spare servo | 174.4 to 177.9 | 83.3 to 91.9 | 8.5 |
+| J22, spare servo | 178.5 to 182.1 | 83.3 to 91.9 | 8.5 |
+| R48, next to the minus of cell 1 | 171.7 to 173.5 | 93.2 to 96.8 | 0.6 |
+| Cell 2 | 94.7 to 170.2 | 100.5 to 121.5 | 20 |
+| J17, motor rear left, at the driver | 95.0 to 98.5 | 122.0 to 128.0 | 1 |
+| J15, motor rear right, at the driver | 164.8 to 168.4 | 122.0 to 128.0 | 1 |
+| Driver rear left | 98.7 to 109.8 | 122.1 to 131.8 | 1.8 |
+| Q10, D34, R58 | 110.6 to 116.0 | 122.2 to 131.6 | 1.6 |
+| Driver rear right | 152.4 to 164.8 | 122.2 to 131.4 | 1.8 |
+| U15, L1 and their parts | 118.0 to 148.7 | 122.4 to 132.8 | 3 |
+| J18, motor rear left, at the motor | 74.8 to 78.3 | 132.3 to 138.4 | 1 |
+| J16, motor rear right, at the motor | 185.1 to 188.6 | 132.3 to 138.4 | 1 |
+| C69, 220 µF | 110.5 to 117.5 | 132.4 to 143.7 | 7.7 |
+| SW4, USER1 | 147.4 to 154.1 | 132.4 to 143.6 | 5 |
+| SW5, USER2 | 154.6 to 161.3 | 132.4 to 143.6 | 5 |
+| U5, CH340C, C7, R24 | 101.1 to 110.1 | 132.5 to 145.0 | 1.8 |
+| RV1, knob 1 (left) | 118.0 to 132.4 | 133.1 to 146.3 | 15 |
+| RV2, knob 2 (right) | 132.5 to 146.9 | 133.1 to 146.3 | 15 |
 | SW2, POWER button | 147.3 to 163.3 | 144.3 to 156.8 | 7.3 |
-| U2, D1, R1, R2 | 118.4 to 126.1 | 146.9 to 156.8 | 1.6 |
-| R59, knob 1 | 139.2 to 143.1 | 147.3 to 149.3 | 0.6 |
-| J4, USB-C | 126.4 to 138.4 | 147.6 to 158.0 | 3.2 |
-| J1, JST-PH for a 2S pack | 108.2 to 115.2 | 149.2 to 157.9 | 6 |
+| U2, D1, R1, R2 | 118.1 to 126.1 | 146.9 to 154.5 | 1.6 |
+| R59, knob 1 | 139.3 to 143.0 | 147.4 to 149.3 | 0.6 |
+| J4, USB-C | 126.4 to 138.4 | 147.6 to 158.4 | 3.2 |
 | J3, screw terminal | 101.4 to 108.0 | 149.7 to 156.9 | 8 |
-| R60, knob 2 | 139.2 to 143.1 | 149.7 to 151.7 | 0.6 |
+| R60, knob 2 | 139.3 to 143.0 | 149.7 to 151.5 | 0.6 |
+| J1, JST-PH for a 2S pack | 108.3 to 115.1 | 149.8 to 158.4 | 6 |
 
 </details>
 
@@ -368,16 +418,16 @@ power on and off, USB, weak or unequal cells, each riser, all demos and apps. No
 
 ## 10. Checks
 
-Done on 31 December 2026 with **KiCad 9.0.8**, with the board rules of v1. The project was also opened in the KiCad window:
+Done with **KiCad 9.0.8**, with the board rules of v1. The project was also opened in the KiCad window:
 
 | Check | Main board | Two-eye riser | One-OLED riser | Three light risers |
 |---|---|---|---|---|
 | Electrical rules (ERC) | 0 errors, 0 warnings, riser pages included | 0 | 0 | 0 |
-| Board rules (DRC) | 0, chassis only | 0 | 0 | 0 |
-| Missing connections | no parts yet | 0 | 0 | 0 |
-| Schematic against board | no parts yet | 0 differences | 0 differences | 0 differences |
+| Board rules (DRC) | 0 | 0 | 0 | 0 |
+| Missing connections | 0 | 0 | 0 | 0 |
+| Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 20:40, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 1 January 2027, 08:52, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -394,8 +444,13 @@ Other checks:
 - Eye pin order checked on the v1 board file.
 - Fit of the risers checked in 3D with the ESP32-CAM, the sockets, the standing IMU and the two cells
   ([picture](png/neo_v2_risers_3d.png)).
-- Layout on the new chassis: 0 overlaps. A program placed the parts of every block inside it, with KiCad's own part outlines.
-- Chassis in the board file: closed outline, 0 KiCad errors, at most 0.03 mm away from `chassis.svg`.
+- Board against v1: NeoPixels, servos, bumpers and the outer motor pads are at their places of v1, moved only by the 5 mm of the new chassis.
+  USB-C and JST stand at the rear edge exactly as on v1.
+- Copper: a second program, not KiCad, measured all distances between different connections, and found one single piece of ground.
+- Chassis in the board file: closed outline, at most 0.03 mm away from `chassis.svg`. Copper stays 0.5 mm away from the edge and the holes.
+- Every diode, LED, chip and large capacitor has a mark for its direction. The cut corner of the NeoPixel was read in its
+  [datasheet](https://www.lcsc.com/datasheet/C2843785.pdf) (XL-5050RGBC-2812B): it is the GND pin.
+- No hole in a solder pad. The QR code can be read, from the KiCad file and from the 3D picture.
 - Every part with an LCSC number is in the orders, except F1.
 - The riser pages do not reach the main board: the list of parts and connections of the main board is the same with and
   without them.
@@ -409,6 +464,7 @@ Not done: anything on real hardware. To repeat the KiCad checks (Git Bash, in th
 ```bash
 K="/c/Program Files/KiCad/9.0/bin/kicad-cli.exe"
 "$K" sch erc -o outputs/erc.rpt 4wd_camera_robot_neo_v2.kicad_sch
+"$K" pcb drc --schematic-parity -o outputs/drc_main.rpt 4wd_camera_robot_neo_v2.kicad_pcb
 for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc_riser.rpt "$f"; done
 ```
 
@@ -416,12 +472,12 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 
 | What | Why |
 |---|---|
-| 18650 holder C5290175: pins and plastic pegs (distance, size), outside size | drawn 77.6 × 20.4 mm; there is room for 22 mm of width each |
+| 18650 holder: put one on [the print in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) | before ordering the main board. The datasheet allows ±3 mm on the pin distance |
 | ESP32-CAM: does the ribbon leave its connector towards the antenna? | the ribbon path assumes yes |
 | Camera with a 120 mm ribbon: buy one, test the picture | before ordering the risers |
 | OLED and VL53L0X modules: compare the pin names with the riser pictures | before ordering the risers |
 | Wi-Fi with the ball caster fitted | the antenna is over the tip of the caster plate |
-| Level where the converter stops | calculated near 5 V, to measure on the first board |
+| Level where the converter stops | calculated near 5 V, to measure on the first board: [build, test 1](build.md#step-1-power) |
 
 ## 12. Safety
 
@@ -439,8 +495,8 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 | `kicad/4wd_camera_robot_neo_v2.kicad_pro` | the main project. Open this one in KiCad 9 |
 | `kicad/risers/` | the five risers, one folder each: a KiCad project with schematic and board |
 | `kicad/kicad_parts/` | the parts library: the one of v1 (`4wd_camera_robot`), unchanged, and the new parts (`neo_v2`) |
-| `kicad/outputs/` | schematic PDFs, parts list, KiCad check reports |
+| `kicad/outputs/` | schematic PDFs, board in real size and soldering map (PDF), parts list, KiCad check reports |
 | `firmware/` | the [firmware](../firmware/README.md), the board tests, `launch.sh` |
-| `docs/` | this page, [the risers](risers.md), and their pictures in `docs/png/` |
+| `docs/` | this page, [build](build.md), [the risers](risers.md), and their pictures in `docs/png/` |
 
-After editing a page: `python3 kicad/scripts/md2html.py docs/design.md docs/risers.md README.md firmware/README.md`.
+After editing a page: `python3 kicad/scripts/md2html.py docs/design.md docs/build.md docs/risers.md README.md firmware/README.md`.

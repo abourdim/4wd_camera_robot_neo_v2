@@ -1,0 +1,394 @@
+<!doctype html><html><head><meta charset="utf-8"><title>NEO v2: solder and test the main board</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222;background:#fafaf7}
+h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #ddd;padding-bottom:.2em;margin-top:1.6em}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.3em .6em;vertical-align:top}th{background:#f1efe8;text-align:left}
+code{background:#f1efe8;padding:0 .25em;border-radius:3px}pre{background:#f1efe8;padding:.7em;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#888}</style></head><body><h1 id="neo-v2-solder-and-test-the-main-board">NEO v2: solder and test the main board</h1>
+<p>Seven steps, with a test after each important one: a mistake shows up before it can damage the next parts.</p>
+<p><strong>State on 1 January 2027:</strong> no board has been made yet. The voltages on this page are calculated and simulated, not measured.</p>
+<p><img alt="Soldering map: which part in which step, and where to measure" src="png/neo_v2_soldering_map.png" /></p>
+<p>To zoom in: <a href="../kicad/outputs/4wd_camera_robot_neo_v2_soldering_map.pdf">the map as PDF</a>. Order numbers: <a href="../kicad/outputs/neo_v2_parts.csv">neo_v2_parts.csv</a>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Before ordering the board:</strong> <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">print it in real size</a> and put a battery holder on it.</li>
+<li>For test 1: a bench supply with an adjustable current limit, and a multimeter.</li>
+<li>In each step: chips first, then the small parts around them, tall parts last.</li>
+<li>JP1, the solder jumper on the left of the ESP32-CAM, stays <strong>open</strong>, as on v1.</li>
+</ul>
+<p><strong>Which way round:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Mark on the board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diodes D1, D3, D4, D32, D34</td>
+<td>thick bar = the band of the diode</td>
+</tr>
+<tr>
+<td>NeoPixels D8 to D31</td>
+<td>thick bar = the <strong>cut corner</strong> of the LED (GND), from its <a href="https://www.lcsc.com/datasheet/C2843785.pdf">datasheet</a></td>
+</tr>
+<tr>
+<td>LED D33</td>
+<td>closed end of the frame = minus (cathode)</td>
+</tr>
+<tr>
+<td>Chips and transistors</td>
+<td>triangle or circle = pin 1</td>
+</tr>
+<tr>
+<td>C12, C68, C69</td>
+<td><code>+</code> = plus. The black stripe on the can is the minus</td>
+</tr>
+</tbody>
+</table>
+<p>v1 has no marks for the diodes and the NeoPixels.</p>
+<h2 id="parts-of-each-step">Parts of each step</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Power</strong></td>
+<td>F1, U15, Q1 to Q3, Q7 to Q9, D3, D4, D32, D33, L1, R10, R11, R16, R19, R52 to R57, C12, C56, C60 to C69, J1, J3, SW2</td>
+</tr>
+<tr>
+<td><strong>2. USB and 3.3 V</strong></td>
+<td>U2, U5, U6, Q10, D1, D34, R1, R2, R24, R58, C7 to C11, J4</td>
+</tr>
+<tr>
+<td><strong>3. Chips, ESP32-CAM</strong></td>
+<td>U7 to U9, R3 to R5, R7, R17, R25 to R31, R37, R47 to R51, R59, R60, C1, C4, C5, C17 to C24, C55, C57 to C59, C71, C72, SW1, two 1 × 8 sockets for the ESP32-CAM</td>
+</tr>
+<tr>
+<td><strong>4. Lights</strong></td>
+<td>U16, D8 to D31, R13, R14, C32 to C40, C47 to C54, C70</td>
+</tr>
+<tr>
+<td><strong>5. Motor drivers</strong></td>
+<td>U10, U11, U13, U14, R32 to R36, R38 to R40, C26 to C31, C41 to C46</td>
+</tr>
+<tr>
+<td><strong>6. Sockets, buttons, knobs</strong></td>
+<td>R6, R46, RV1, RV2, J5, J12, J19 to J27, SW4 to SW9, BZ1</td>
+</tr>
+<tr>
+<td><strong>7. Cells, motors, servos</strong></td>
+<td>J6 to J9, J15 to J18, BT1, BT2, the two servos, the four motors</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 nF</td>
+<td>every other capacitor</td>
+</tr>
+<tr>
+<td>1 µF</td>
+<td>C24, C56</td>
+</tr>
+<tr>
+<td>2.2 µF</td>
+<td>C63</td>
+</tr>
+<tr>
+<td>10 µF</td>
+<td>C1, C8, C27, C29, C38, C42, C44, C60, C61</td>
+</tr>
+<tr>
+<td>22 µF</td>
+<td>C10, C11, C65 to C67</td>
+</tr>
+<tr>
+<td>220 µF, 16 V</td>
+<td>C68, C69</td>
+</tr>
+<tr>
+<td>470 µF, 10 V</td>
+<td>C12</td>
+</tr>
+<tr>
+<td>0 Ω</td>
+<td>R24</td>
+</tr>
+<tr>
+<td>33 Ω</td>
+<td>R14</td>
+</tr>
+<tr>
+<td>1 kΩ</td>
+<td>R55</td>
+</tr>
+<tr>
+<td>3.3 kΩ</td>
+<td>R59, R60</td>
+</tr>
+<tr>
+<td>4.7 kΩ</td>
+<td>R3, R4</td>
+</tr>
+<tr>
+<td>5.1 kΩ</td>
+<td>R1, R2</td>
+</tr>
+<tr>
+<td>7.15 kΩ, 1 %</td>
+<td>R54</td>
+</tr>
+<tr>
+<td>10 kΩ</td>
+<td>every other resistor</td>
+</tr>
+<tr>
+<td>40.2 kΩ, 1 %</td>
+<td>R53</td>
+</tr>
+<tr>
+<td>51 kΩ, 1 %</td>
+<td>R52</td>
+</tr>
+<tr>
+<td>100 kΩ</td>
+<td>R10, R17, R19, R26, R51, R56, R57</td>
+</tr>
+<tr>
+<td>470 kΩ</td>
+<td>R7, R25, R48 to R50</td>
+</tr>
+<tr>
+<td>Diodes</td>
+<td>D1 B5819W; D3, D4 1N4148W; D32 Zener 5.1 V; D34 Zener 3.3 V</td>
+</tr>
+<tr>
+<td>Transistors</td>
+<td>AO3401A: Q1, Q2, Q7, Q8, Q10. AO3400A: Q3, Q9</td>
+</tr>
+<tr>
+<td>Small chips</td>
+<td>U2 USBLC6-2SC6, U6 AP2112K-3.3, U15 TPS565208, U16 74AHCT1G125</td>
+</tr>
+<tr>
+<td>Large chips</td>
+<td>U5 CH340C, U7 ADS7830, U8 PCA9685, U9 XL9535, U10, U11, U13, U14 L9110S</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Look alike, but are not the same:</strong> AO3401A (5) and AO3400A (2); the two Zener diodes D32 and D34; the small chips U2, U6, U15 and U16.
+Take one type out of its bag at a time.</p>
+<h2 id="step-1-power">Step 1: power</h2>
+<p>Solder the parts of step 1 and nothing else. Then <strong>test 1</strong>. Supply on J3, <strong>plus on the left</strong> as on the map (<code>+</code> on the board): 7.4 V, current
+limit 1 A.</p>
+<table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing</td>
+<td>E: 7.4 V. D and B: 0 V. No current</td>
+</tr>
+<tr>
+<td>Hold POWER</td>
+<td>D: 7.4 V. <strong>B: 4.9 to 5.2 V.</strong> The green LED D33 lights. Current below 0.03 A</td>
+</tr>
+<tr>
+<td>Let go</td>
+<td>D33 goes out after about a second</td>
+</tr>
+<tr>
+<td>Hold POWER, turn the supply down slowly</td>
+<td>D33 goes out near 5 V. Write the value down: it is the last protection of the cells</td>
+</tr>
+<tr>
+<td>Supply off, swap its two wires, supply on, press POWER</td>
+<td>D and B: 0 V, no current. Then put the wires back</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not go on if B is above 5.3 V:</strong> it would destroy the next parts. Check R53 (40.2 kΩ), R54 (7.15 kΩ) and U15.</p>
+<p>No bench supply? Two charged cells in a separate holder, with a 4.7 Ω / 5 W resistor in the plus wire. If the resistor gets hot, there is a
+short circuit: take the cells out.</p>
+<h2 id="step-2-usb-and-33-v">Step 2: USB and 3.3 V</h2>
+<p>Solder the parts of step 2. Then <strong>test 2</strong>. Supply off, USB cable in J4:</p>
+<table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB alone</td>
+<td>B: about 4.7 V (4.3 to 5.1 V). D: about 4 V. <strong>C: 3.25 to 3.35 V.</strong> The PC finds a new COM port (CH340)</td>
+</tr>
+<tr>
+<td>Supply on J3 as well, hold POWER</td>
+<td>B goes up to 4.9 to 5.2 V</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-3-chips-and-esp32-cam">Step 3: chips and ESP32-CAM</h2>
+<p>Solder the parts of step 3. Then <strong>test 3</strong>. First without any power and without the ESP32-CAM, with the multimeter on J23 (the names are on the board):</p>
+<table>
+<thead>
+<tr>
+<th>Between</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDA and VIN, SCL and VIN</td>
+<td>4.7 kΩ each</td>
+</tr>
+<tr>
+<td>SDA and SCL</td>
+<td>about 9.4 kΩ</td>
+</tr>
+<tr>
+<td>SDA and GND, SCL and GND</td>
+<td>more than 4 kΩ. Near 0: a solder bridge at U7, U8 or U9</td>
+</tr>
+<tr>
+<td>VIN and GND</td>
+<td>no short circuit</td>
+</tr>
+</tbody>
+</table>
+<p>Now plug in the ESP32-CAM, <strong>antenna towards the nose</strong>, and flash the board test over USB (<a href="../firmware/README.html#start">how to flash</a>):</p>
+<pre><code class="language-bash">cd firmware
+./launch.sh board flash
+./launch.sh board scan
+</code></pre>
+<p><code>scan</code> must find three chips: 0x20 (XL9535), 0x40 (PCA9685) and 0x48 (ADS7830).</p>
+<h2 id="step-4-lights">Step 4: lights</h2>
+<p>First U16 with its parts and C38, then the LEDs in the order of the chain, each with the 100 nF beside it. <strong>D8, D19, D23 and D28 are on the bottom.</strong></p>
+<table>
+<thead>
+<tr>
+<th>LED number</th>
+<th>Parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 6</td>
+<td>D11, D12, D13, D17, D18, D19</td>
+</tr>
+<tr>
+<td>7 to 12</td>
+<td>D8, D9, D10, D14, D15, D16</td>
+</tr>
+<tr>
+<td>13 to 18</td>
+<td>D20, D21, D22, D26, D27, D28</td>
+</tr>
+<tr>
+<td>19 to 24</td>
+<td>D23, D24, D25, D29, D30, D31</td>
+</tr>
+</tbody>
+</table>
+<p>Test after the first six with <code>./launch.sh neo 6</code>, at the end with <code>./launch.sh all</code>. The chain stops at the first bad LED: look at that one and at the
+one before it.</p>
+<h2 id="step-5-motor-drivers">Step 5: motor drivers</h2>
+<p>Only <strong>L9110S-MS from MSKSEMI</strong> (C19272815): other L9110S are made for 6.5 V. Check without power: no short circuit between D and A. The motors
+are tested in step 7, because they never run on USB alone.</p>
+<h2 id="step-6-sockets-buttons-knobs">Step 6: sockets, buttons, knobs</h2>
+<ul>
+<li>J25, J26 and J27 must stand in one line: plug a riser into them while you solder.</li>
+<li>J12: the IMU stands upright on its 90° header, chips to the rear.</li>
+<li>On USB: <code>./launch.sh board buttons</code>, then <code>knobs</code>, <code>buzzer</code> and <code>levels</code> (light sensor). With the modules plugged in: <code>imu</code>, <code>eyes</code>, and
+  <code>tof</code> or <code>sonar</code>.</li>
+</ul>
+<h2 id="step-7-cells-motors-servos">Step 7: cells, motors, servos</h2>
+<ol>
+<li>Battery holders: plus of the holder at the <code>+</code> of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
+   board.</li>
+<li>Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
+   lines at the drivers.</li>
+<li><strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
+<li>Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
+<li>USB cable in, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
+   <code>./launch.sh board servos</code>.</li>
+<li><code>./launch.sh robot</code> puts the robot firmware on the board: <a href="../firmware/README.html">firmware</a>.</li>
+</ol>
+<p><strong>With the cells in, the lines up to the switch are always live, also when the robot is off. Take both cells out before you solder.</strong></p>
+<h2 id="if-a-test-fails">If a test fails</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E: 0 V</td>
+<td>polarity of the supply, F1, J3</td>
+</tr>
+<tr>
+<td>D: 0 V while POWER is held</td>
+<td>D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8</td>
+</tr>
+<tr>
+<td>D stays on after letting go</td>
+<td>Q3, R10, R19</td>
+</tr>
+<tr>
+<td>D is good, B is 0 V</td>
+<td>U15, L1, C64, D32, R52, C63</td>
+</tr>
+<tr>
+<td>B is wrong by more than 0.2 V</td>
+<td>R53, R54</td>
+</tr>
+<tr>
+<td>D33 stays on far below 5 V</td>
+<td>D32 (band)</td>
+</tr>
+<tr>
+<td>On USB: B is 0 V</td>
+<td>D1 (band), J4</td>
+</tr>
+<tr>
+<td>On USB: B only about 4 V</td>
+<td>D34 (band), Q10, R58</td>
+</tr>
+<tr>
+<td>C: 0 V</td>
+<td>U6, C10, C11</td>
+</tr>
+<tr>
+<td>No COM port</td>
+<td>a USB cable without data lines, U5, U2, R1, R2, R24, C7</td>
+</tr>
+<tr>
+<td><code>scan</code> finds nothing</td>
+<td>R3, R4, then the resistances of test 3</td>
+</tr>
+<tr>
+<td><code>scan</code> misses one chip</td>
+<td>the pins of that chip, its 100 nF</td>
+</tr>
+</tbody>
+</table>
+<p>More, once the robot runs: <a href="../firmware/README.html#if-something-is-wrong">firmware, "If something is wrong"</a>.</p><footer>Generated from build.md by kicad/scripts/md2html.py. Edit the .md file, then run the script again.</footer></body></html>

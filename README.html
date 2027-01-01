@@ -6,9 +6,11 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 <p>Second version of the NEO robot: <strong>two 18650 cells in series</strong>, charged outside the robot, <strong>6 V motors</strong>, a real 5 V supply for the
 lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started on 31 December 2026 from
 <a href="https://github.com/abourdim/4wd_camera_robot_neo">4wd_camera_robot_neo</a> (v1). v1 is not changed, and v2 does not need its folder.</p>
-<p><img alt="Layout plan of the main board" src="docs/png/neo_v2_board_layout.png" /></p>
+<p><img alt="The main board in 3D, seen from the rear left" src="docs/png/neo_v2_main_board_3d.png" /></p>
+<p>More pictures: <a href="docs/png/neo_v2_main_board_top.png">top</a> · <a href="docs/png/neo_v2_main_board_bottom.png">bottom</a> ·
+<a href="docs/png/neo_v2_main_board_copper.png">copper</a> · <a href="docs/png/neo_v2_soldering_map.png">soldering map</a> · <a href="docs/png/neo_v2_board_layout.png">layout plan</a></p>
 <h2 id="status">Status</h2>
-<p>31 December 2026:</p>
+<p>1 January 2027:</p>
 <table>
 <thead>
 <tr>
@@ -23,15 +25,15 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td>Layout of the main board on this chassis</td>
-<td>done, <strong>to validate</strong></td>
+<td>done</td>
 </tr>
 <tr>
 <td>Main board, schematic</td>
-<td>drawn, KiCad checks clean, <strong>to validate</strong></td>
+<td>drawn, KiCad checks clean</td>
 </tr>
 <tr>
 <td>Main board, PCB</td>
-<td>the file contains the chassis. Parts and tracks: after the OK and the <a href="docs/design.html#11-to-measure-to-buy-to-test">measures of a battery holder</a></td>
+<td>all 200 parts placed and connected, KiCad checks clean, <strong>to validate</strong>: <a href="docs/design.html#the-finished-board">the board</a>, <a href="docs/build.html">how to solder and test it</a></td>
 </tr>
 <tr>
 <td>Five risers for the eyes</td>
@@ -117,7 +119,8 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 <li><strong>Schematic editor:</strong> page 1 is the main board, pages 2 to 6 are the five risers (hierarchy on the left).</li>
 <li><strong>Riser boards:</strong> in the main KiCad window, open the folder <code>risers</code> in the tree on the left, then double-click a <code>.kicad_pcb</code>. KiCad
   has one board per project, so each riser is also a small project of its own.</li>
-<li><strong>PCB editor of the main project:</strong> the chassis with its holes, no parts yet.</li>
+<li><strong>PCB editor of the main project:</strong> the finished board. Alt+3 shows it in 3D.</li>
+<li><strong>Before ordering:</strong> print <a href="kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf"><code>4wd_camera_robot_neo_v2_real_size.pdf</code></a> at 100 % and put a battery holder on it.</li>
 </ul>
 <h2 id="folders">Folders</h2>
 <table>
@@ -150,7 +153,7 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td><code>kicad/outputs/</code></td>
-<td>schematic PDFs, parts list with order numbers, KiCad check reports</td>
+<td>schematic PDFs, board in real size and soldering map (PDF), parts list with order numbers, KiCad check reports</td>
 </tr>
 <tr>
 <td><code>kicad/scripts/</code></td>
@@ -162,11 +165,11 @@ lights and the servos, and the eyes on a <strong>plug-in riser</strong>. Started
 </tr>
 <tr>
 <td><code>docs/</code></td>
-<td><a href="docs/design.html">design</a> (power, connections, layout, parts, safety) and <a href="docs/risers.html">risers</a> (which one, dimensions, weights, soldering)</td>
+<td><a href="docs/design.html">design</a> (power, connections, layout, parts, safety), <a href="docs/build.html">build</a> (soldering order, tests) and <a href="docs/risers.html">risers</a> (which one, dimensions, weights, soldering)</td>
 </tr>
 </tbody>
 </table>
-<p>Every page has an HTML twin. After editing a <code>.md</code> file: <code>python3 kicad/scripts/md2html.py README.md docs/design.md docs/risers.md firmware/README.md</code>.</p>
+<p>Every page has an HTML twin. After editing a <code>.md</code> file: <code>python3 kicad/scripts/md2html.py README.md docs/design.md docs/build.md docs/risers.md firmware/README.md</code>.</p>
 <h2 id="safety">Safety</h2>
 <ul>
 <li>Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.</li>
