@@ -1995,7 +1995,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0ca9da3c-1fd8-585a-bdd5-948d4c8cf3fa")
-		(property "Reference" "J4"
+		(property "Reference" "J5004"
 			(at 260.35 50.53 0)
 			(effects
 				(font
@@ -2103,7 +2103,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1c56fed0-86f5-5b87-b051-ba7148225efe")
-		(property "Reference" "#PWR0917"
+		(property "Reference" "#PWR5917"
 			(at 232.41 41.91 0)
 			(effects
 				(font
@@ -2174,7 +2174,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2637a43b-615b-59af-aa0d-3b8c652bc264")
-		(property "Reference" "J3"
+		(property "Reference" "J5003"
 			(at 50.8 124.1 0)
 			(effects
 				(font
@@ -2274,7 +2274,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2a4710ca-3302-54f1-98aa-2d75968e7c23")
-		(property "Reference" "#PWR0901"
+		(property "Reference" "#PWR5901"
 			(at 55.88 63.5 90)
 			(effects
 				(font
@@ -2345,7 +2345,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "31d2da96-c1a1-56d9-a96c-19125771f8e2")
-		(property "Reference" "#PWR0912"
+		(property "Reference" "#PWR5912"
 			(at 137.16 96.52 90)
 			(effects
 				(font
@@ -2416,7 +2416,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "33067a83-3177-5c41-9349-e28e97603cfb")
-		(property "Reference" "#PWR0914"
+		(property "Reference" "#PWR5914"
 			(at 127 137.16 0)
 			(effects
 				(font
@@ -2487,7 +2487,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "35a57153-2330-5266-8560-333efdeffe51")
-		(property "Reference" "R7"
+		(property "Reference" "R5007"
 			(at 121.285 81.407 0)
 			(effects
 				(font
@@ -2589,7 +2589,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3a559da8-6b6b-5153-b93c-b6863d3acd84")
-		(property "Reference" "J5"
+		(property "Reference" "J5005"
 			(at 260.35 98.79 0)
 			(effects
 				(font
@@ -2697,7 +2697,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3f11b7ee-9b1d-5ddd-ab73-b7a2f9e35ff7")
-		(property "Reference" "C2"
+		(property "Reference" "C5002"
 			(at 152.781 132.207 0)
 			(effects
 				(font
@@ -2799,7 +2799,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "443f16e2-b3c9-53ec-b667-45c8117fd749")
-		(property "Reference" "R1"
+		(property "Reference" "R5001"
 			(at 234.315 44.577 0)
 			(effects
 				(font
@@ -2901,7 +2901,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4a3ea096-c643-5f97-b5a2-477b5332e769")
-		(property "Reference" "C1"
+		(property "Reference" "C5001"
 			(at 129.921 132.207 0)
 			(effects
 				(font
@@ -3003,7 +3003,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "579cc31f-a57b-5012-8a5f-0aa0a8f47d9c")
-		(property "Reference" "#PWR0922"
+		(property "Reference" "#PWR5922"
 			(at 245.11 90.17 0)
 			(effects
 				(font
@@ -3074,7 +3074,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "63e85d79-bb4f-5b66-8c00-bacdc5aede98")
-		(property "Reference" "#PWR0920"
+		(property "Reference" "#PWR5920"
 			(at 257.81 66.04 90)
 			(effects
 				(font
@@ -3145,7 +3145,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "67bbe380-0187-5f04-86f3-0a91b3c7f1be")
-		(property "Reference" "#PWR0923"
+		(property "Reference" "#PWR5923"
 			(at 257.81 110.49 90)
 			(effects
 				(font
@@ -3216,7 +3216,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "72db02cf-3d72-5b56-ae20-665fad2147ef")
-		(property "Reference" "#PWR0916"
+		(property "Reference" "#PWR5916"
 			(at 149.86 137.16 0)
 			(effects
 				(font
@@ -3287,7 +3287,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "828cb014-0ea3-5b22-aab9-d6e7eef93eac")
-		(property "Reference" "#PWR0913"
+		(property "Reference" "#PWR5913"
 			(at 127 129.54 0)
 			(effects
 				(font
@@ -3358,7 +3358,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "82dd13f2-d7ba-53bf-9465-0fdb73c732c6")
-		(property "Reference" "J1"
+		(property "Reference" "J5001"
 			(at 50.8 55.56 0)
 			(effects
 				(font
@@ -3464,7 +3464,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "83d8c8a7-0718-5913-9a91-dc8379d8efeb")
-		(property "Reference" "R4"
+		(property "Reference" "R5004"
 			(at 247.015 92.837 0)
 			(effects
 				(font
@@ -3566,7 +3566,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "876e0d5a-58f7-59e5-ac08-261f81f236d5")
-		(property "Reference" "J2"
+		(property "Reference" "J5002"
 			(at 50.8 93.62 0)
 			(effects
 				(font
@@ -3666,7 +3666,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8a1c7ba9-1c01-53a7-903c-7b1db6cebfeb")
-		(property "Reference" "#PWR0921"
+		(property "Reference" "#PWR5921"
 			(at 232.41 90.17 0)
 			(effects
 				(font
@@ -3737,7 +3737,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8d461bce-e623-5b8e-961f-8790da524155")
-		(property "Reference" "#PWR0924"
+		(property "Reference" "#PWR5924"
 			(at 257.81 114.3 90)
 			(effects
 				(font
@@ -3808,7 +3808,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a6052c5a-48c1-523f-bc21-64c8b3b8099f")
-		(property "Reference" "R2"
+		(property "Reference" "R5002"
 			(at 247.015 44.577 0)
 			(effects
 				(font
@@ -3910,7 +3910,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b3d3dcfe-0edc-5d84-9d84-dd2bfb354c22")
-		(property "Reference" "#PWR0908"
+		(property "Reference" "#PWR5908"
 			(at 147.32 104.14 0)
 			(effects
 				(font
@@ -3981,7 +3981,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b5147f3f-1c86-5127-977d-d062c988818d")
-		(property "Reference" "#PWR0902"
+		(property "Reference" "#PWR5902"
 			(at 55.88 66.04 90)
 			(effects
 				(font
@@ -4052,7 +4052,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "be82ac08-9f4f-584e-becd-c18d2b61ed05")
-		(property "Reference" "#PWR0919"
+		(property "Reference" "#PWR5919"
 			(at 257.81 62.23 90)
 			(effects
 				(font
@@ -4123,7 +4123,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c28a0c16-205f-5fe9-8043-c57dab9e1b70")
-		(property "Reference" "R3"
+		(property "Reference" "R5003"
 			(at 234.315 92.837 0)
 			(effects
 				(font
@@ -4225,7 +4225,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c46d13a3-a32e-5fdc-9ded-bbedcda3d382")
-		(property "Reference" "#PWR0918"
+		(property "Reference" "#PWR5918"
 			(at 245.11 41.91 0)
 			(effects
 				(font
@@ -4296,7 +4296,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cb042aad-3e55-5de8-b02d-098ff7521ebf")
-		(property "Reference" "#PWR0911"
+		(property "Reference" "#PWR5911"
 			(at 137.16 93.98 90)
 			(effects
 				(font
@@ -4367,7 +4367,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ce74b9ee-dd74-5598-bdfd-a0a4e535023c")
-		(property "Reference" "U1"
+		(property "Reference" "U5001"
 			(at 150.32 74.3 0)
 			(effects
 				(font
@@ -4509,7 +4509,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d1be8b9c-0c75-5106-ada5-60c2d1dc1733")
-		(property "Reference" "#PWR0907"
+		(property "Reference" "#PWR5907"
 			(at 147.32 73.66 0)
 			(effects
 				(font
@@ -4580,7 +4580,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d3c2bc65-531e-5cf3-abee-a4f38ccfe2c9")
-		(property "Reference" "#PWR0909"
+		(property "Reference" "#PWR5909"
 			(at 119.38 78.74 0)
 			(effects
 				(font
@@ -4651,7 +4651,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "dbe385d4-b420-5533-a3de-57942755ec0e")
-		(property "Reference" "#PWR0910"
+		(property "Reference" "#PWR5910"
 			(at 137.16 91.44 90)
 			(effects
 				(font
@@ -4722,7 +4722,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e12a889c-6aad-58b2-a0dc-8d2ef376e578")
-		(property "Reference" "#PWR0904"
+		(property "Reference" "#PWR5904"
 			(at 60.96 133.35 0)
 			(effects
 				(font
@@ -4793,7 +4793,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e462bf74-f347-5990-881b-8529b292edc1")
-		(property "Reference" "#PWR0915"
+		(property "Reference" "#PWR5915"
 			(at 149.86 129.54 0)
 			(effects
 				(font
@@ -4864,7 +4864,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "fa5bbb93-797b-51e9-9eac-6e232166e89f")
-		(property "Reference" "#PWR0903"
+		(property "Reference" "#PWR5903"
 			(at 60.96 102.87 0)
 			(effects
 				(font

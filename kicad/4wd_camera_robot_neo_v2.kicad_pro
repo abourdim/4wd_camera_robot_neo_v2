@@ -767,6 +767,26 @@
     [
       "a685dc69-2d08-583a-84ea-b41895418126",
       "Root"
+    ],
+    [
+      "261c7321-4f8a-501c-942f-6d16f78176f5",
+      "Riser two eyes"
+    ],
+    [
+      "d6e7aa0c-7f3e-5be0-b99f-380206953033",
+      "Riser one OLED"
+    ],
+    [
+      "d7fbaae1-1abd-55a4-8892-1465053b1919",
+      "Riser two eyes light"
+    ],
+    [
+      "0746841f-7208-592c-bd4c-9a940414430e",
+      "Riser one OLED light"
+    ],
+    [
+      "6fc99eca-98d5-5ed6-823d-767e782bcc04",
+      "Riser eyes only light"
     ]
   ],
   "text_variables": {}

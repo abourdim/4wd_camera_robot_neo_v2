@@ -1750,7 +1750,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0d44b222-a417-5f19-9d4b-b392ed0ee1c6")
-		(property "Reference" "#PWR0901"
+		(property "Reference" "#PWR4901"
 			(at 55.88 55.88 90)
 			(effects
 				(font
@@ -1821,7 +1821,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "22f14ec9-dd85-54ec-a0cb-9f662931308a")
-		(property "Reference" "#PWR0910"
+		(property "Reference" "#PWR4910"
 			(at 160.02 114.3 90)
 			(effects
 				(font
@@ -1892,7 +1892,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "37cbe8fe-18cb-571f-9f6e-771306d84c7e")
-		(property "Reference" "#PWR0903"
+		(property "Reference" "#PWR4903"
 			(at 60.96 87.63 0)
 			(effects
 				(font
@@ -1963,7 +1963,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "55dc8618-81c1-575a-8b03-df1172aa6fcf")
-		(property "Reference" "#PWR0902"
+		(property "Reference" "#PWR4902"
 			(at 55.88 58.42 90)
 			(effects
 				(font
@@ -2034,7 +2034,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5da09065-39ff-57a2-a525-38070bb71b6c")
-		(property "Reference" "#PWR0904"
+		(property "Reference" "#PWR4904"
 			(at 60.96 115.57 0)
 			(effects
 				(font
@@ -2105,7 +2105,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8368fdc1-e36d-5aa5-8379-a6704621e624")
-		(property "Reference" "#PWR0913"
+		(property "Reference" "#PWR4913"
 			(at 223.52 57.15 0)
 			(effects
 				(font
@@ -2176,7 +2176,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "88803f40-b74c-58ca-9da3-a1c420117fc3")
-		(property "Reference" "J2"
+		(property "Reference" "J4002"
 			(at 50.8 78.38 0)
 			(effects
 				(font
@@ -2276,7 +2276,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "984699b6-e4ad-536f-9a69-85a99ea30dbb")
-		(property "Reference" "#PWR0914"
+		(property "Reference" "#PWR4914"
 			(at 248.92 49.53 0)
 			(effects
 				(font
@@ -2347,7 +2347,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "98e31877-f0d7-5716-a9c1-58a32ddf98f4")
-		(property "Reference" "C1"
+		(property "Reference" "C4001"
 			(at 226.441 52.197 0)
 			(effects
 				(font
@@ -2449,7 +2449,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9bf116fa-f24c-5d1d-83ab-a12e0efa09e9")
-		(property "Reference" "#PWR0915"
+		(property "Reference" "#PWR4915"
 			(at 248.92 57.15 0)
 			(effects
 				(font
@@ -2520,7 +2520,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9f960396-579d-515c-b479-425d61cd6c3f")
-		(property "Reference" "#PWR0908"
+		(property "Reference" "#PWR4908"
 			(at 157.48 58.42 90)
 			(effects
 				(font
@@ -2591,7 +2591,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a05def43-f3b9-5eb0-b90e-6510c3e7f586")
-		(property "Reference" "R1"
+		(property "Reference" "R4001"
 			(at 151.765 127.127 0)
 			(effects
 				(font
@@ -2693,7 +2693,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a412ef36-88b9-5940-9064-3d86c36ebdc1")
-		(property "Reference" "#PWR0907"
+		(property "Reference" "#PWR4907"
 			(at 157.48 54.61 90)
 			(effects
 				(font
@@ -2764,7 +2764,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a8c094fb-0015-50db-a92b-14432586c1c8")
-		(property "Reference" "#PWR0909"
+		(property "Reference" "#PWR4909"
 			(at 160.02 111.76 90)
 			(effects
 				(font
@@ -2835,7 +2835,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b3163465-4f22-59ec-9093-264242d1b0b8")
-		(property "Reference" "J3"
+		(property "Reference" "J4003"
 			(at 50.8 106.32 0)
 			(effects
 				(font
@@ -2935,7 +2935,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "bef1c957-df81-5a98-9d52-add5b1cd3bdc")
-		(property "Reference" "U1"
+		(property "Reference" "U4001"
 			(at 162.56 107.68 0)
 			(effects
 				(font
@@ -3049,7 +3049,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c6259726-60fe-588d-9b5f-3660910bfb12")
-		(property "Reference" "#PWR0911"
+		(property "Reference" "#PWR4911"
 			(at 149.86 132.08 0)
 			(effects
 				(font
@@ -3120,7 +3120,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c80c588c-b68c-520a-a823-5a4ebc68f6ca")
-		(property "Reference" "C2"
+		(property "Reference" "C4002"
 			(at 251.841 52.197 0)
 			(effects
 				(font
@@ -3222,7 +3222,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d490fbf9-c46b-5ac8-baa4-db533a0766a6")
-		(property "Reference" "#PWR0912"
+		(property "Reference" "#PWR4912"
 			(at 223.52 49.53 0)
 			(effects
 				(font
@@ -3293,7 +3293,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e28bfee2-b8de-5fc4-b90b-6dba481cd6fa")
-		(property "Reference" "J4"
+		(property "Reference" "J4004"
 			(at 160.02 42.91 0)
 			(effects
 				(font
@@ -3401,7 +3401,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "fc722a39-cd72-5570-af3a-8a601f55df52")
-		(property "Reference" "J1"
+		(property "Reference" "J4001"
 			(at 50.8 47.94 0)
 			(effects
 				(font
