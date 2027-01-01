@@ -10,8 +10,8 @@ To zoom in: [the map as PDF](../kicad/outputs/4wd_camera_robot_neo_v2_soldering_
 
 ## Order the board
 
-1. **Try it on paper first.** Print [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) on A4 at 100 %. Put a battery holder on it: its two
-   pins must fall on the two slots. With an external antenna, put its connector on the hole too.
+1. **Try it on paper first.** Print [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) on A4 at 100 %. Put your battery holder on it. Single
+   holder: its two pins must fall on the two slots. Double holder: its two screw holes must lie over the two M3 slots. With an external antenna, put its connector on the hole too.
 2. At [JLCPCB](https://cart.jlcpcb.com/quote), upload [`4wd_camera_robot_neo_v2.zip`](../kicad/production/4wd_camera_robot_neo_v2.zip) from `kicad/production/`. This one file is
    enough for bare boards.
 3. Choose the options of this table. Then compare their picture with the one below: it is drawn from the same file.
@@ -38,7 +38,11 @@ To zoom in: [the map as PDF](../kicad/outputs/4wd_camera_robot_neo_v2_soldering_
 
 **If JLCPCB solders the parts:** top side only, with `bom_cms.csv` and `positions.csv`. D8, D19, D23 and D28 are on the bottom: solder them by hand. In their preview,
 look at every chip, diode, LED and large capacitor before you pay: pin 1 and the plus must be as on the board. The directions were compared with the part drawings
-of LCSC, and 30 parts needed a correction: U2, U6, U8, C12, C68, C69 and all NeoPixels. Not compared: U9, which has no drawing there.
+of LCSC, and 31 parts needed a correction: U2, U6, U8, U9, C12, C68, C69 and all NeoPixels. All were seen correct in the JLCPCB preview on 1 January 2027.
+
+**Ready for JLCPCB, 1 January 2027:** `kicad/production/jlc_assembly/` has a parts list and a position file made for their stock of that day. `..._all_smd_top`:
+160 parts, type *Standard*. `..._without_neopixels`: 140 parts, type *Economic*. Use the two files of one pair together: their NeoPixel C22461793 needs another angle than C2843785.
+In their parts list, U5 must be C84681.
 
 **After a change on the board,** make all these files again: button *Fabrication Toolkit* in the KiCad PCB editor, then `scripts/split_bom.py` as written in it. The
 corrections are in the KiCad files (field `FT Rotation Offset`).
@@ -225,11 +229,11 @@ are tested in step 7, because they never run on USB alone.
 
 ## Step 7: cells, motors, servos
 
-1. Battery holders: plus of the holder at the `+` of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
+1. Battery holders (or [one double holder](design.md#the-double-holder): red wire on `+`, black wire on `-`, plastic M3 screws): plus of the holder at the `+` of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
    board.
 2. Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
    lines at the drivers. `A` and `B` are printed beside the pads.
-3. **Take the supply or the pack off J1 and J3.** From now on never together with the cells.
+3. Double holder: measure its wires with both cells before you solder them, about 8 V. **Take the supply or the pack off J1 and J3.** From now on never together with the cells.
 4. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.
 5. USB cable in, press POWER for a second. `./launch.sh board levels` shows each cell. Then, wheels in the air: `./launch.sh board motors`, and
    `./launch.sh board servos`.

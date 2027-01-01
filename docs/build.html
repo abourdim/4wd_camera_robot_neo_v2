@@ -9,8 +9,8 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 <p>To zoom in: <a href="../kicad/outputs/4wd_camera_robot_neo_v2_soldering_map.pdf">the map as PDF</a>. Order numbers: <a href="../kicad/outputs/neo_v2_parts.csv">neo_v2_parts.csv</a>.</p>
 <h2 id="order-the-board">Order the board</h2>
 <ol>
-<li><strong>Try it on paper first.</strong> Print <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the board in real size</a> on A4 at 100 %. Put a battery holder on it: its two
-   pins must fall on the two slots. With an external antenna, put its connector on the hole too.</li>
+<li><strong>Try it on paper first.</strong> Print <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the board in real size</a> on A4 at 100 %. Put your battery holder on it. Single
+   holder: its two pins must fall on the two slots. Double holder: its two screw holes must lie over the two M3 slots. With an external antenna, put its connector on the hole too.</li>
 <li>At <a href="https://cart.jlcpcb.com/quote">JLCPCB</a>, upload <a href="../kicad/production/4wd_camera_robot_neo_v2.zip"><code>4wd_camera_robot_neo_v2.zip</code></a> from <code>kicad/production/</code>. This one file is
    enough for bare boards.</li>
 <li>Choose the options of this table. Then compare their picture with the one below: it is drawn from the same file.</li>
@@ -79,7 +79,10 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 </table>
 <p><strong>If JLCPCB solders the parts:</strong> top side only, with <code>bom_cms.csv</code> and <code>positions.csv</code>. D8, D19, D23 and D28 are on the bottom: solder them by hand. In their preview,
 look at every chip, diode, LED and large capacitor before you pay: pin 1 and the plus must be as on the board. The directions were compared with the part drawings
-of LCSC, and 30 parts needed a correction: U2, U6, U8, C12, C68, C69 and all NeoPixels. Not compared: U9, which has no drawing there.</p>
+of LCSC, and 31 parts needed a correction: U2, U6, U8, U9, C12, C68, C69 and all NeoPixels. All were seen correct in the JLCPCB preview on 1 January 2027.</p>
+<p><strong>Ready for JLCPCB, 1 January 2027:</strong> <code>kicad/production/jlc_assembly/</code> has a parts list and a position file made for their stock of that day. <code>..._all_smd_top</code>:
+160 parts, type <em>Standard</em>. <code>..._without_neopixels</code>: 140 parts, type <em>Economic</em>. Use the two files of one pair together: their NeoPixel C22461793 needs another angle than C2843785.
+In their parts list, U5 must be C84681.</p>
 <p><strong>After a change on the board,</strong> make all these files again: button <em>Fabrication Toolkit</em> in the KiCad PCB editor, then <code>scripts/split_bom.py</code> as written in it. The
 corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 <h2 id="what-it-costs">What it costs</h2>
@@ -540,11 +543,11 @@ are tested in step 7, because they never run on USB alone.</p>
 </ul>
 <h2 id="step-7-cells-motors-servos">Step 7: cells, motors, servos</h2>
 <ol>
-<li>Battery holders: plus of the holder at the <code>+</code> of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
+<li>Battery holders (or <a href="design.html#the-double-holder">one double holder</a>: red wire on <code>+</code>, black wire on <code>-</code>, plastic M3 screws): plus of the holder at the <code>+</code> of the board. The two cells lie in opposite directions. Solder, then cut the pins below the
    board.</li>
 <li>Ball caster, on its two 6.5 mm standoffs. Motors: their wires go to J9, J7, J18 and J16, at the outside. J8, J6, J17 and J15 are the same
    lines at the drivers. <code>A</code> and <code>B</code> are printed beside the pads.</li>
-<li><strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
+<li>Double holder: measure its wires with both cells before you solder them, about 8 V. <strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
 <li>Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
 <li>USB cable in, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
    <code>./launch.sh board servos</code>.</li>

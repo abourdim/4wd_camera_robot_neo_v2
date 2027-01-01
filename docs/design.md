@@ -74,7 +74,7 @@ Schematic: [power](png/neo_v2_schematic_1_power.png) · [other changes](png/neo_
 
 | Block | Parts | What it does |
 |---|---|---|
-| Cells | BT1, BT2 (or J1, or J3) | two single holders in series. For an external 2S pack **instead of** the cells: J1 (JST-PH) or J3 (screw terminal) |
+| Cells | BT1, BT2 (or BT3, or J1, or J3) | two single holders in series, or [one double holder with wires](#the-double-holder) on the same place. For an external 2S pack **instead of** the cells: J1 (JST-PH) or J3 (screw terminal) |
 | Fuse | F1, 5 A fast, SMD, soldered on the board (Littelfuse 0451005.MRL) | against a short circuit. A new fuse must be soldered |
 | Reverse block | Q2 + Q8 (AO3401A), Q9, R56, R57 | cells upside down: nothing happens, even with USB plugged in and POWER pressed |
 | Switch | Q1 + Q7 (AO3401A), R16, C56 | on / off with a soft start of about 10 ms |
@@ -166,7 +166,7 @@ L9110S are rated 6.5 V and see up to 8.4 V here.
 | CH6 | `BAT_SENSE` | R7 / R17, 470k / **100k** | **5.7** (v1: 2) | whole pack, 8.4 V → 1.47 V |
 | CH7 | `VSYS_SENSE` | R25 / R26, **470k / 100k** | **5.7** (v1: 2) | after the switch; about 4 V = USB only |
 
-Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3) CH0 reads 0 V: use half of the pack.
+Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3, or a double holder without the `MID` wire) CH0 reads 0 V: use half of the pack.
 
 ### The I²C bus
 
@@ -238,6 +238,7 @@ To scale, on the chassis of [`chassis.svg`](../chassis.svg) (LightBurn: `chassis
 - Cells: two places of **22 mm** each, y 78.0 to 122.0. The holder BH-18650-A1AJ006 is 75.5 × 21.0 mm (±1) and 18.2 mm high
   ([datasheet](https://www.lcsc.com/datasheet/C5290175.pdf)). Its two flat pins, 5.1 mm wide, stand 70 mm apart (x = 97.4 and 167.4). They are 7.5 mm
   long: cut them below the board.
+- Double holder BT3, instead of the two single ones: middle at 132.43 / 102.25, about 77 × 40 × 21 mm: [details](#the-double-holder).
 - Riser: back face y = 68.6, front face y = 67.0 (light risers, 0.8 mm: y = 67.8). Sockets J25 to J27: **centre y = 69.87**, x = 118.23 / 132.43 / 146.63.
   A 90° header puts its pins 1.27 mm behind the riser, so the sockets touch its back.
 - IMU: socket J12 on the centre line, y 72.3 to 74.9, between the riser sockets and cell 1. The module **stands upright**, as on v1, on a
@@ -316,6 +317,7 @@ Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light 
 | 5 V, converter to the farthest part | 49 mV |
 | Ground | 30 mV |
 | Pack on J3 / J1 to the fuse | 93 / 95 mV |
+| Wire pads of the double holder: plus to the fuse / ground to the farthest part | 7 / 32 mV |
 
 **Why some parts stand where they stand:**
 
@@ -333,10 +335,10 @@ Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the light 
 | Stayed at their place (71) | ESP32-CAM, both battery holders, all NeoPixels with their capacitors, servos, bumpers, IMU, all sockets for modules (J12, J19 to J27), motor pads at the motors, USB-C, J1, J3, POWER and USER buttons, buzzer, R48. The outline too |
 | Moved a little | knobs: 0.85 mm forward, still centred. Light sensor: 1 mm to the left. BOOT: 3 mm back |
 | Moved into their frames (the other parts) | U6 with its capacitors to its own frame between INPUTS and BUMPERS. Q10, D34 and R58 from the rear left driver to the USB-C socket. J5 from behind the I²C chips to the side of its chip U8. All small parts of the drivers, of the power switch and of the measuring |
-| New | the two holes for an [external antenna](#external-antenna), H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears |
+| New | the two holes for an [external antenna](#external-antenna), H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a [double holder](#the-double-holder), BT3, for which three signal tracks under the cells were moved a little (`M_RL_IA`, `BUMP_RL`, `PWR_BTN`) |
 
-**Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put a battery holder
-on it: its two pins must fall on the two slots. Put your antenna connector on it too, if you use one. Then: [order the board](build.md#order-the-board).
+**Print it before you order it:** [the board in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf), A4 at 100 %. Put your battery holder
+on it. Single holder: its two pins must fall on the two slots. Double holder: its two screw holes must lie over the two M3 slots. Put your antenna connector on it too, if you use one. Then: [order the board](build.md#order-the-board).
 
 <details><summary>All blocks of the finished board, in mm (x from, to / y from, to / height)</summary>
 
@@ -405,6 +407,26 @@ on it: its two pins must fall on the two slots. Put your antenna connector on it
 | J1, JST-PH for a 2S pack | 108.3 to 115.1 | 149.8 to 158.4 | 6 |
 
 </details>
+
+### The double holder
+
+Instead of the two single holders BT1 and BT2, **one plastic holder for 2 × 18650 with two wires** fits on the same place (BT3). Use one or the other, never both.
+
+![Place for the double holder](png/neo_v2_double_holder.png)
+
+| | |
+|---|---|
+| Size | about 77 × 40 × 21 mm. The dashed outline on the board shows its place |
+| Screws | two slots of 3.3 × 6.4 mm for M3, in the middle of the length, one below each cell: x = 132.43, y = 92.25 and 112.25. They fit holes that are **17 to 23 mm** apart across the width. Measured on the holder: about 20 mm |
+| Red wire | the square pad `+`, top left of the cells |
+| Black wire | the round pad `-`, beside it |
+| `MID`, top right | optional: a wire from the contact between the two cells, to measure each cell |
+
+- **Put the holder on the print in real size before you order the board.** The distance of the holes was measured. The outside size is that of [a shop](https://www.rcshopbd.com/product/18650-battery-holder-case-1-2-3-4-slots/) for this type, and the holes are drawn in the middle of the length.
+- **It must be wired in series.** Two charged cells give about 8 V on the wires. About 4 V means parallel: do not use it.
+- **Use plastic screws and nuts,** or a plastic washer: copper runs near the slots on the bottom.
+- **The thin wires** of these holders carry about 3 A, and F1 is a 5 A fuse. With blocked motors they can get hot before the fuse melts: solder thicker wires (0.5 mm² or more) to the contacts.
+- Without the `MID` wire the robot sees the whole pack only, not each cell.
 
 ### External antenna
 
@@ -536,7 +558,7 @@ Done with **KiCad 9.0.8**, with the board rules of v1. The project was also open
 | Missing connections | 0 | 0 | 0 | 0 |
 | Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 1 January 2027, 16:53, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 1 January 2027, 19:42, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -583,7 +605,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 
 | What | Why |
 |---|---|
-| 18650 holder: put one on [the print in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) | before ordering the main board. The datasheet allows ±3 mm on the pin distance |
+| 18650 holder, single or double: put it on [the print in real size](../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) | before ordering the main board. The datasheet allows ±3 mm on the pin distance |
 | ESP32-CAM: does the ribbon leave its connector towards the antenna? | the ribbon path assumes yes |
 | Camera with a 120 mm ribbon: buy one, test the picture | before ordering the risers |
 | OLED and VL53L0X modules: compare the pin names with the riser pictures | before ordering the risers |
@@ -596,7 +618,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 - Charge the cells outside, both together, in the 2-slot charger. Always use the same two cells: same type, same age.
 - The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.
-- Cells in the holders **or** one pack on J1 **or** one pack on J3: never two of them.
+- Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
 - Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.
 
 ## 13. Files

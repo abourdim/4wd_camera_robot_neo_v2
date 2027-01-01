@@ -18,7 +18,7 @@ More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/ne
 | Chassis | [`chassis.svg`](chassis.svg), 134.9 × 167.8 mm |
 | Layout of the main board on this chassis | done |
 | Main board, schematic | drawn, KiCad checks clean |
-| Main board, PCB | all 200 parts placed and connected, and four empty places for large capacitors. KiCad checks clean. Parts with the same function stand in one frame with its name. **Validated on 1 January 2027**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
+| Main board, PCB | all 200 parts placed and connected, and empty places for large capacitors and for [one double battery holder](docs/design.md#the-double-holder) instead of two single ones. KiCad checks clean. Parts with the same function stand in one frame with its name. **Validated on 1 January 2027**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
 | Five risers for the eyes | schematic and board done. To be ordered first: **"eyes only, light"**. [risers](docs/risers.md) |
 | Parts | in stock, except the fuses and a few more: [list](missing_parts_to_order_31122026.html) |
 | Order files | main board: ready, [how to order it](docs/build.md#order-the-board). Riser "eyes only, light": ready, `kicad/risers/eyes_only_light/production/`, **0.8 mm thick**. The other risers: after validation |
@@ -53,7 +53,7 @@ Open **`kicad/4wd_camera_robot_neo_v2.kicad_pro`**.
 - **Riser boards:** in the main KiCad window, open the folder `risers` in the tree on the left, then double-click a `.kicad_pcb`. KiCad
   has one board per project, so each riser is also a small project of its own.
 - **PCB editor of the main project:** the finished board. Alt+3 shows it in 3D.
-- **Before ordering:** print [`4wd_camera_robot_neo_v2_real_size.pdf`](kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) at 100 % and put a battery holder on it,
+- **Before ordering:** print [`4wd_camera_robot_neo_v2_real_size.pdf`](kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf) at 100 % and put your battery holder on it,
   and the connector of your antenna if you use one. Then: [order the board](docs/build.md#order-the-board).
 
 ## Folders
@@ -76,6 +76,6 @@ Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/
 ## Safety
 
 - Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.
-- Cells in the holders **or** one pack on J1 **or** one pack on J3: never two of them.
+- Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
 - Never replace the fuse F1 by a wire or a bigger fuse.
 - Leave C13 to C16 on the rear ears empty, and put no metal screw in the hole of an ear: [why](docs/design.md#large-capacitors-on-the-rear-ears).

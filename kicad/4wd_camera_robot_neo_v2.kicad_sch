@@ -11661,7 +11661,7 @@
 		)
 		(uuid "7b64a974-2bc1-589c-84d2-ed6824a28ec5")
 	)
-	(text "J1 or J3: external 2S pack\ninstead of the two cells.\nJ1 is made for 2 A."
+	(text "Use only one: BT1 + BT2,\nor BT3, or J1, or J3.\nJ1 is made for 2 A."
 		(exclude_from_sim no)
 		(at 486 92.6 0)
 		(effects
@@ -31292,6 +31292,203 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 508 38.1 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "08298413-4736-59d5-9993-396388087bba")
+		(property "Reference" "BT3"
+			(at 510.5 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2x18650 double holder"
+			(at 488 32.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neo_v2:BatteryHolder_2x18650_Wires_77x40mm_Overlap"
+			(at 508 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 508 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "double holder with wires, on the same place as BT1 and BT2"
+			(at 508 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2x18650 plastic holder in series, 77 x 40 x 21 mm, two wires, instead of BT1 and BT2"
+			(at 508 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0add70e6-a531-5036-b785-5f69b795210c")
+		)
+		(pin "2"
+			(uuid "394b57cc-7dbc-5497-81cd-e57ca4ead860")
+		)
+		(pin "3"
+			(uuid "c0bae214-98b1-5640-afde-84f2d80f6a10")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "BT3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 492.76 35.56) (xy 502.92 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24479f98-84b0-594c-ae67-780d8bc54c57")
+	)
+	(label "BAT_RAW"
+		(at 492.76 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ab9c2ed-52e8-5c72-983d-1b09b83933b2")
+	)
+	(wire
+		(pts
+			(xy 492.76 38.1) (xy 502.92 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59239b5d-c2dc-5756-ad9c-2cae692bb543")
+	)
+	(label "BAT_MID"
+		(at 492.76 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12134fe0-4e0c-517f-bde2-9d2846634bcb")
+	)
+	(wire
+		(pts
+			(xy 497.84 40.64) (xy 502.92 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "114d1575-4269-5ed7-ae69-5c816636b39c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 497.84 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae706524-79c9-54fa-ace3-95ec24d9b226")
+		(property "Reference" "#PWR0980"
+			(at 497.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 497.84 45.085 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 497.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 497.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 497.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e7df542c-b63c-538d-b998-c41836e80060")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0980")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 467.36 55.88 0)
 		(unit 1)
@@ -48794,6 +48991,15 @@
 			)
 		)
 		(property "MPN" "XL9535 (XINLUDA), TCA9535 compatible"
+			(at 48.26 248.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "FT Rotation Offset" "90"
 			(at 48.26 248.92 0)
 			(effects
 				(font

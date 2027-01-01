@@ -170,8 +170,8 @@ parts list.</p>
 <tbody>
 <tr>
 <td>Cells</td>
-<td>BT1, BT2 (or J1, or J3)</td>
-<td>two single holders in series. For an external 2S pack <strong>instead of</strong> the cells: J1 (JST-PH) or J3 (screw terminal)</td>
+<td>BT1, BT2 (or BT3, or J1, or J3)</td>
+<td>two single holders in series, or <a href="#the-double-holder">one double holder with wires</a> on the same place. For an external 2S pack <strong>instead of</strong> the cells: J1 (JST-PH) or J3 (screw terminal)</td>
 </tr>
 <tr>
 <td>Fuse</td>
@@ -399,7 +399,7 @@ L9110S are rated 6.5 V and see up to 8.4 V here.</p>
 </tr>
 </tbody>
 </table>
-<p>Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3) CH0 reads 0 V: use half of the pack.</p>
+<p>Cell 1 = pack − cell 2. Without the middle point (external pack on J1 or J3, or a double holder without the <code>MID</code> wire) CH0 reads 0 V: use half of the pack.</p>
 <h3 id="the-i2c-bus">The I²C bus</h3>
 <table>
 <thead>
@@ -566,6 +566,7 @@ SDA and 12.1 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.</p>
 <li>Cells: two places of <strong>22 mm</strong> each, y 78.0 to 122.0. The holder BH-18650-A1AJ006 is 75.5 × 21.0 mm (±1) and 18.2 mm high
   (<a href="https://www.lcsc.com/datasheet/C5290175.pdf">datasheet</a>). Its two flat pins, 5.1 mm wide, stand 70 mm apart (x = 97.4 and 167.4). They are 7.5 mm
   long: cut them below the board.</li>
+<li>Double holder BT3, instead of the two single ones: middle at 132.43 / 102.25, about 77 × 40 × 21 mm: <a href="#the-double-holder">details</a>.</li>
 <li>Riser: back face y = 68.6, front face y = 67.0 (light risers, 0.8 mm: y = 67.8). Sockets J25 to J27: <strong>centre y = 69.87</strong>, x = 118.23 / 132.43 / 146.63.
   A 90° header puts its pins 1.27 mm behind the riser, so the sockets touch its back.</li>
 <li>IMU: socket J12 on the centre line, y 72.3 to 74.9, between the riser sockets and cell 1. The module <strong>stands upright</strong>, as on v1, on a
@@ -773,6 +774,10 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 <td>Pack on J3 / J1 to the fuse</td>
 <td>93 / 95 mV</td>
 </tr>
+<tr>
+<td>Wire pads of the double holder: plus to the fuse / ground to the farthest part</td>
+<td>7 / 32 mV</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Why some parts stand where they stand:</strong></p>
@@ -807,12 +812,12 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>New</td>
-<td>the two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears</td>
+<td>the two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a <a href="#the-double-holder">double holder</a>, BT3, for which three signal tracks under the cells were moved a little (<code>M_RL_IA</code>, <code>BUMP_RL</code>, <code>PWR_BTN</code>)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Print it before you order it:</strong> <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the board in real size</a>, A4 at 100 %. Put a battery holder
-on it: its two pins must fall on the two slots. Put your antenna connector on it too, if you use one. Then: <a href="build.html#order-the-board">order the board</a>.</p>
+<p><strong>Print it before you order it:</strong> <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the board in real size</a>, A4 at 100 %. Put your battery holder
+on it. Single holder: its two pins must fall on the two slots. Double holder: its two screw holes must lie over the two M3 slots. Put your antenna connector on it too, if you use one. Then: <a href="build.html#order-the-board">order the board</a>.</p>
 <details><summary>All blocks of the finished board, in mm (x from, to / y from, to / height)</summary>
 
 | Block | x | y | Height |
@@ -881,6 +886,46 @@ on it: its two pins must fall on the two slots. Put your antenna connector on it
 
 </details>
 
+<h3 id="the-double-holder">The double holder</h3>
+<p>Instead of the two single holders BT1 and BT2, <strong>one plastic holder for 2 × 18650 with two wires</strong> fits on the same place (BT3). Use one or the other, never both.</p>
+<p><img alt="Place for the double holder" src="png/neo_v2_double_holder.png" /></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>about 77 × 40 × 21 mm. The dashed outline on the board shows its place</td>
+</tr>
+<tr>
+<td>Screws</td>
+<td>two slots of 3.3 × 6.4 mm for M3, in the middle of the length, one below each cell: x = 132.43, y = 92.25 and 112.25. They fit holes that are <strong>17 to 23 mm</strong> apart across the width. Measured on the holder: about 20 mm</td>
+</tr>
+<tr>
+<td>Red wire</td>
+<td>the square pad <code>+</code>, top left of the cells</td>
+</tr>
+<tr>
+<td>Black wire</td>
+<td>the round pad <code>-</code>, beside it</td>
+</tr>
+<tr>
+<td><code>MID</code>, top right</td>
+<td>optional: a wire from the contact between the two cells, to measure each cell</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Put the holder on the print in real size before you order the board.</strong> The distance of the holes was measured. The outside size is that of <a href="https://www.rcshopbd.com/product/18650-battery-holder-case-1-2-3-4-slots/">a shop</a> for this type, and the holes are drawn in the middle of the length.</li>
+<li><strong>It must be wired in series.</strong> Two charged cells give about 8 V on the wires. About 4 V means parallel: do not use it.</li>
+<li><strong>Use plastic screws and nuts,</strong> or a plastic washer: copper runs near the slots on the bottom.</li>
+<li><strong>The thin wires</strong> of these holders carry about 3 A, and F1 is a 5 A fuse. With blocked motors they can get hot before the fuse melts: solder thicker wires (0.5 mm² or more) to the contacts.</li>
+<li>Without the <code>MID</code> wire the robot sees the whole pack only, not each cell.</li>
+</ul>
 <h3 id="external-antenna">External antenna</h3>
 <p>The ESP32-CAM has its own printed antenna. For a longer Wi-Fi range, the board has two holes for an external one:</p>
 <p><img alt="How to fix the external antenna" src="png/neo_v2_antenna.png" /></p>
@@ -1193,7 +1238,7 @@ power on and off, USB, weak or unequal cells, each riser, all demos and apps. No
 </tr>
 </tbody>
 </table>
-<p>KiCad reports of 1 January 2027, 16:53, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
+<p>KiCad reports of 1 January 2027, 19:42, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.</p>
 <p>Other checks:</p>
@@ -1241,7 +1286,7 @@ for f in risers/*/*.kicad_pcb; do &quot;$K&quot; pcb drc --schematic-parity -o o
 </thead>
 <tbody>
 <tr>
-<td>18650 holder: put one on <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the print in real size</a></td>
+<td>18650 holder, single or double: put it on <a href="../kicad/outputs/4wd_camera_robot_neo_v2_real_size.pdf">the print in real size</a></td>
 <td>before ordering the main board. The datasheet allows ±3 mm on the pin distance</td>
 </tr>
 <tr>
@@ -1275,7 +1320,7 @@ for f in risers/*/*.kicad_pcb; do &quot;$K&quot; pcb drc --schematic-parity -o o
 <li>Charge the cells outside, both together, in the 2-slot charger. Always use the same two cells: same type, same age.</li>
 <li>The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.</li>
-<li>Cells in the holders <strong>or</strong> one pack on J1 <strong>or</strong> one pack on J3: never two of them.</li>
+<li>Two single holders <strong>or</strong> one double holder <strong>or</strong> one pack on J1 <strong>or</strong> one pack on J3: never two of them.</li>
 <li>Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.</li>
 </ul>
 <h2 id="13-files">13. Files</h2>
