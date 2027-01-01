@@ -139,7 +139,7 @@ parts list.</p>
 <h2 id="3-rules-of-this-design">3. Rules of this design</h2>
 <p>These come from the design review of 30 December 2026 to 1 January 2027:</p>
 <ul>
-<li>Parts come from the workshop stock first. Exception: the SMD fuse holder F1, chosen on LCSC.</li>
+<li>Parts come from the workshop stock first. Exception: the SMD fuse F1, chosen on LCSC.</li>
 <li><strong>Everything is on top.</strong> Only exception: the 4 centre NeoPixels, below, as on v1.</li>
 <li><strong>The NeoPixels do not move</strong> on their round corners: their places are read from the v1 board file. On the new chassis these corners
   stand 5 mm further out.</li>
@@ -175,8 +175,8 @@ parts list.</p>
 </tr>
 <tr>
 <td>Fuse</td>
-<td>F1, 5 A, in an SMD holder (Littelfuse 154)</td>
-<td>against a short circuit. The fuse can be changed without soldering</td>
+<td>F1, 5 A fast, SMD, soldered on the board (Littelfuse 0451005.MRL)</td>
+<td>against a short circuit. A new fuse must be soldered</td>
 </tr>
 <tr>
 <td>Reverse block</td>
@@ -198,8 +198,22 @@ parts list.</p>
 <td>C68, C69 (220 µF 16 V)</td>
 <td>4 motor drivers and the 5 V converter</td>
 </tr>
+<tr>
+<td>Reserve on the rear ears, <strong>not fitted</strong></td>
+<td>left C13 (4700 µF) or C16 (10000 µF), right C14 (4700 µF) or C15 (10000 µF)</td>
+<td>places for large capacitors on <code>VSYS</code>, <a href="#large-capacitors-on-the-rear-ears">see below</a></td>
+</tr>
 </tbody>
 </table>
+<h3 id="large-capacitors-on-the-rear-ears">Large capacitors on the rear ears</h3>
+<p>As on v1, each rear ear has two capacitor places on top of each other: fit <strong>one, not both</strong>. They stand crosswise, so each has its own two
+holes and its own <code>+</code>. All four stay <strong>empty</strong> for now:</p>
+<ul>
+<li><strong>The switch-on is too fast for them.</strong> Two times 4700 µF at 8.4 V take 0.35 J, four times more than on v1 (4.2 V). By estimate the current
+  can reach 30 A or more for some milliseconds, near or above what Q1 and Q7 can take (27 A, short pulse). The soft start (R16, C56) was made for the
+  440 µF of C68 and C69. It must become much slower first, and be measured.</li>
+<li><strong>No metal screw in the hole of an ear.</strong> The <code>+</code> pads are 2.5 mm from its centre and carry the battery voltage: a screw head would touch them.</li>
+</ul>
 <p><strong>J1</strong> is the battery connector of v1, with the same polarity: pin 1 = plus. JST-PH is made for 2 A: enough for normal driving. For long, hard
 driving take the cells or J3.</p>
 <p>Two transistors side by side share the current: at 4 A each one heats 0.24 W instead of 0.96 W for a single one. The
@@ -487,7 +501,7 @@ SDA and 12.1 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.</p>
 <tbody>
 <tr>
 <td>Removed</td>
-<td>U3, U4, U12, Q4 to Q6, D2, D5 to D7, J2, J10, J11, J13, J14, SW3, R8, R9, R12, R15, R18, R20 to R23, R41 to R45, C2, C3, C6, C13 to C16, C25</td>
+<td>U3, U4, U12, Q4 to Q6, D2, D5 to D7, J2, J10, J11, J13, J14, SW3, R8, R9, R12, R15, R18, R20 to R23, R41 to R45, C2, C3, C6, C25</td>
 </tr>
 <tr>
 <td>New</td>
@@ -567,7 +581,7 @@ SDA and 12.1 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.</p>
   high (display only). The v2 board uses 0.</li>
 </ul>
 <h3 id="the-finished-board">The finished board</h3>
-<p><code>kicad/4wd_camera_robot_neo_v2.kicad_pcb</code>: two copper layers, 200 parts, all connections made, 0 messages in the KiCad check.</p>
+<p><code>kicad/4wd_camera_robot_neo_v2.kicad_pcb</code>: two copper layers, 200 parts and 4 empty capacitor places, all connections made, 0 messages in the KiCad check.</p>
 <p><img alt="The main board from the top" src="png/neo_v2_main_board_top.png" /></p>
 <p><a href="png/neo_v2_main_board_bottom.png">Bottom view</a>. The names of all pins are also on the bottom, as on v1. The QR code opens the v2 repository.
 A thick bar shows which way round the diodes and the NeoPixels go: band of the diode, cut corner of the LED. v1 has no such marks.</p>
@@ -681,7 +695,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 </tbody>
 </table>
-<p>Without a frame: the sockets, the ESP32-CAM, SW1 <code>BOOT</code>, SW2 <code>POWER</code>, the light sensor R46, the large capacitors C12 (5 V), C68 and C69 (<code>VSYS</code>), C38
+<p>Without a frame: the sockets, the ESP32-CAM, SW1 <code>BOOT</code>, SW2 <code>POWER</code>, the light sensor R46, the large capacitors C12 (5 V), C68 and C69 (<code>VSYS</code>), the empty places C13 to C16 on the rear ears, C38
 (5 V for the LEDs), JP1, and R48 at the right edge. Each round corner has 6 NeoPixels, one of them below, and 4 capacitors between them.</p>
 <p><img alt="Copper of the main board, both sides" src="png/neo_v2_main_board_copper.png" /></p>
 <table>
@@ -718,7 +732,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>Ground</td>
-<td>all the rest, on both sides, joined by 525 small holes</td>
+<td>all the rest, on both sides, joined by 515 small holes</td>
 </tr>
 <tr>
 <td>Under the antenna of the ESP32-CAM</td>
@@ -753,7 +767,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>Ground</td>
-<td>26 mV</td>
+<td>30 mV</td>
 </tr>
 <tr>
 <td>Pack on J3 / J1 to the fuse</td>
@@ -770,7 +784,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
   letters are on the board.</li>
 <li>J5: pin 8 is at the rear, GND in front.</li>
 </ul>
-<p><strong>What moved on 1 January 2027</strong>, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit has the same 200 parts and the same connections. Only the order of the NeoPixels in their chain is new: 41 cm of data track instead of 56 cm.</p>
+<p><strong>What moved on 1 January 2027</strong>, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit has the same 200 parts and the same connections. New are four empty places for <a href="#large-capacitors-on-the-rear-ears">large capacitors</a> on the rear ears, and the order of the NeoPixels in their chain: 41 cm of data track instead of 56 cm.</p>
 <table>
 <thead>
 <tr>
@@ -793,7 +807,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>New</td>
-<td>the two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2. They exist only on the board, not on the schematic</td>
+<td>the two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears</td>
 </tr>
 </tbody>
 </table>
@@ -830,7 +844,7 @@ on it: its two pins must fall on the two slots. Put your antenna connector on it
 | Q9, R56, R57 | 91.5 to 101.0 | 60.7 to 64.4 | 1.6 |
 | Q1, Q2, Q3, Q7, Q8 and their parts, R7, R25 | 98.2 to 121.0 | 60.7 to 77.5 | 1.6 |
 | C1, C5, at the 5 V pin of the ESP32-CAM | 141.0 to 145.6 | 63.7 to 67.4 | 1.4 |
-| F1, fuse in its SMD holder | 92.6 to 98.1 | 64.4 to 77.6 | 3.9 |
+| F1, fuse (area for a holder) | 92.6 to 98.1 | 64.4 to 77.6 | 3.9 |
 | U6, 3.3 V and its capacitors | 149.6 to 162.9 | 64.7 to 69.5 | 1.6 |
 | J26 or J27, riser support, left | 112.6 to 123.8 | 68.1 to 71.6 | 8.5 |
 | J25, riser I²C | 126.8 to 138.0 | 68.1 to 71.6 | 8.5 |
@@ -945,15 +959,9 @@ the schematics and the LCSC orders. New or changed parts for one robot:</p>
 <td>40</td>
 </tr>
 <tr>
-<td>SMD fuse holder with a 5 A fuse in it, Littelfuse 0154005.DR</td>
-<td><a href="https://www.lcsc.com/product-detail/C206916.html">C206916</a></td>
-<td>1</td>
-<td><strong>to buy</strong></td>
-</tr>
-<tr>
-<td>Spare fuse 5 A, Littelfuse 0451005.MRL</td>
-<td><a href="https://www.lcsc.com/product-detail/Surface-Mount-Fuses_Littelfuse_0451005-MRL_5A-125V-Super-fast-break_C48467.html">C48467</a></td>
-<td>2</td>
+<td>Fuse 5 A, Littelfuse 0451005.MRL</td>
+<td><a href="https://www.lcsc.com/product-detail/C48467.html">C48467</a></td>
+<td>1 + 1 spare</td>
 <td><strong>to buy</strong></td>
 </tr>
 <tr>
@@ -1077,12 +1085,13 @@ the schematics and the LCSC orders. New or changed parts for one robot:</p>
 (22 µF 10 V, 100 bought) can replace C10, C11 and C65 to C67. These are quantities bought, not counted on the shelf.</p>
 <p><strong>More NeoPixels:</strong> LCSC has only 20 of C2843785 left (1 January 2027). <a href="https://www.lcsc.com/product-detail/C22461793.html">C22461793</a>, XL-5050RGBC-2812B-<strong>S</strong>, is from the same maker
 and has the same size, the same pins and the same cut corner in its datasheet. It is a little less bright: use one type per robot.</p>
-<p><strong>To buy:</strong> the PCBs, the fuse holders and spare fuses, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
+<p><strong>To buy:</strong> the PCBs, the fuses, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
 <a href="../missing_parts_to_order_31122026.html">missing parts</a>.</p>
-<p><strong>The fuse F1.</strong> The holder is 9.7 × 5 mm and 3.8 mm high. Its pads are those of the
-<a href="https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_154_154t_154l_154tl_datasheet.pdf.pdf">datasheet</a>, 1 mm longer at the outside for the
-soldering iron. The glass fuses of the kit do not fit. If the fuse ever opens at hard starts, the slow version 0154005.DRT
-(<a href="https://www.lcsc.com/product-detail/C206917.html">C206917</a>) has the same pads.</p>
+<p><strong>The fuse F1</strong> is the small 0451005.MRL, 6.1 × 2.7 mm, soldered <strong>directly on the two large pads</strong>, in the middle. It has no direction. To change
+it, unsolder it. The glass fuses of the kit do not fit.
+The pads were drawn for a holder with a fuse in it, 9.7 × 5 mm. By the datasheets the bare fuse fits too: the gap between the pads is 2.1 mm, and the
+metal ends of the fuse lie fully on them. So a holder can still be used later, for example JDTfuse 0154005.JF
+(<a href="https://www.lcsc.com/product-detail/C55170030.html">C55170030</a>) with a 5 A fuse in it.</p>
 <h2 id="9-firmware">9. Firmware</h2>
 <p>In <a href="../firmware/README.html"><code>firmware/</code></a>: the v1 firmware, adapted to this board. Same web page, same demos, same 35 apps. How to flash and
 use it: <a href="../firmware/README.html">firmware</a>.</p>
@@ -1184,7 +1193,7 @@ power on and off, USB, weak or unequal cells, each riser, all demos and apps. No
 </tr>
 </tbody>
 </table>
-<p>KiCad reports of 1 January 2027, 14:00, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
+<p>KiCad reports of 1 January 2027, 16:53, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.</p>
 <p>Other checks:</p>
@@ -1203,7 +1212,7 @@ used as a supply input.</p>
 <li>Board against v1: NeoPixels, servos, bumpers and the outer motor pads are at their places of v1, moved only by the 5 mm of the new chassis.
   USB-C and JST stand at the rear edge exactly as on v1.</li>
 <li>Copper: a second program, not KiCad, measured all distances between different connections, and found one single piece of ground.</li>
-<li>Order files: a third program (gerbv) drew every layer from the zip again. No difference to the board in KiCad. All 873 plated and 10 unplated holes and slots
+<li>Order files: a third program (gerbv) drew every layer from the zip again. No difference to the board in KiCad. All 879 plated and 10 unplated holes and slots
   are in the drill files, the outline is closed, with its 35 cut-outs.</li>
 <li>Chassis in the board file: closed outline, at most 0.03 mm away from <code>chassis.svg</code>. Copper stays 0.5 mm away from the edge and the holes.</li>
 <li>Every diode, LED, chip and large capacitor has a mark for its direction. The cut corner of the NeoPixel was read in its
@@ -1267,7 +1276,7 @@ for f in risers/*/*.kicad_pcb; do &quot;$K&quot; pcb drc --schematic-parity -o o
 <li>The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.</li>
 <li>Cells in the holders <strong>or</strong> one pack on J1 <strong>or</strong> one pack on J3: never two of them.</li>
-<li>Never replace F1 by a wire or a bigger fuse. Spare: 0451005.MRL, 5 A.</li>
+<li>Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.</li>
 </ul>
 <h2 id="13-files">13. Files</h2>
 <table>

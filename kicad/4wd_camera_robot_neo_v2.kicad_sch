@@ -38593,7 +38593,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_154_154t_154l_154tl_datasheet.pdf.pdf"
+		(property "Datasheet" "https://www.farnell.com/datasheets/1788341.pdf"
 			(at 535.94 48.26 0)
 			(effects
 				(font
@@ -38602,7 +38602,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "SMD fuse holder with its fuse"
+		(property "Description" "SMD fuse, soldered directly on the board"
 			(at 535.94 48.26 0)
 			(effects
 				(font
@@ -38611,7 +38611,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C206916"
+		(property "LCSC" "C48467"
 			(at 535.94 48.26 0)
 			(effects
 				(font
@@ -38629,7 +38629,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Littelfuse 0154005.DR, SMD holder with a 5 A fuse in it, to buy. Spare fuse: 0451005.MRL, C48467"
+		(property "MPN" "Littelfuse 0451005.MRL, 5 A fast, 6.1 x 2.7 mm, to buy. A 154 series holder (C55170030) fits the same pads"
 			(at 535.94 48.26 0)
 			(effects
 				(font
@@ -40745,6 +40745,922 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 830.58 158.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "55416321-f0c6-5762-b5c5-e46385cfc1af")
+		(property "Reference" "C13"
+			(at 833.501 157.607 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4700µF"
+			(at 833.501 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neo_v2:CP_Radial_D16.0mm_P7.50mm_Ear"
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C47896"
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_status" "ok"
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KM478M016K20RR0VH2FP0 16 V, in stock"
+			(at 830.58 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d3aa4d82-377c-5c81-bc83-7560b2c404e7")
+		)
+		(pin "2"
+			(uuid "65b3d93d-f182-5568-8e8f-2515f6b61944")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 830.58 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d4be8c2e-fed1-542b-af4b-67c3e9cde925")
+		(property "Reference" "#PWR0972"
+			(at 830.58 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VSYS"
+			(at 830.58 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 830.58 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 830.58 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 830.58 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "37c74424-9c20-5e48-9f50-d95b6797f4bf")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0972")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 830.58 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "61297c7d-b5b3-5aee-bd4e-dedb1b16412a")
+		(property "Reference" "#PWR0973"
+			(at 830.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 830.58 167.005 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 830.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 830.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 830.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "29ab1a95-e480-5c28-953d-a1a0af1bf946")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0973")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 855.98 158.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "9d54380f-9a80-535b-aa3a-a383e1a2dca7")
+		(property "Reference" "C16"
+			(at 858.901 157.607 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10000µF"
+			(at 858.901 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neo_v2:CP_Radial_D16.0mm_P7.50mm_Ear_Alternative"
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C240406"
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_status" "ok"
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KM1C103ML350A00CV0 16 V, in stock"
+			(at 855.98 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ed8e8a70-8662-5594-9ede-866ca17915b9")
+		)
+		(pin "2"
+			(uuid "142e1b20-fda5-5bfb-af17-100d7fb1d483")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 855.98 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3127168b-3e93-50e0-b404-07302569ea71")
+		(property "Reference" "#PWR0974"
+			(at 855.98 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VSYS"
+			(at 855.98 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 855.98 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 855.98 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 855.98 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "23bacf72-9ced-51a6-9174-f8e07d5868ab")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0974")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 855.98 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6734ce1d-1ea9-5633-a781-2aff5f2992f9")
+		(property "Reference" "#PWR0975"
+			(at 855.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 855.98 167.005 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 855.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 855.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 855.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d6a0d1a1-084b-54e4-a0bf-7c5072c1d295")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0975")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 881.38 158.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "2f9acfc6-b1b9-5f42-baf6-1a220f691ed1")
+		(property "Reference" "C14"
+			(at 884.301 157.607 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4700µF"
+			(at 884.301 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neo_v2:CP_Radial_D16.0mm_P7.50mm_Ear"
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C47896"
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_status" "ok"
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KM478M016K20RR0VH2FP0 16 V, in stock"
+			(at 881.38 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "984780c8-6703-5c39-97de-7d0698d5437f")
+		)
+		(pin "2"
+			(uuid "ef40e5b1-d65a-5771-97ca-8bd58887829b")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 881.38 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5cb8b46-694b-5c2a-b3c4-8fb5d1785b2d")
+		(property "Reference" "#PWR0976"
+			(at 881.38 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VSYS"
+			(at 881.38 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 881.38 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 881.38 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 881.38 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "413eeaa7-a656-548d-bd58-c67d81f873db")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0976")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 881.38 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "761414b6-0f49-5b3a-8fc9-05319e140f46")
+		(property "Reference" "#PWR0977"
+			(at 881.38 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 881.38 167.005 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 881.38 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 881.38 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 881.38 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "75d77d0e-1b7d-5f5a-b1dc-998fdea1ad24")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0977")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 906.78 158.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "e301c869-a918-5b3c-b38d-2bfc3acbbb72")
+		(property "Reference" "C15"
+			(at 909.701 157.607 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10000µF"
+			(at 909.701 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neo_v2:CP_Radial_D16.0mm_P7.50mm_Ear_Alternative"
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C240406"
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_status" "ok"
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KM1C103ML350A00CV0 16 V, in stock"
+			(at 906.78 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2901d002-03b2-5231-ab32-e61576556234")
+		)
+		(pin "2"
+			(uuid "4d1d7e43-9e5a-578d-8326-43d16633285b")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 906.78 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "50afc840-ef21-561a-98c5-4f58c442f71d")
+		(property "Reference" "#PWR0978"
+			(at 906.78 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VSYS"
+			(at 906.78 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 906.78 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 906.78 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 906.78 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e01b41eb-51e8-5835-824c-1e311d850a79")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0978")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 906.78 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "27d4c71d-089a-52e3-844d-df499371a54e")
+		(property "Reference" "#PWR0979"
+			(at 906.78 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 906.78 167.005 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 906.78 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 906.78 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 906.78 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c34b4c88-7fa9-572e-9b14-df8687feded3")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0979")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Rear ears, NOT FITTED. Left: C13 or C16. Right: C14 or C15. First slow down the switch-on (R16, C56): see the design page."
+		(exclude_from_sim no)
+		(at 818 149 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 90 90 90 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a77edd4-3907-58cd-8d19-7082ff4f67f4")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")

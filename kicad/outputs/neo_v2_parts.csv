@@ -14,7 +14,7 @@ main board,D8 to D31,24,XL-5050RGBC-2812B,C2843785,XL-5050RGBC-2812B,XL-5050RGBC
 main board,D32,1,BZT52C5V1,C353516,BZT52C5V1,BZT52C5V1,100,D_SOD-123_HandSolder_Mark
 main board,D33,1,green 5 V,C7496832,F.0805.00004/P2-0805G2TS2-08,green 0805,1100,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder
 main board,D34,1,BZT52C3V3,C353528,BZT52C3V3,BZT52C3V3,100,D_SOD-123_HandSolder_Mark
-main board,F1,1,5 A,C206916,,"Littelfuse 0154005.DR, SMD holder with a 5 A fuse in it, to buy. Spare fuse: 0451005.MRL, C48467",0,Fuseholder_Littelfuse_154_HandSolder
+main board,F1,1,5 A,C48467,0451005.MRL,"Littelfuse 0451005.MRL, 5 A fast, 6.1 x 2.7 mm, to buy. A 154 series holder (C55170030) fits the same pads",0,Fuseholder_Littelfuse_154_HandSolder
 main board,J1,1,"2S pack, JST-PH",C173752,S2B-PH-K-S(LF)(SN),"S2B-PH-K-S(LF)(SN), 2 A",200,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal_Edge
 main board,J3,1,2S pack option,C5188442,MX128-2.54-02P-GN01-Cu-Y-A,MX128-2.54-02P,850,"TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal_Edge"
 main board,J4,1,USB-C,C165948,TYPE-C-31-M-12,HRO TYPE-C-31-M-12 16P,10,USB_C_Receptacle_HRO_TYPE-C-31-M-12_HandSolder_Edge

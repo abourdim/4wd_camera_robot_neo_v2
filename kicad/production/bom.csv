@@ -16,7 +16,7 @@ D1,D_SOD-123_HandSolder_Mark,1,B5819W,C8598
 D32,D_SOD-123_HandSolder_Mark,1,BZT52C5V1,C353516
 D33,0805,1,green 5 V,C7496832
 D34,D_SOD-123_HandSolder_Mark,1,BZT52C3V3,C353528
-F1,Fuseholder_Littelfuse_154_HandSolder,1,5 A,C206916
+F1,Fuseholder_Littelfuse_154_HandSolder,1,5 A,C48467
 J1,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal_Edge,1,"2S pack, JST-PH",C173752
 J12,GY-521_MPU6050_PinSocket_1x08_Vertical,1,GY-521 IMU,C429957
 "J15, J16",PinHeader_1x02_P2.54mm_Vertical,2,Motor RR,"pads only: motor wires soldered next to the driver (or MX128 C5188442 terminal, in stock)"

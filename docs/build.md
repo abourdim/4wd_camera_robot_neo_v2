@@ -49,6 +49,8 @@ corrections are in the KiCad files (field `FT Rotation Offset`).
 - Each step fills whole **frames**: the white frames on the board, with their names. In each frame: chips first, then the small parts around
   them, tall parts last.
 - JP1, the solder jumper on the left of the ESP32-CAM, stays **open**, as on v1.
+- F1 is a bare fuse (0451005.MRL): solder it in the middle of its two large pads, one metal end on each. No direction.
+- C13 to C16 on the rear ears stay **empty**, and no metal screw goes into the hole of an ear: [why](design.md#large-capacitors-on-the-rear-ears).
 
 **Which way round:**
 

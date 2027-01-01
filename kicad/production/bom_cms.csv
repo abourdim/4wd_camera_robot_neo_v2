@@ -13,7 +13,7 @@ D1,D_SOD-123_HandSolder_Mark,1,B5819W,C8598
 D32,D_SOD-123_HandSolder_Mark,1,BZT52C5V1,C353516
 D33,0805,1,green 5 V,C7496832
 D34,D_SOD-123_HandSolder_Mark,1,BZT52C3V3,C353528
-F1,Fuseholder_Littelfuse_154_HandSolder,1,5 A,C206916
+F1,Fuseholder_Littelfuse_154_HandSolder,1,5 A,C48467
 J4,USB_C_Receptacle_HRO_TYPE-C-31-M-12_HandSolder_Edge,1,USB-C,C165948
 L1,L_Bourns_SRP7028A_7.3x6.6mm,1,4.7µH 5.5A,C840529
 "Q1, Q10, Q2, Q7, Q8",SOT-23_Handsoldering,5,AO3401A,C347476
