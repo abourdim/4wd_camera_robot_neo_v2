@@ -191,7 +191,7 @@ parts list.</p>
 <tr>
 <td>On / off logic</td>
 <td>SW2, SW3, D3, D4, Q3, R10, R11, R19</td>
-<td>press POWER (SW2) = on; the firmware holds <code>PWR_HOLD</code>; letting go = off. Or the <a href="#button-and-slide-switch">slide switch</a> SW3: ON = always on</td>
+<td>press POWER (SW2) = on; the firmware holds <code>PWR_HOLD</code>; letting go = off. The <a href="#button-and-slide-switch">slide switch</a> SW3 on <code>OFF</code> keeps the robot off</td>
 </tr>
 <tr>
 <td>Battery rail <code>VSYS</code></td>
@@ -447,8 +447,14 @@ L9110S are rated 6.5 V and see up to 8.4 V here.</p>
 </tr>
 </tbody>
 </table>
-<p>SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. The finished board needs 12.1 cm of track for
-SDA and 12.1 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.</p>
+<p>SDA is pin 3 of the ESP32-CAM, SCL pin 4. The pull-ups R3 and R4 stand beside the PCA9685. The bus has 19.1 cm of track for SDA and 15.9 cm for SCL. On
+the v1 board it was 25.7 and 34.4 cm.</p>
+<p><strong>At the three sockets for modules</strong> (eyes J25, IMU J12, distance sensor J23) stand:</p>
+<ul>
+<li>47 Ω in SDA and in SCL (R61 to R66): they damp the edges, and a module cannot pull hard on the lines. Data sheets of I²C parts allow such resistors.</li>
+<li>10 µF and 100 nF from 3.3 V to GND (C73 to C78), for the current pulses of an OLED.</li>
+</ul>
+<p>This makes the bus more robust. It is <strong>not</strong> a proven cure for the I²C fault of the v1 robot: its cause is not known yet.</p>
 <h3 id="headers-and-sockets">Headers and sockets</h3>
 <table>
 <thead>
@@ -582,7 +588,7 @@ SDA and 12.1 cm for SCL. On the v1 board it was 25.7 and 34.4 cm.</p>
   high (display only). The v2 board uses 0.</li>
 </ul>
 <h3 id="the-finished-board">The finished board</h3>
-<p><code>kicad/4wd_camera_robot_neo_v2.kicad_pcb</code>: two copper layers, 201 parts and 4 empty capacitor places, all connections made, 0 messages in the KiCad check.</p>
+<p><code>kicad/4wd_camera_robot_neo_v2.kicad_pcb</code>: two copper layers, 213 parts, 5 test pads, 3 alignment marks and 4 empty capacitor places, all connections made, 0 messages in the KiCad check.</p>
 <p><img alt="The main board from the top" src="png/neo_v2_main_board_top.png" /></p>
 <p><a href="png/neo_v2_main_board_bottom.png">Bottom view</a>. The names of all pins are also on the bottom, as on v1. The QR code opens the v2 repository.
 A thick bar shows which way round the diodes and the NeoPixels go: band of the diode, cut corner of the LED. v1 has no such marks.</p>
@@ -789,7 +795,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
   letters are on the board.</li>
 <li>J5: pin 8 is at the rear, GND in front.</li>
 </ul>
-<p><strong>What moved on 1 January 2027</strong>, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit kept its parts and connections, except for one new part, the slide switch SW3. New are also four empty places for <a href="#large-capacitors-on-the-rear-ears">large capacitors</a> on the rear ears, and the order of the NeoPixels in their chain: 41 cm of data track instead of 56 cm.</p>
+<p><strong>What moved on 1 January 2027</strong>, when the frames were made and then all chips were turned to pin 1 at the top right. The circuit kept its parts and connections, except for 13 new parts: the slide switch SW3, and 12 small ones at the sockets for modules. New are also four empty places for <a href="#large-capacitors-on-the-rear-ears">large capacitors</a> on the rear ears, and the order of the NeoPixels in their chain: 41 cm of data track instead of 56 cm.</p>
 <table>
 <thead>
 <tr>
@@ -812,7 +818,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>New</td>
-<td>the <a href="#button-and-slide-switch">slide switch</a> SW3, at the right of POWER. The two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a <a href="#the-double-holder">double holder</a>, BT3, for which three signal tracks under the cells were moved a little (<code>M_RL_IA</code>, <code>BUMP_RL</code>, <code>PWR_BTN</code>)</td>
+<td><a href="#the-i2c-bus">resistors and capacitors at the module sockets</a>, C73 to C78 and R61 to R66. Five test pads beside the left end of the cells: <code>BAT</code> (after the fuse), <code>VSYS</code>, <code>5V</code>, <code>3V3</code>, <code>GND</code>. Three alignment marks for the placing machine, FID1 to FID3. Five more ground vias at the 5 V converter and three at the rear left motor driver. The <a href="#button-and-slide-switch">slide switch</a> SW3, at the right of POWER. The two holes for an <a href="#external-antenna">external antenna</a>, H1 and H2, which exist only on the board, not on the schematic. The empty capacitor places C13 to C16 on the rear ears. The place for a <a href="#the-double-holder">double holder</a>, BT3, for which three signal tracks under the cells were moved a little (<code>M_RL_IA</code>, <code>BUMP_RL</code>, <code>PWR_BTN</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -884,44 +890,40 @@ on it. Single holder: its two pins must fall on the two slots. Double holder: it
 | Q10, D34, R58 | 105.8 to 117.3 | 145.4 to 149.7 | 1.6 |
 | J3, screw terminal | 101.4 to 108.0 | 149.7 to 156.9 | 8 |
 | J1, JST-PH for a 2S pack | 108.3 to 115.1 | 149.8 to 158.4 | 6 |
+| R65, R66, C77, C78, at J23 | 134.5 to 143.3 | 5.9 to 9.9 | 1.4 |
+| C73, C74, R61, R62, at J25 | 125.0 to 135.5 | 63.5 to 66.9 | 1.4 |
+| C75, C76, R63, R64, at J12 | 123.7 to 143.6 | 76.1 to 78.0 | 1.4 |
+| Test pads TP1 to TP5 | 91.9 to 93.8 | 94.5 to 117.5 | 0 |
 
 </details>
 
 <h3 id="button-and-slide-switch">Button and slide switch</h3>
-<p>As on v1, there are two ways to switch the robot on, side by side at the rear edge:</p>
+<p>At the rear edge, side by side. Both stand where they stand on v1, but the slide switch now works <strong>in series</strong> with the button:</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>POWER button (SW2)</th>
-<th>Slide switch (SW3)</th>
+<th>Slide switch SW3</th>
+<th>What the robot does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>On</td>
-<td>press: the firmware then holds the power</td>
-<td>slide to <code>ON</code>, towards the rear edge</td>
+<td><code>OFF</code></td>
+<td>always off. The POWER button does nothing</td>
 </tr>
 <tr>
-<td>Off</td>
-<td>the firmware lets go</td>
-<td>slide to <code>OFF</code>, and the firmware must have let go too</td>
-</tr>
-<tr>
-<td>Empty cells</td>
-<td>the robot switches itself off</td>
-<td><strong>the robot cannot switch itself off</strong></td>
+<td><code>ON</code> (towards the rear edge)</td>
+<td>off until you press POWER (SW2). Then the firmware holds the power, and switches off by itself when the cells are empty</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Normal use: leave the slide switch on <code>OFF</code></strong> and use the button. Only then the low-battery protection of the firmware can switch the robot off.</li>
-<li><code>ON</code> is for tests, and for a robot without firmware. Do not leave it on <code>ON</code>: the cells would be emptied too far.</li>
-<li>The switch carries no motor current. It only connects <code>PWR_PULL</code> to ground, as the transistor Q3 does. The firmware does not see it as a pressed button.</li>
-<li>The reverse block works in both cases: with the cells the wrong way round, nothing switches on.</li>
+<li>The current of the button and of the holding transistor Q3 returns through SW3 (<code>PWR_RET</code>). <code>OFF</code> opens this path, so the main switch Q1 + Q7 closes off the cells. SW3 carries less than 1 mA, no motor current.</li>
+<li>Sliding to <code>OFF</code> while the robot runs cuts the power at once. Nothing is damaged, but the firmware cannot save anything first.</li>
+<li>USB alone still feeds the board on <code>OFF</code>, for programming.</li>
+<li><strong>SW3 must be fitted.</strong> Without it the robot never starts. In an emergency, a wire between its middle pin and the pin at the rear edge replaces it.</li>
 <li>Part: SS12D10G5 of SHOU HAN, <a href="https://www.lcsc.com/product-detail/C7431054.html">C7431054</a>, 12.7 × 6.7 mm, lever 5 mm, 3 pins at 4.8 mm. The middle pin is the common one; the pin at the side of <code>OFF</code> is not connected.</li>
-<li>Not needed? Leave its place empty: the button works without it.</li>
+<li>Before you solder it, check with a meter: lever towards the rear edge = middle pin and rear pin connected.</li>
 </ul>
 <h3 id="the-double-holder">The double holder</h3>
 <p>Instead of the two single holders BT1 and BT2, <strong>one plastic holder for 2 × 18650 with two wires</strong> fits on the same place (BT3). Use one or the other, never both.</p>
@@ -1113,6 +1115,12 @@ the schematics and the LCSC orders. New or changed parts for one robot:</p>
 <td>none, to order</td>
 </tr>
 <tr>
+<td>47 Ω 0805, 0805W8F470JT5E</td>
+<td>C17714</td>
+<td>6</td>
+<td>none, to order</td>
+</tr>
+<tr>
 <td>3.3k for the knobs</td>
 <td>C2930266</td>
 <td>2</td>
@@ -1173,7 +1181,7 @@ the schematics and the LCSC orders. New or changed parts for one robot:</p>
 (22 µF 10 V, 100 bought) can replace C10, C11 and C65 to C67. These are quantities bought, not counted on the shelf.</p>
 <p><strong>More NeoPixels:</strong> LCSC has only 20 of C2843785 left (1 January 2027). <a href="https://www.lcsc.com/product-detail/C22461793.html">C22461793</a>, XL-5050RGBC-2812B-<strong>S</strong>, is from the same maker
 and has the same size, the same pins and the same cut corner in its datasheet. It is a little less bright: use one type per robot.</p>
-<p><strong>To buy:</strong> the PCBs, the fuses, the slide switches, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
+<p><strong>To buy:</strong> the PCBs, the fuses, the slide switches, the 47 Ω resistors, NeoPixels for more than four robots, and one camera with a long ribbon. List with quantities and prices:
 <a href="../missing_parts_to_order_31122026.html">missing parts</a>.</p>
 <p><strong>The fuse F1</strong> is the small 0451005.MRL, 6.1 × 2.7 mm, soldered <strong>directly on the two large pads</strong>, in the middle. It has no direction. To change
 it, unsolder it. The glass fuses of the kit do not fit.
@@ -1281,7 +1289,7 @@ power on and off, USB, weak or unequal cells, each riser, all demos and apps. No
 </tr>
 </tbody>
 </table>
-<p>KiCad reports of 1 January 2027, 20:23, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
+<p>KiCad reports of 1 January 2027, 22:17, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.</p>
 <p>Other checks:</p>
@@ -1364,7 +1372,7 @@ for f in risers/*/*.kicad_pcb; do &quot;$K&quot; pcb drc --schematic-parity -o o
 <li>The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.</li>
 <li>Two single holders <strong>or</strong> one double holder <strong>or</strong> one pack on J1 <strong>or</strong> one pack on J3: never two of them.</li>
-<li>Slide switch SW3 on <code>OFF</code> when you do not use the robot: on <code>ON</code> nothing protects the cells against being emptied.</li>
+<li>Slide switch SW3 on <code>OFF</code> when you do not use the robot.</li>
 <li>Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.</li>
 </ul>
 <h2 id="13-files">13. Files</h2>

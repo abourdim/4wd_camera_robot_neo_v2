@@ -65,7 +65,7 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 <tbody>
 <tr>
 <td><code>bom.csv</code></td>
-<td>all parts with their LCSC numbers. <code>bom_cms.csv</code>: only the 164 surface-mount parts. <code>bom_tht.csv</code>: the 36 others</td>
+<td>all parts with their LCSC numbers. <code>bom_cms.csv</code>: only the 176 surface-mount parts. <code>bom_tht.csv</code>: the 36 others</td>
 </tr>
 <tr>
 <td><code>positions.csv</code></td>
@@ -81,7 +81,7 @@ a{color:#185fa5}img{max-width:100%}footer{margin-top:3em;font-size:.8em;color:#8
 look at every chip, diode, LED and large capacitor before you pay: pin 1 and the plus must be as on the board. The directions were compared with the part drawings
 of LCSC, and 31 parts needed a correction: U2, U6, U8, U9, C12, C68, C69 and all NeoPixels. All were seen correct in the JLCPCB preview on 1 January 2027.</p>
 <p><strong>Ready for JLCPCB, 1 January 2027:</strong> <code>kicad/production/jlc_assembly/</code> has a parts list and a position file made for their stock of that day. <code>..._all_smd_top</code>:
-160 parts, type <em>Standard</em>. <code>..._without_neopixels</code>: 140 parts, type <em>Economic</em>. Use the two files of one pair together: their NeoPixel C22461793 needs another angle than C2843785.
+172 parts, type <em>Standard</em>. <code>..._without_neopixels</code>: 152 parts, type <em>Economic</em>. Use the two files of one pair together: their NeoPixel C22461793 needs another angle than C2843785.
 In their parts list, U5 must be C84681.</p>
 <p><strong>After a change on the board,</strong> make all these files again: button <em>Fabrication Toolkit</em> in the KiCad PCB editor, then <code>scripts/split_bom.py</code> as written in it. The
 corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
@@ -281,7 +281,7 @@ corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 <tr>
 <td><strong>3. Chips, ESP32-CAM</strong></td>
 <td>MEASURE, PWM, INPUTS, BUMPERS, 5V CAM</td>
-<td>U7 to U9, R3 to R5, R17, R26 to R31, R37, R47 to R51, C1, C4, C5, C17 to C24, C55, C57 to C59, C71, C72, J5, SW1, two 1 × 8 sockets for the ESP32-CAM</td>
+<td>U7 to U9, R3 to R5, R17, R26 to R31, R37, R47 to R51, R61 to R66, C1, C4, C5, C17 to C24, C55, C57 to C59, C71 to C78, J5, SW1, two 1 × 8 sockets for the ESP32-CAM</td>
 </tr>
 <tr>
 <td><strong>4. Lights</strong></td>
@@ -412,6 +412,7 @@ Take one type out of its bag at a time.</p>
 <h2 id="step-1-power">Step 1: power</h2>
 <p>Solder the parts of step 1 and nothing else. Then <strong>test 1</strong>. Supply on J3, <strong>plus on the left</strong> as on the map (<code>+</code> on the board): 7.4 V, current
 limit 1 A.</p>
+<p><strong>Test pads:</strong> the points A (<code>GND</code>), B (<code>5V</code>), C (<code>3V3</code>), D (<code>VSYS</code>) and E (<code>BAT</code>) are also there as five round gold pads beside the left end of the cells.</p>
 <table>
 <thead>
 <tr>
@@ -425,7 +426,15 @@ limit 1 A.</p>
 <td>E: 7.4 V. D and B: 0 V. No current</td>
 </tr>
 <tr>
-<td>Slide switch SW3 on <code>OFF</code>, hold POWER</td>
+<td>SW3 on <code>OFF</code>, hold POWER</td>
+<td>D and B stay at 0 V</td>
+</tr>
+<tr>
+<td>SW3 on <code>ON</code>, without touching POWER</td>
+<td>D and B stay at 0 V</td>
+</tr>
+<tr>
+<td>SW3 on <code>ON</code>, hold POWER</td>
 <td>D: 7.4 V. <strong>B: 4.9 to 5.2 V.</strong> The green LED D33 lights. Current below 0.03 A</td>
 </tr>
 <tr>
@@ -437,12 +446,12 @@ limit 1 A.</p>
 <td>D33 goes out near 5 V. Write the value down: it is the last protection of the cells</td>
 </tr>
 <tr>
-<td>Slide SW3 to <code>ON</code>, without touching POWER</td>
-<td>as with POWER held: D 7.4 V, B 4.9 to 5.2 V. On <code>OFF</code> it goes out again</td>
+<td>Hold POWER and slide SW3 to <code>OFF</code></td>
+<td>D33 goes out. Then SW3 back to <code>ON</code></td>
 </tr>
 <tr>
-<td>Supply off, swap its two wires, supply on, press POWER, then SW3 on <code>ON</code></td>
-<td>D and B: 0 V, no current. Then SW3 on <code>OFF</code>, and put the wires back</td>
+<td>Supply off, swap its two wires, supply on, press POWER</td>
+<td>D and B: 0 V, no current. Then put the wires back</td>
 </tr>
 </tbody>
 </table>
@@ -553,7 +562,7 @@ are tested in step 7, because they never run on USB alone.</p>
    lines at the drivers. <code>A</code> and <code>B</code> are printed beside the pads.</li>
 <li>Double holder: measure its wires with both cells before you solder them, about 8 V. <strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
 <li>Slide switch SW3 on <code>OFF</code>. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
-<li>USB cable in, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
+<li>USB cable in, SW3 on <code>ON</code>, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
    <code>./launch.sh board servos</code>.</li>
 <li><code>./launch.sh robot</code> puts the robot firmware on the board: <a href="../firmware/README.html">firmware</a>.</li>
 </ol>
@@ -573,11 +582,11 @@ are tested in step 7, because they never run on USB alone.</p>
 </tr>
 <tr>
 <td>D: 0 V while POWER is held</td>
-<td>D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8</td>
+<td>slide switch SW3 on <code>OFF</code>, or not fitted? Then D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8</td>
 </tr>
 <tr>
 <td>D stays on after letting go</td>
-<td>slide switch SW3 on <code>ON</code>? Then Q3, R10, R19</td>
+<td>Q3, R10, R19</td>
 </tr>
 <tr>
 <td>D is good, B is 0 V</td>

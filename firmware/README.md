@@ -184,7 +184,7 @@ and open it in a browser with `?demo` at the end of the address. It then answers
 ## Different from v1
 
 - Two cells: voltages, percentage and limits per cell, the weaker one decides. Values for each cell and for the 5 V supply.
-- Power: held only while the cells feed the board. USB alone never drives the motors. No slide switch any more.
+- Power: held only while the cells feed the board. USB alone never drives the motors. The slide switch is in series with the button: on `OFF` the robot is always off, and the firmware cannot hold the power.
 - 6 V motors: limited to 6 V, about 1.5 times the speed of v1 at the same *Speed* (calculated). The short moves of the demos are shortened to match.
 - The riser is found by itself: two screens, one screen with both eyes, VL53L0X on the riser or on the nose.
 - *Camera clock* for a long camera ribbon. Lights up to 900 mA.

@@ -18,9 +18,9 @@ More pictures: [top](docs/png/neo_v2_main_board_top.png) · [bottom](docs/png/ne
 | Chassis | [`chassis.svg`](chassis.svg), 134.9 × 167.8 mm |
 | Layout of the main board on this chassis | done |
 | Main board, schematic | drawn, KiCad checks clean |
-| Main board, PCB | all 201 parts placed and connected, and empty places for large capacitors and for [one double battery holder](docs/design.md#the-double-holder) instead of two single ones. KiCad checks clean. Parts with the same function stand in one frame with its name. **Validated on 1 January 2027**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
+| Main board, PCB | all 213 parts placed and connected, and empty places for large capacitors and for [one double battery holder](docs/design.md#the-double-holder) instead of two single ones. KiCad checks clean. Parts with the same function stand in one frame with its name. **Validated on 1 January 2027**: [the board](docs/design.md#the-finished-board), [how to solder and test it](docs/build.md) |
 | Five risers for the eyes | schematic and board done. To be ordered first: **"eyes only, light"**. [risers](docs/risers.md) |
-| Parts | in stock, except the fuses, the slide switches and a few more: [list](missing_parts_to_order_31122026.html) |
+| Parts | in stock, except the fuses, the slide switches, the 47 Ω resistors and a few more: [list](missing_parts_to_order_31122026.html) |
 | Order files | main board: ready, [how to order it](docs/build.md#order-the-board). Riser "eyes only, light": ready, `kicad/risers/eyes_only_light/production/`, **0.8 mm thick**. The other risers: after validation |
 | Cost | about €46 per robot for 5, €39 for 100: [what it costs](docs/build.md#what-it-costs) |
 | Firmware | made: [firmware](firmware/README.md). Compiles, passes its simulation. **Do not flash the v1 firmware on v2** |
@@ -77,6 +77,6 @@ Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/
 
 - Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.
 - Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
-- Leave the slide switch at the rear on `OFF` and use the POWER button. On `ON` the robot cannot switch itself off when the cells are empty: [why](docs/design.md#button-and-slide-switch).
+- Slide switch at the rear: `OFF` = always off, `ON` = the POWER button works. Put it on `OFF` when you do not use the robot: [how it works](docs/design.md#button-and-slide-switch).
 - Never replace the fuse F1 by a wire or a bigger fuse.
 - Leave C13 to C16 on the rear ears empty, and put no metal screw in the hole of an ear: [why](docs/design.md#large-capacitors-on-the-rear-ears).
