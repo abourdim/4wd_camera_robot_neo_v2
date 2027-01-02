@@ -78,7 +78,7 @@ Schematic: [power](png/neo_v2_schematic_1_power.png) · [other changes](png/neo_
 | Fuse | F1, 5 A fast, SMD, soldered on the board (Littelfuse 0451005.MRL) | against a short circuit. A new fuse must be soldered |
 | Reverse block | Q2 + Q8 (AO3401A), Q9, R56, R57 | cells upside down: nothing happens, even with USB plugged in and POWER pressed |
 | Switch | Q1 + Q7 (AO3401A), R16, C56 | on / off with a soft start of about 10 ms |
-| On / off logic | SW2, SW3, D3, D4, Q3, R10, R11, R19 | press POWER (SW2) = on; the firmware holds `PWR_HOLD`; letting go = off. The [slide switch](#button-and-slide-switch) SW3 on `OFF` keeps the robot off |
+| On / off logic | SW2, SW3, D3, D4, Q3, R10, R11, R19 | press POWER (SW2) = on; the firmware holds `PWR_HOLD`; letting go = off. Or the optional [slide switch](#button-and-slide-switch) SW3: ON = always on |
 | Battery rail `VSYS` | C68, C69 (220 µF 16 V) | 4 motor drivers and the 5 V converter |
 | Reserve on the rear ears, **not fitted** | left C13 (4700 µF) or C16 (10000 µF), right C14 (4700 µF) or C15 (10000 µF) | places for large capacitors on `VSYS`, [see below](#large-capacitors-on-the-rear-ears) |
 
@@ -322,9 +322,9 @@ Without a frame: the sockets, the ESP32-CAM, SW1 `BOOT`, SW2 `POWER`, the slide 
 | Between the two cells | 25 mV |
 | `VSYS`, switch to the farthest driver | 44 mV |
 | 5 V, converter to the farthest part | 49 mV |
-| Ground | 30 mV |
+| Ground | 51 mV |
 | Pack on J3 / J1 to the fuse | 93 / 95 mV |
-| Wire pads of the double holder: plus to the fuse / ground to the farthest part | 7 / 32 mV |
+| Wire pads of the double holder: plus to the fuse / ground to the farthest part | 7 / 44 mV |
 
 **Why some parts stand where they stand:**
 
@@ -422,17 +422,19 @@ on it. Single holder: its two pins must fall on the two slots. Double holder: it
 
 ### Button and slide switch
 
-At the rear edge, side by side. Both stand where they stand on v1, but the slide switch now works **in series** with the button:
+As on v1, there are two ways to switch the robot on, side by side at the rear edge. They work **in parallel**:
 
-| Slide switch SW3 | What the robot does |
-|---|---|
-| `OFF` | always off. The POWER button does nothing |
-| `ON` (towards the rear edge) | off until you press POWER (SW2). Then the firmware holds the power, and switches off by itself when the cells are empty |
+| | POWER button (SW2) | Slide switch (SW3) |
+|---|---|---|
+| On | press: the firmware then holds the power | slide to `ON`, towards the rear edge |
+| Off | the firmware lets go | slide to `OFF`, and the firmware must have let go too |
+| Empty cells | the robot switches itself off | **the robot cannot switch itself off** |
 
-- The current of the button and of the holding transistor Q3 returns through SW3 (`PWR_RET`). `OFF` opens this path, so the main switch Q1 + Q7 closes off the cells. SW3 carries less than 1 mA, no motor current.
-- Sliding to `OFF` while the robot runs cuts the power at once. Nothing is damaged, but the firmware cannot save anything first.
-- USB alone still feeds the board on `OFF`, for programming.
-- **SW3 must be fitted.** Without it the robot never starts. In an emergency, a wire between its middle pin and the pin at the rear edge replaces it.
+- **SW3 is optional.** Leave its place empty if you do not want it: the button works without it.
+- **Normal use: leave the slide switch on `OFF`** and use the button. Only then the low-battery protection of the firmware can switch the robot off.
+- `ON` is for tests, and for a robot without firmware. Do not leave it on `ON`: the cells would be emptied too far.
+- The switch carries no motor current. It only connects `PWR_PULL` to ground, as the transistor Q3 does. The firmware does not see it as a pressed button.
+- The reverse block works in both cases: with the cells the wrong way round, nothing switches on.
 - Part: SS12D10G5 of SHOU HAN, [C7431054](https://www.lcsc.com/product-detail/C7431054.html), 12.7 × 6.7 mm, lever 5 mm, 3 pins at 4.8 mm. The middle pin is the common one; the pin at the side of `OFF` is not connected.
 - Before you solder it, check with a meter: lever towards the rear edge = middle pin and rear pin connected.
 
@@ -588,7 +590,7 @@ Done with **KiCad 9.0.8**, with the board rules of v1. The project was also open
 | Missing connections | 0 | 0 | 0 | 0 |
 | Schematic against board | 0 differences | 0 differences | 0 differences | 0 differences |
 
-KiCad reports of 1 January 2027, 22:17, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
+KiCad reports of 2 January 2027, 09:15, with the risers as last saved: [kicad9_checks.txt](../kicad/outputs/kicad9_checks.txt). Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.
 
@@ -649,7 +651,7 @@ for f in risers/*/*.kicad_pcb; do "$K" pcb drc --schematic-parity -o outputs/drc
 - The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.
 - Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
-- Slide switch SW3 on `OFF` when you do not use the robot.
+- Slide switch SW3 on `OFF` when you do not use the robot: on `ON` nothing protects the cells against being emptied.
 - Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.
 
 ## 13. Files

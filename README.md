@@ -77,6 +77,6 @@ Every page has an HTML twin. After editing a `.md` file: `python3 kicad/scripts/
 
 - Charge the two cells outside, together, in the 2-slot charger. Always use the same two cells: same type, same age.
 - Two single holders **or** one double holder **or** one pack on J1 **or** one pack on J3: never two of them.
-- Slide switch at the rear: `OFF` = always off, `ON` = the POWER button works. Put it on `OFF` when you do not use the robot: [how it works](docs/design.md#button-and-slide-switch).
+- Leave the slide switch at the rear (optional) on `OFF` and use the POWER button. On `ON` the robot cannot switch itself off when the cells are empty: [why](docs/design.md#button-and-slide-switch).
 - Never replace the fuse F1 by a wire or a bigger fuse.
 - Leave C13 to C16 on the rear ears empty, and put no metal screw in the hole of an ear: [why](docs/design.md#large-capacitors-on-the-rear-ears).

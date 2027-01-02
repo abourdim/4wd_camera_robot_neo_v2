@@ -126,12 +126,13 @@ v1 has no marks for the diodes and the NeoPixels.
 | 100 nF | every other capacitor |
 | 1 µF | C24, C56 |
 | 2.2 µF | C63 |
-| 10 µF | C1, C8, C27, C29, C38, C42, C44, C60, C61 |
+| 10 µF | C1, C8, C27, C29, C38, C42, C44, C60, C61, C73, C75, C77 |
 | 22 µF | C10, C11, C65 to C67 |
 | 220 µF, 16 V | C68, C69 |
 | 470 µF, 10 V | C12 |
 | 0 Ω | R24 |
 | 33 Ω | R14 |
+| 47 | R61, R62, R63, R64, R65, R66 |
 | 1 kΩ | R55 |
 | 3.3 kΩ | R59, R60 |
 | 4.7 kΩ | R3, R4 |
@@ -160,13 +161,11 @@ limit 1 A.
 | Do | Expect |
 |---|---|
 | Nothing | E: 7.4 V. D and B: 0 V. No current |
-| SW3 on `OFF`, hold POWER | D and B stay at 0 V |
-| SW3 on `ON`, without touching POWER | D and B stay at 0 V |
-| SW3 on `ON`, hold POWER | D: 7.4 V. **B: 4.9 to 5.2 V.** The green LED D33 lights. Current below 0.03 A |
+| Slide switch SW3 (if fitted) on `OFF`, hold POWER | D: 7.4 V. **B: 4.9 to 5.2 V.** The green LED D33 lights. Current below 0.03 A |
 | Let go | D33 goes out after about a second |
 | Hold POWER, turn the supply down slowly | D33 goes out near 5 V. Write the value down: it is the last protection of the cells |
-| Hold POWER and slide SW3 to `OFF` | D33 goes out. Then SW3 back to `ON` |
-| Supply off, swap its two wires, supply on, press POWER | D and B: 0 V, no current. Then put the wires back |
+| Slide SW3 to `ON`, without touching POWER | as with POWER held: D 7.4 V, B 4.9 to 5.2 V. On `OFF` it goes out again |
+| Supply off, swap its two wires, supply on, press POWER, then SW3 on `ON` | D and B: 0 V, no current. Then SW3 on `OFF`, and put the wires back |
 
 **Do not go on if B is above 5.3 V:** it would destroy the next parts. Check R53 (40.2 kΩ), R54 (7.15 kΩ) and U15.
 
@@ -240,7 +239,7 @@ are tested in step 7, because they never run on USB alone.
    lines at the drivers. `A` and `B` are printed beside the pads.
 3. Double holder: measure its wires with both cells before you solder them, about 8 V. **Take the supply or the pack off J1 and J3.** From now on never together with the cells.
 4. Slide switch SW3 on `OFF`. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.
-5. USB cable in, SW3 on `ON`, press POWER for a second. `./launch.sh board levels` shows each cell. Then, wheels in the air: `./launch.sh board motors`, and
+5. USB cable in, press POWER for a second. `./launch.sh board levels` shows each cell. Then, wheels in the air: `./launch.sh board motors`, and
    `./launch.sh board servos`.
 6. `./launch.sh robot` puts the robot firmware on the board: [firmware](../firmware/README.md).
 
@@ -251,8 +250,8 @@ are tested in step 7, because they never run on USB alone.
 | What you see | Look at |
 |---|---|
 | E: 0 V | polarity of the supply, F1, J3 |
-| D: 0 V while POWER is held | slide switch SW3 on `OFF`, or not fitted? Then D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8 |
-| D stays on after letting go | Q3, R10, R19 |
+| D: 0 V while POWER is held | D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8 |
+| D stays on after letting go | slide switch SW3 on `ON`? Then Q3, R10, R19 |
 | D is good, B is 0 V | U15, L1, C64, D32, R52, C63 |
 | B is wrong by more than 0.2 V | R53, R54 |
 | D33 stays on far below 5 V | D32 (band) |

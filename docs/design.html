@@ -191,7 +191,7 @@ parts list.</p>
 <tr>
 <td>On / off logic</td>
 <td>SW2, SW3, D3, D4, Q3, R10, R11, R19</td>
-<td>press POWER (SW2) = on; the firmware holds <code>PWR_HOLD</code>; letting go = off. The <a href="#button-and-slide-switch">slide switch</a> SW3 on <code>OFF</code> keeps the robot off</td>
+<td>press POWER (SW2) = on; the firmware holds <code>PWR_HOLD</code>; letting go = off. Or the optional <a href="#button-and-slide-switch">slide switch</a> SW3: ON = always on</td>
 </tr>
 <tr>
 <td>Battery rail <code>VSYS</code></td>
@@ -774,7 +774,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>Ground</td>
-<td>30 mV</td>
+<td>51 mV</td>
 </tr>
 <tr>
 <td>Pack on J3 / J1 to the fuse</td>
@@ -782,7 +782,7 @@ motor drivers have the same pattern; left and right are mirrored, but the chips 
 </tr>
 <tr>
 <td>Wire pads of the double holder: plus to the fuse / ground to the farthest part</td>
-<td>7 / 32 mV</td>
+<td>7 / 44 mV</td>
 </tr>
 </tbody>
 </table>
@@ -898,30 +898,39 @@ on it. Single holder: its two pins must fall on the two slots. Double holder: it
 </details>
 
 <h3 id="button-and-slide-switch">Button and slide switch</h3>
-<p>At the rear edge, side by side. Both stand where they stand on v1, but the slide switch now works <strong>in series</strong> with the button:</p>
+<p>As on v1, there are two ways to switch the robot on, side by side at the rear edge. They work <strong>in parallel</strong>:</p>
 <table>
 <thead>
 <tr>
-<th>Slide switch SW3</th>
-<th>What the robot does</th>
+<th></th>
+<th>POWER button (SW2)</th>
+<th>Slide switch (SW3)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>OFF</code></td>
-<td>always off. The POWER button does nothing</td>
+<td>On</td>
+<td>press: the firmware then holds the power</td>
+<td>slide to <code>ON</code>, towards the rear edge</td>
 </tr>
 <tr>
-<td><code>ON</code> (towards the rear edge)</td>
-<td>off until you press POWER (SW2). Then the firmware holds the power, and switches off by itself when the cells are empty</td>
+<td>Off</td>
+<td>the firmware lets go</td>
+<td>slide to <code>OFF</code>, and the firmware must have let go too</td>
+</tr>
+<tr>
+<td>Empty cells</td>
+<td>the robot switches itself off</td>
+<td><strong>the robot cannot switch itself off</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>The current of the button and of the holding transistor Q3 returns through SW3 (<code>PWR_RET</code>). <code>OFF</code> opens this path, so the main switch Q1 + Q7 closes off the cells. SW3 carries less than 1 mA, no motor current.</li>
-<li>Sliding to <code>OFF</code> while the robot runs cuts the power at once. Nothing is damaged, but the firmware cannot save anything first.</li>
-<li>USB alone still feeds the board on <code>OFF</code>, for programming.</li>
-<li><strong>SW3 must be fitted.</strong> Without it the robot never starts. In an emergency, a wire between its middle pin and the pin at the rear edge replaces it.</li>
+<li><strong>SW3 is optional.</strong> Leave its place empty if you do not want it: the button works without it.</li>
+<li><strong>Normal use: leave the slide switch on <code>OFF</code></strong> and use the button. Only then the low-battery protection of the firmware can switch the robot off.</li>
+<li><code>ON</code> is for tests, and for a robot without firmware. Do not leave it on <code>ON</code>: the cells would be emptied too far.</li>
+<li>The switch carries no motor current. It only connects <code>PWR_PULL</code> to ground, as the transistor Q3 does. The firmware does not see it as a pressed button.</li>
+<li>The reverse block works in both cases: with the cells the wrong way round, nothing switches on.</li>
 <li>Part: SS12D10G5 of SHOU HAN, <a href="https://www.lcsc.com/product-detail/C7431054.html">C7431054</a>, 12.7 × 6.7 mm, lever 5 mm, 3 pins at 4.8 mm. The middle pin is the common one; the pin at the side of <code>OFF</code> is not connected.</li>
 <li>Before you solder it, check with a meter: lever towards the rear edge = middle pin and rear pin connected.</li>
 </ul>
@@ -1289,7 +1298,7 @@ power on and off, USB, weak or unequal cells, each riser, all demos and apps. No
 </tr>
 </tbody>
 </table>
-<p>KiCad reports of 1 January 2027, 22:17, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
+<p>KiCad reports of 2 January 2027, 09:15, with the risers as last saved: <a href="../kicad/outputs/kicad9_checks.txt">kicad9_checks.txt</a>. Two ERC messages of the main board are excluded in the
 project, with their reason: U1 pin 16 reaches GND only through solder jumper JP1 (as v1), and the 5 V pin of the ESP32-CAM is
 used as a supply input.</p>
 <p>Other checks:</p>
@@ -1372,7 +1381,7 @@ for f in risers/*/*.kicad_pcb; do &quot;$K&quot; pcb drc --schematic-parity -o o
 <li>The cells in stock are sold as 9800 mAh. No 18650 holds that much (good ones are around 3000 to 3500 mAh): measure them
   and pair two similar ones.</li>
 <li>Two single holders <strong>or</strong> one double holder <strong>or</strong> one pack on J1 <strong>or</strong> one pack on J3: never two of them.</li>
-<li>Slide switch SW3 on <code>OFF</code> when you do not use the robot.</li>
+<li>Slide switch SW3 on <code>OFF</code> when you do not use the robot: on <code>ON</code> nothing protects the cells against being emptied.</li>
 <li>Never replace F1 by a wire or a bigger fuse. Take the same one: 0451005.MRL, 5 A.</li>
 </ul>
 <h2 id="13-files">13. Files</h2>

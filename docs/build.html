@@ -327,7 +327,7 @@ corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 </tr>
 <tr>
 <td>10 µF</td>
-<td>C1, C8, C27, C29, C38, C42, C44, C60, C61</td>
+<td>C1, C8, C27, C29, C38, C42, C44, C60, C61, C73, C75, C77</td>
 </tr>
 <tr>
 <td>22 µF</td>
@@ -348,6 +348,10 @@ corrections are in the KiCad files (field <code>FT Rotation Offset</code>).</p>
 <tr>
 <td>33 Ω</td>
 <td>R14</td>
+</tr>
+<tr>
+<td>47</td>
+<td>R61, R62, R63, R64, R65, R66</td>
 </tr>
 <tr>
 <td>1 kΩ</td>
@@ -426,15 +430,7 @@ limit 1 A.</p>
 <td>E: 7.4 V. D and B: 0 V. No current</td>
 </tr>
 <tr>
-<td>SW3 on <code>OFF</code>, hold POWER</td>
-<td>D and B stay at 0 V</td>
-</tr>
-<tr>
-<td>SW3 on <code>ON</code>, without touching POWER</td>
-<td>D and B stay at 0 V</td>
-</tr>
-<tr>
-<td>SW3 on <code>ON</code>, hold POWER</td>
+<td>Slide switch SW3 (if fitted) on <code>OFF</code>, hold POWER</td>
 <td>D: 7.4 V. <strong>B: 4.9 to 5.2 V.</strong> The green LED D33 lights. Current below 0.03 A</td>
 </tr>
 <tr>
@@ -446,12 +442,12 @@ limit 1 A.</p>
 <td>D33 goes out near 5 V. Write the value down: it is the last protection of the cells</td>
 </tr>
 <tr>
-<td>Hold POWER and slide SW3 to <code>OFF</code></td>
-<td>D33 goes out. Then SW3 back to <code>ON</code></td>
+<td>Slide SW3 to <code>ON</code>, without touching POWER</td>
+<td>as with POWER held: D 7.4 V, B 4.9 to 5.2 V. On <code>OFF</code> it goes out again</td>
 </tr>
 <tr>
-<td>Supply off, swap its two wires, supply on, press POWER</td>
-<td>D and B: 0 V, no current. Then put the wires back</td>
+<td>Supply off, swap its two wires, supply on, press POWER, then SW3 on <code>ON</code></td>
+<td>D and B: 0 V, no current. Then SW3 on <code>OFF</code>, and put the wires back</td>
 </tr>
 </tbody>
 </table>
@@ -562,7 +558,7 @@ are tested in step 7, because they never run on USB alone.</p>
    lines at the drivers. <code>A</code> and <code>B</code> are printed beside the pads.</li>
 <li>Double holder: measure its wires with both cells before you solder them, about 8 V. <strong>Take the supply or the pack off J1 and J3.</strong> From now on never together with the cells.</li>
 <li>Slide switch SW3 on <code>OFF</code>. Put both cells in. E: 6.0 to 8.4 V. D: 0 V.</li>
-<li>USB cable in, SW3 on <code>ON</code>, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
+<li>USB cable in, press POWER for a second. <code>./launch.sh board levels</code> shows each cell. Then, wheels in the air: <code>./launch.sh board motors</code>, and
    <code>./launch.sh board servos</code>.</li>
 <li><code>./launch.sh robot</code> puts the robot firmware on the board: <a href="../firmware/README.html">firmware</a>.</li>
 </ol>
@@ -582,11 +578,11 @@ are tested in step 7, because they never run on USB alone.</p>
 </tr>
 <tr>
 <td>D: 0 V while POWER is held</td>
-<td>slide switch SW3 on <code>OFF</code>, or not fitted? Then D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8</td>
+<td>D3 (band), Q9, R56, R57, SW2, then Q1, Q2, Q7, Q8</td>
 </tr>
 <tr>
 <td>D stays on after letting go</td>
-<td>Q3, R10, R19</td>
+<td>slide switch SW3 on <code>ON</code>? Then Q3, R10, R19</td>
 </tr>
 <tr>
 <td>D is good, B is 0 V</td>

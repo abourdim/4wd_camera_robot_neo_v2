@@ -325,7 +325,7 @@ and open it in a browser with <code>?demo</code> at the end of the address. It t
 <h2 id="different-from-v1">Different from v1</h2>
 <ul>
 <li>Two cells: voltages, percentage and limits per cell, the weaker one decides. Values for each cell and for the 5 V supply.</li>
-<li>Power: held only while the cells feed the board. USB alone never drives the motors. The slide switch is in series with the button: on <code>OFF</code> the robot is always off, and the firmware cannot hold the power.</li>
+<li>Power: held only while the cells feed the board. USB alone never drives the motors. The optional slide switch is in parallel: on <code>ON</code> the robot is always on, and the firmware cannot switch it off.</li>
 <li>6 V motors: limited to 6 V, about 1.5 times the speed of v1 at the same <em>Speed</em> (calculated). The short moves of the demos are shortened to match.</li>
 <li>The riser is found by itself: two screens, one screen with both eyes, VL53L0X on the riser or on the nose.</li>
 <li><em>Camera clock</em> for a long camera ribbon. Lights up to 900 mA.</li>

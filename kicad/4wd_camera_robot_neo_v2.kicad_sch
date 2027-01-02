@@ -11881,7 +11881,7 @@
 		)
 		(uuid "b750eb86-524b-51ea-8842-f29b650ae91f")
 	)
-	(text "On / off: button, then the firmware holds it"
+	(text "On / off: button, then the firmware holds it, or SW3"
 		(exclude_from_sim no)
 		(at 674 29.5 0)
 		(effects
@@ -12109,7 +12109,7 @@
 		)
 		(uuid "ea74f3a8-0bf5-460e-bc86-5eb4b23a5d12")
 	)
-	(text "Press = on. XL9535 P07 (PWR_HOLD) keeps it on;\nfirmware lets go, or 3.3 V disappears = off. SW3 on OFF: always off."
+	(text "Press = on. XL9535 P07 (PWR_HOLD) keeps it on;\nfirmware lets go, or 3.3 V disappears = off. SW3 on ON: always on."
 		(exclude_from_sim no)
 		(at 674 91.5 0)
 		(effects
@@ -19719,6 +19719,71 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(reference "R28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 703.58 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bb5dd09-dc41-5dea-9059-4b2bd31e325f")
+		(property "Reference" "#PWR0904"
+			(at 703.58 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 703.58 73.025 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 703.58 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 703.58 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 703.58 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c29590c7-3e58-595a-a18a-4960c48b8b2f")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0904")
 					(unit 1)
 				)
 			)
@@ -32622,7 +32687,7 @@
 		)
 		(uuid "26fdbaba-9d79-50d6-91e8-36a160606ff8")
 	)
-	(label "PWR_RET"
+	(label "PWR_PULL"
 		(at 742.95 43.18 0)
 		(effects
 			(font
@@ -37429,6 +37494,71 @@
 			(project "4wd_camera_robot_neo_v2"
 				(path "/a685dc69-2d08-583a-84ea-b41895418126"
 					(reference "#PWR0203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 751.84 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e96d25d-af97-5511-8e02-ef528aa26f31")
+		(property "Reference" "#PWR0907"
+			(at 751.84 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 751.84 80.645 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 751.84 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 751.84 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 751.84 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ec6dc564-eb0f-5902-82e4-c77ce72e99f7")
+		)
+		(instances
+			(project "4wd_camera_robot_neo_v2"
+				(path "/a685dc69-2d08-583a-84ea-b41895418126"
+					(reference "#PWR0907")
 					(unit 1)
 				)
 			)
@@ -56865,26 +56995,6 @@
 				)
 			)
 		)
-	)
-	(label "PWR_RET"
-		(at 751.84 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "749d6895-5133-51cf-8602-b900cc5155db")
-	)
-	(label "PWR_RET"
-		(at 703.58 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "523e04b5-c903-5f72-9d4c-a642a54ac460")
 	)
 	(rectangle
 		(start 19 416)
